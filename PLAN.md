@@ -1,0 +1,44 @@
+# Plan, written before any backtest was run
+
+Date: 27 Dec 2026. This file is committed before the first result exists. Later changes are added at the bottom, never edited in place.
+
+## Question
+Each week, for each large NSE stock: BUY, SELL or STAY OUT, and why?
+
+## Data
+- Daily NSE prices, Jan 2015 to 27 Nov 2026, adjusted for splits, bonuses and dividends.
+- Universe on any date: the 200 stocks with the highest median traded value over the previous 126 sessions. Uses only past data.
+- Known flaw: the source lists only companies that still trade. Failed companies are missing, so raw returns are too high. We compare against baselines that share the same flaw and never quote raw return alone.
+
+## Split
+- Development: first valid date in 2016 to 31 Dec 2022. We may look at this as often as we like, and every variant is counted.
+- Locked: 1 Jan 2023 to 27 Nov 2026. Run once, after the rules are frozen.
+
+## Five factors (each 0 to 100)
+1. Momentum: return from 12 months ago to 1 month ago, divided by volatility.
+2. Near high: price divided by its 52-week high.
+3. Calm: low 6-month volatility.
+4. Volume conviction: over 3 months, share of traded money on up days minus down days.
+5. Market health (our own): how healthy the whole market looks from breadth, calm and independence of stocks. This one decides when to stay out.
+
+Factors 1 to 4 are ranked against the other 199 stocks that day. Their plain average is the stock score. Equal weights, because fitting weights is an easy way to fool ourselves.
+
+## Decision
+- BUY: score at least 75, at least 3 of the 4 stock factors at 50 or more, and market health at 25 or more.
+- SELL: score below 50, stop hit, stock left the universe, or circuit breaker.
+- Otherwise STAY OUT (or HOLD if already owned).
+- Market health 25 to 50: at most half the money invested. Below 25: no new buys.
+
+## Trading
+- Decide at the last close of the week, trade at the next open. Stops are checked every day.
+- Capital Rs 10 lakh, at most 15 stocks, at most 8% in one stock, at most 1% of a stock's daily traded value.
+- Stop: 3 x ATR below the highest close since entry. Size so that hitting the first stop costs at most 1% of capital.
+- Circuit breaker: 20% below peak, sell everything and stop for 13 weeks.
+- Target: 1% a month after costs.
+- Costs: real delivery charges plus 0.10% slippage on each side.
+
+## What would count as success
+On the locked data, after costs: a better Sharpe ratio and a smaller drawdown than an equal-weight portfolio of the same universe, and better than 95% of portfolios that buy random stocks on the same dates. If it fails, we report that it failed.
+
+## Checks for each factor
+Remove one factor at a time and rerun. A factor helped only if removing it makes the Sharpe ratio worse.
