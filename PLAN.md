@@ -81,3 +81,7 @@ Development total: 14.7% a year, Sharpe 1.12, worst fall 27%. NIFTY 50 fund: 14.
 Portfolio variants tried so far: 29 (1 first run, which is also a grid cell, 24 grid cells, 4 on sleeves, 1 rounding up for safety). Diagnostic runs on start days and factor removal are not counted because nothing was picked by them except rejecting Calm.
 
 Success on the locked data is judged by the three tests written at the top of this file.
+
+---
+## Change 4 (27 Dec 2026): a fairer luck test, still before the locked run
+The random-stock test in the original plan kept our dates and holding times. That is unfair in our favour: a stock we held for 200 days was held that long because it did not fall. Replaced by random scores run through the full engine, with the same stops, costs and market health. The third success test now reads: the Sharpe ratio beats 95% of 200 random-score runs.

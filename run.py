@@ -1,0 +1,176 @@
+"""Paanch command line.
+
+  python run.py demo                      whole system on a made-up market, no download needed
+  python run.py dev                       development years, run as often as you like
+  python run.py final                     locked years, meant to be run once; every run is recorded
+  python run.py explain TITAN 2022-06-24  why the system said BUY, SELL or STAY OUT
+  python run.py report                    write REPORT.md and the dashboard from saved results
+"""
+import argparse
+import hashlib
+import json
+import pathlib
+import subprocess
+from dataclasses import asdict
+from datetime import datetime, timezone
+
+import pandas as pd
+
+from paanch import baselines, data, engine, evaluate, experiments, factors
+from paanch.config import Config
+from paanch.decision import decide
+
+HERE = pathlib.Path(__file__).parent
+RESULTS = HERE / "results"
+PRICES = HERE / "data" / "prices.parquet"
+FINAL_LOG = RESULTS / "final_runs.json"
+
+
+def load(cfg):
+    if not PRICES.exists():
+        raise SystemExit("No price data yet. Run `python fetch_data.py` first, or try `python run.py demo`.")
+    market = data.load(PRICES, cfg)
+    return market, factors.compute_all(market, cfg)
+
+
+def study(market, scores, cfg, start, end, rounds=200):
+    """Run the system, its rivals and the stress tests over one period."""
+    result = engine.run(market, scores, cfg, start, end)
+    equal = baselines.equal_weight(market, cfg, start, end)
+    curves = {"paanch": result.equity, "equal_weight": equal}
+    if market.index_fund is not None:
+        curves["nifty_fund"] = baselines.index_fund(market, cfg, start, end)
+    years = (result.equity.index[-1] - result.equity.index[0]).days / 365.25
+    out = {
+        "period": [str(result.equity.index[0].date()), str(result.equity.index[-1].date())],
+        "paanch": evaluate.summary(result.equity, result.trades, cfg.monthly_target),
+        **{k: evaluate.summary(v, target=cfg.monthly_target) for k, v in curves.items() if k != "paanch"},
+        "by_year": {k: {str(y): float(v) for y, v in evaluate.by_year(c).items()} for k, c in curves.items()},
+        "average_invested": float(result.invested.mean()),
+        "pauses": result.pauses,
+        "worst_trade_share_of_sleeve": worst_trade(result, cfg),
+        "random_scores": beat_random(market, scores, cfg, start, end, result, rounds),
+        "sharpe_vs_rivals": {k: evaluate.sharpe_difference_interval(result.equity, v)
+                             for k, v in curves.items() if k != "paanch"},
+        "remove_one_factor": experiments.remove_one_factor(market, scores, cfg, start, end),
+        "costs": experiments.higher_costs(market, scores, cfg, start, end),
+        "nearby": experiments.nearby_settings(market, scores, cfg, start, end),
+        "hidden_failures": experiments.hidden_failures(result, cfg, years),
+    }
+    return out, result, pd.DataFrame(curves)
+
+
+def beat_random(market, scores, cfg, start, end, result, rounds=200):
+    luck = baselines.random_scores_test(market, scores, cfg, start, end, rounds)
+    ours = evaluate.summary(result.equity)
+    return {"rounds": rounds, "average_return": luck.return_per_year.mean(), "average_sharpe": luck.sharpe.mean(),
+            "best_sharpe": luck.sharpe.max(), "sharpes": [round(x, 3) for x in luck.sharpe],
+            "beats_share_sharpe": float((luck.sharpe < ours["sharpe"]).mean()),
+            "beats_share_return": float((luck.return_per_year < ours["return_per_year"]).mean())}
+
+
+def worst_trade(result, cfg):
+    return float(result.trades.profit.min() / (cfg.capital / cfg.sleeves))
+
+
+def save(name, out, result, curves):
+    RESULTS.mkdir(exist_ok=True)
+    (RESULTS / f"{name}.json").write_text(json.dumps(out, indent=1, default=float))
+    curves.round(0).to_csv(RESULTS / f"{name}_equity.csv", index_label="date")
+    t = result.trades.sort_values("bought")
+    t.to_csv(RESULTS / f"{name}_trades.csv", index=False, float_format="%.4f")
+    monthly = curves.resample("ME").last().pct_change()
+    monthly.iloc[0] = curves.resample("ME").last().iloc[0] / curves.iloc[0] - 1
+    monthly.round(4).to_csv(RESULTS / f"{name}_months.csv", index_label="month")
+
+
+def show(out):
+    print(f"\n{out['period'][0]} to {out['period'][1]}, after costs")
+    print(f"{'':16}{'a year':>9}{'Sharpe':>8}{'worst fall':>12}{'months >= 1%':>14}")
+    for k in ("paanch", "nifty_fund", "equal_weight"):
+        if k in out:
+            s = out[k]
+            print(f"{k:16}{s['return_per_year']:>9.1%}{s['sharpe']:>8.2f}{s['max_drawdown']:>12.1%}{s['months_hit_target']:>14.0%}")
+    s, r = out["paanch"], out["random_scores"]
+    print(f"\n{s['trades']} trades, {s['win_rate']:.0%} won. Sharpe beats {r['beats_share_sharpe']:.0%} of {r['rounds']} "
+          f"runs of the same engine with random scores (their average: {r['average_sharpe']:.2f}).")
+    print("\nSharpe when one factor is removed (lower means the factor helped):")
+    for k, v in out["remove_one_factor"].items():
+        print(f"  {k:24}{v['sharpe']:.2f}   {v['return_per_year']:.1%} a year   worst fall {v['max_drawdown']:.1%}")
+
+
+def fingerprint(cfg):
+    return hashlib.sha256(json.dumps(asdict(cfg), sort_keys=True).encode()).hexdigest()[:12]
+
+
+def final(cfg, again):
+    past = json.loads(FINAL_LOG.read_text()) if FINAL_LOG.exists() else []
+    if past and not again:
+        raise SystemExit(f"The locked years were already used on {past[0]['time']}. "
+                         "Add --again to repeat the run; it will be recorded.")
+    if subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "paanch", "run.py"], cwd=HERE).returncode:
+        raise SystemExit("Commit your changes first, so the result can be tied to exact code.")
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=HERE, capture_output=True, text=True).stdout.strip()
+    market, scores = load(cfg)
+    out, result, curves = study(market, scores, cfg, cfg.locked_start, cfg.locked_end)
+    save("locked", out, result, curves)
+    past.append({"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "commit": commit,
+                 "rules": fingerprint(cfg), "sharpe": out["paanch"]["sharpe"]})
+    FINAL_LOG.write_text(json.dumps(past, indent=1))
+    show(out)
+
+
+def explain(cfg, ticker, date):
+    market, scores = load(cfg)
+    day = market.close.index[market.close.index.searchsorted(pd.Timestamp(date), side="right") - 1]
+    if ticker not in market.close.columns or not market.universe.at[day, ticker]:
+        raise SystemExit(f"{ticker} was not among the {cfg.universe_size} most traded stocks on {day.date()}.")
+    row = {f: float(scores[f].at[day, ticker]) for f in cfg.factors}
+    health = scores["health"].loc[day]
+    d = decide(row, health["health"], False, cfg)
+    print(f"{ticker} on {day.date()}: {d.action}\n  {d.reason}\n")
+    for f, v in row.items():
+        print(f"  {f:12}{v:5.0f}  {'#' * int(v / 4)}")
+    print(f"  {'health':12}{health['health']:5.0f}  {'#' * int(health['health'] / 4)}   "
+          f"(breadth {health['breadth']:.0f}, steadiness {health['steadiness']:.0f}, independence {health['independence']:.0f})")
+
+
+def demo(cfg):
+    from paanch.simulate import fake_market
+    print("Made-up market: this shows the system works, not that it makes money.")
+    market = data.build(fake_market(), cfg)
+    days = market.close.index
+    out, result, _ = study(market, factors.compute_all(market, cfg), cfg, str(days[600].date()), str(days[-1].date()), rounds=20)
+    show(out)
+    print("\nLast three trades:")
+    for t in result.trades.sort_values("sold").tail(3).itertuples():
+        print(f"  {t.ticker}: bought {t.bought.date()} because {t.why_bought}\n    sold {t.sold.date()}: {t.why_sold}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("command", choices=["demo", "dev", "final", "explain", "report"])
+    ap.add_argument("args", nargs="*")
+    ap.add_argument("--again", action="store_true")
+    a = ap.parse_args()
+    cfg = Config()
+    if a.command == "demo":
+        demo(cfg)
+    elif a.command == "dev":
+        market, scores = load(cfg)
+        out, result, curves = study(market, scores, cfg, cfg.dev_start, cfg.dev_end)
+        save("dev", out, result, curves)
+        show(out)
+    elif a.command == "final":
+        final(cfg, a.again)
+    elif a.command == "explain":
+        if len(a.args) != 2:
+            ap.error("explain needs a ticker and a date, for example: explain TITAN 2022-06-24")
+        explain(cfg, a.args[0].upper(), a.args[1])
+    else:
+        from paanch.report import write_all
+        write_all(HERE, cfg)
+
+
+if __name__ == "__main__":
+    main()

@@ -3,6 +3,8 @@ import numpy as np
 import pandas as pd
 
 from .costs import buy_cost, sell_cost
+from .engine import run
+from .evaluate import summary
 
 
 def equal_weight(market, cfg, start, end):
@@ -36,25 +38,40 @@ def index_fund(market, cfg, start, end):
     return s / s.iloc[0] * cfg.capital
 
 
-def random_stock_test(market, trades, cfg, rounds=1000, seed=11):
-    """Keep our exact dates and holding times, but pick random stocks from the universe.
+def random_scores_test(market, factors, cfg, start, end, rounds=200, seed=11):
+    """Same engine, same market health, same stops and costs, but the stock scores are random.
 
-    This separates "we picked good stocks" from "we were in the market at a good
-    time". The random stocks come from the same list, so the missing-failures
-    flaw in the data helps them as much as it helps us.
+    The random scores change as slowly as the real ones, so both trade about as
+    often. They pick from the same list of stocks, so the missing failures in
+    our data help them as much as they help us.
     """
     rng = np.random.default_rng(seed)
-    price = market.close.ffill().to_numpy()
     days = market.close.index
-    start, stop = days.get_indexer(trades.bought) - 1, days.get_indexer(trades.sold)
-    names = market.close.columns.get_indexer(trades.ticker)
-    size = trades.spent.to_numpy() / trades.spent.sum()
-    ours = float((size * (price[stop, names] / price[start, names] - 1)).sum())
-    growth = [price[b] / price[a] - 1 for a, b in zip(start, stop)]
-    pools = [np.flatnonzero(u & np.isfinite(g)) for u, g in zip(market.universe.to_numpy()[start], growth)]
-    random_results = np.zeros(rounds)
-    for w, g, pool in zip(size, growth, pools):
-        random_results += w * g[rng.choice(pool, rounds)]
-    return {"our_average_trade": ours, "random_average_trade": float(random_results.mean()),
-            "random_95th": float(np.quantile(random_results, .95)),
-            "beats_share": float((random_results < ours).mean())}
+    window = slice(days.searchsorted(pd.Timestamp(start)), days.searchsorted(pd.Timestamp(end), side="right"))
+    member = market.universe.iloc[window]
+    memory = [weekly_memory(factors[f].iloc[window]) for f in cfg.factors]
+    results = []
+    for _ in range(rounds):
+        fake = dict(factors)
+        for f, keep in zip(cfg.factors, memory):
+            fake[f] = slow_random_ranks(member, keep, rng).reindex(days)
+        r = run(market, fake, cfg, start, end)
+        s = summary(r.equity)
+        results.append((s["return_per_year"], s["sharpe"], s["max_drawdown"], len(r.trades)))
+    return pd.DataFrame(results, columns=["return_per_year", "sharpe", "max_drawdown", "trades"])
+
+
+def weekly_memory(scores):
+    """How similar is a stock's score to its score a week earlier? 1 means unchanged."""
+    return float(np.clip(scores.iloc[5:].corrwith(scores.shift(5).iloc[5:], axis=1).mean(), 0, 0.999))
+
+
+def slow_random_ranks(member, keep, rng):
+    """Random numbers that drift from week to week, ranked 0 to 100 among tradable stocks."""
+    step = keep ** (1 / 5)
+    noise = rng.standard_normal(member.shape)
+    x = np.empty_like(noise)
+    x[0] = noise[0]
+    for i in range(1, len(x)):
+        x[i] = step * x[i - 1] + np.sqrt(1 - step ** 2) * noise[i]
+    return pd.DataFrame(x, member.index, member.columns).where(member).rank(axis=1, pct=True) * 100
