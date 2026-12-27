@@ -1,0 +1,96 @@
+from dataclasses import replace
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from paanch import engine
+from paanch.costs import buy_cost, sell_cost
+
+
+@pytest.fixture(scope="module")
+def result(market, scores, cfg):
+    days = market.close.index
+    return engine.run(market, scores, cfg, days[600], days[-1], keep_decisions=True)
+
+
+def test_costs_match_a_hand_calculation(cfg):
+    # Rs 1,00,000: STT 100, exchange 3.07, SEBI 0.10, stamp 15, GST 18% of the fees
+    assert buy_cost(100_000, cfg) == pytest.approx(100 + 15 + 3.17 * 1.18)
+    assert sell_cost(100_000, cfg) == pytest.approx(100 + (3.17 + 20) * 1.18)
+
+
+def test_money_adds_up(result, cfg):
+    assert result.equity.iloc[-1] == pytest.approx(cfg.capital + result.trades.profit.sum())
+
+
+def test_never_borrows(result):
+    assert result.invested.max() <= 1.0
+
+
+def test_buys_happen_the_day_after_a_buy_decision(result, market):
+    days = market.close.index
+    decided = result.decisions[result.decisions.action == "BUY"]
+    allowed = set(zip(decided.sleeve, decided.ticker, decided.date))
+    for t in result.trades.itertuples():
+        assert (t.sleeve, t.ticker, days[days.get_loc(t.bought) - 1]) in allowed
+
+
+def test_buy_price_is_the_open_plus_slippage(result, market, cfg):
+    t = result.trades.iloc[0]
+    assert t.buy_price == pytest.approx(market.open.at[t.bought, t.ticker] * (1 + cfg.slippage))
+
+
+def test_planned_loss_stays_inside_the_limit(result, cfg):
+    sleeve_money = cfg.capital / cfg.sleeves
+    assert (result.trades.planned_loss <= cfg.risk_per_trade * sleeve_money * 2.0).all()
+
+
+def test_no_position_is_bought_too_large(result, cfg):
+    assert result.trades.spent.max() < cfg.max_weight * result.equity.max() / cfg.sleeves * 1.5
+
+
+def one_stock_market(market, prices):
+    """Copy the market but force a price path onto one stock."""
+    m = replace_tables(market)
+    for field, path in prices.items():
+        getattr(m, field).iloc[-len(path):, 0] = path
+    return m
+
+
+def replace_tables(market):
+    return replace(market, **{f: getattr(market, f).copy() for f in ("open", "high", "low", "close", "volume")})
+
+
+def make_position(bt, d, stop, shares=10):
+    price = bt.o[d, 0]
+    bt.book[0] = engine.Position(0, shares, d, price, shares * price, 0, stop, price, 80, "", price)
+
+
+def test_gap_below_the_stop_fills_at_the_open(market, scores, cfg):
+    m = one_stock_market(market, {"open": [100, 70], "high": [101, 72], "low": [99, 65], "close": [100, 68]})
+    bt = engine.Backtest(m, scores, cfg, m.close.index[-5], m.close.index[-1])
+    make_position(bt, len(m.close) - 2, stop=90)
+    bt.check_stops(len(m.close) - 1)
+    assert bt.trades[0]["sell_price"] == pytest.approx(70 * (1 - cfg.slippage))
+
+
+def test_cannot_sell_when_locked_at_the_circuit_limit(market, scores, cfg):
+    m = one_stock_market(market, {"open": [100, 80], "high": [101, 80], "low": [99, 80], "close": [100, 80]})
+    bt = engine.Backtest(m, scores, cfg, m.close.index[-5], m.close.index[-1])
+    make_position(bt, len(m.close) - 2, stop=90)
+    bt.check_stops(len(m.close) - 1)
+    assert 0 in bt.book
+
+
+def test_circuit_breaker_sells_everything_and_waits(market, scores, cfg):
+    m = replace_tables(market)
+    crash = 850
+    for f in ("open", "high", "low", "close"):
+        table = getattr(m, f)
+        table.iloc[crash:] *= np.linspace(1, 0.4, len(table) - crash)[:, None]
+    nervous = replace(cfg, max_drawdown=0.05, stop_atr=50, use_health=False, capital=250_000, risk_per_trade=1)
+    r = engine.Backtest(m, scores, nervous, m.close.index[700], m.close.index[-1]).run()
+    assert r.pauses
+    pause = r.equity.index.get_loc(pd.Timestamp(r.pauses[0]))
+    assert (r.invested.iloc[pause + 2: pause + 60] == 0).all()

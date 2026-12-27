@@ -71,3 +71,13 @@ Calm is rejected. Three candidates to take its place, declared before testing (3
 - busier: money traded in the last 21 days against the last 126 days (high-volume premium)
 
 Rule: keep the candidate with the highest development Sharpe on sleeves. After that the rules are frozen.
+
+---
+## Change 3 (27 Dec 2026): frozen
+Development results on sleeves (Sharpe): Calm 0.87, pullback 0.86, smoothness 1.12, busier 0.75. Smoothness takes the fourth slot.
+
+Frozen rules: momentum, near high, smoothness, volume conviction, market health. 5 x ATR fixed stop, four sleeves, each deciding every fourth week.
+Development total: 14.7% a year, Sharpe 1.12, worst fall 27%. NIFTY 50 fund: 14.0%, 0.90, 36%.
+Portfolio variants tried so far: 29 (1 first run, which is also a grid cell, 24 grid cells, 4 on sleeves, 1 rounding up for safety). Diagnostic runs on start days and factor removal are not counted because nothing was picked by them except rejecting Calm.
+
+Success on the locked data is judged by the three tests written at the top of this file.
