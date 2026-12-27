@@ -1,0 +1,18 @@
+date,ticker,kind,ratio,note,source
+2015-06-03,ADANIENT,demerger,1.6327,"Ports, power and transmission spun off. The opening price in the data is wrong, so the ratio uses the close",price pattern only
+2016-01-27,MFSL,demerger,,Max India split into three companies,https://www.business-standard.com/article/pti-stories/max-india-shares-to-trade-ex-demerger-from-jan-27-116012001025_1.html
+2016-03-14,SUVEN,unverified,,No explanation found for a 25% jump. Removed so it cannot flatter the stock,none
+2019-02-14,CGPOWER,real,,Fell 32% on 13 February 2019 after a loss. Yahoo has no row for that day. Kept,https://www.business-standard.com/article/pti-stories/cg-power-shares-crash-nearly-32-after-q3-loss-119021300776_1.html
+2019-10-11,ABREL,demerger,,Century Textiles cement business moved to UltraTech,https://www.business-standard.com/article/news-cm/century-textiles-corrects-ahead-of-ex-date-for-de-merger-119101000427_1.html
+2019-10-27,INDIAMART,bad price,,Diwali session shows twice the real price. Row removed,price pattern only
+2020-02-19,ALOKINDS,unverified,,Price jumps more than five times overnight. Removed so it cannot flatter the stock,none
+2020-11-14,INDIAMART,bad price,,Diwali session shows twice the real price. Row removed,price pattern only
+2022-01-14,MOTHERSON,demerger,,Wiring business spun off. Yahoo adjusted too much and shows a rise,https://icicidirect.com/research/equity/blog/motherson-sumi-to-trade-ex-dwh-from-january-14-2022
+2024-01-01,MOTILALOFS,wrong date,4,3:1 bonus of 10 June 2024. Yahoo applies it from 1 January,https://www.business-standard.com/markets/news/motilal-oswal-surges-20-hits-all-time-high-as-shares-trade-ex-bonus-124061000440_1.html
+2024-01-23,IFCI,real,,Rose 20% in the Saturday session of 20 January 2024 and more after it. Yahoo has no row for that day. Kept,https://www.dsij.in/dsijarticledetail/shares-below-rs-100-only-buyers-were-seen-in-these-stocks-on-january-20-35993
+2025-01-01,CONCOR,wrong date,1.25,1:4 bonus of 4 July 2025. Yahoo applies it from 1 January,https://www.angelone.in/news/share-market/container-corp-bonus-issue-today-july-4-is-the-record-date-to-qualify
+2025-01-01,PARAS,wrong date,2,Split of 4 July 2025. Yahoo applies it from 1 January,https://www.venturasecurities.com/blog/upcoming-corporate-actions-june-30-july-4-dividends-stock-splits-bonus-issues-and-rights-issues/
+2025-04-24,STLTECH,demerger,,Global services business spun off,https://www.business-standard.com/markets/sterlite-technologies-ltd-share-price-21331/announcements/nse-exchange-25372864
+2025-10-14,TMPV,demerger,,Tata Motors commercial vehicles spun off,https://support.zerodha.com/category/console/corporate-actions/ca-others/articles/tata-motors-demerger
+2026-01-01,TRENT,wrong date,1.5,1:2 bonus of 4 June 2026. Yahoo applies it from 1 January,https://www.angelone.in/news/stocks/trent-share-price-down-33-here-s-what-investors-need-to-know
+2026-04-30,VEDL,demerger,,Four businesses spun off,https://support.zerodha.com/category/console/corporate-actions/ca-others/articles/vedanta-demergers

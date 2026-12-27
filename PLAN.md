@@ -100,3 +100,19 @@ A reviewer who had not seen our reasoning rebuilt the engine and matched it to t
 Disclosure: we know from the news that ADANIENT fell hard in early 2023, inside the locked years. The 8% limit was already in this plan before any result, and it is a limit for every stock.
 Another weakness the reviewer found: with other decision weeks, the first grid would have picked "health off, 7 x ATR" three times out of four. The choice of settings is therefore less certain than Change 2 made it sound.
 The recorded variants are in `results/trials.csv`. They were run on the earlier per-sleeve engine.
+
+---
+## Change 6 (27 Dec 2026, 10:30 PM): data and accounting corrections AFTER the locked run
+The locked run of commit deb0cb6 stands as the original result and is kept in `results/original/`. A second outside review (ChatGPT, working from our summary) raised data questions. Checking them against the data showed real errors. We fix them and rerun both periods. The run is recorded as a second use of the locked years, and both results are reported side by side.
+
+No trading rule, threshold or factor definition is changed. In particular we do not use the better settings visible in the "nearby settings" table.
+
+Corrections:
+1. Gap rule. The blanket "over 25% is not real" rule erased a real crash (CG Power, February 2019) and a real rise (IFCI, January 2024). It also missed a fake 20% fall (CONCOR, 1 January 2025). Replaced by a checked list, `data/corporate_actions.csv`. A gap that is not on the list is treated as real.
+2. Cause of several fake gaps: Yahoo applies some bonuses and splits from 1 January of the year instead of the real date (Trent, Motilal Oswal, CONCOR, Paras Defence).
+3. 18 March 2025 was a real session. Yahoo's daily file holds copies of the previous close, so we had dropped it. Rebuilt from Yahoo's hourly prices. Its volume is left empty.
+4. Rupees traded now use prices without dividends taken out, so future dividends cannot change which stocks were large.
+5. Circuit limits. We used to block every order when a stock was locked at one price all day. Now a stock locked at the lower limit can be bought but not sold, and one locked at the upper limit can be sold but not bought. The old rule spared us purchases of falling stocks.
+6. Monthly statistics left out the first month of each period.
+
+Added, for information only: a momentum-only version, an equal-weight portfolio with our exact cash level, a fixed-trades cost test, factor overlap, and 1,000 random runs instead of 200.
