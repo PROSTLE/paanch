@@ -1,6 +1,7 @@
 """Write REPORT.md and the dashboard from the saved results."""
 import base64
 import json
+from statistics import median
 
 import numpy as np
 import pandas as pd
@@ -40,6 +41,7 @@ def markdown(results, home, cfg):
                            [[NAMES[k], pct(r[k]["return_per_year"]), f"{r[k]['sharpe']:.2f}",
                              f"{r[k]['sharpe_over_cash']:.2f}", pct(r[k]["max_drawdown"]),
                              f"{r[k]['months_hit_target']:.0%}"] for k in NAMES if k in r]))
+        parts.append("\n" + typical(r))
         extra = r["momentum_only"]
         parts.append("\nSimpler versions of our own system:\n")
         parts.append(table(["", "Return a year", "Sharpe", "Largest drawdown"],
@@ -107,6 +109,18 @@ def markdown(results, home, cfg):
     return "\n".join(parts) + "\n"
 
 
+def typical(r):
+    """The result depends a little on luck with rounding. Say where our run sits among near-identical ones."""
+    runs = list(r["tiny_changes"].values())
+    ours, worse = r["paanch"], sum(v["return_per_year"] < r["paanch"]["return_per_year"] - 1e-9 for v in runs)
+    middle = {k: median(v[k] for v in runs) for k in ("return_per_year", "sharpe", "max_drawdown")}
+    low, high = min(v["return_per_year"] for v in runs), max(v["return_per_year"] for v in runs)
+    return (f"**Read our row with care.** We ran {len(runs)} copies of the system that differ only by 0.01% in slippage. They made from "
+            f"{pct(low)} to {pct(high)} a year. The middle one made {pct(middle['return_per_year'])}, Sharpe {middle['sharpe']:.2f}, largest "
+            f"drawdown {pct(middle['max_drawdown'])}. The run in the table ({pct(ours['return_per_year'])}) beat {worse} of the "
+            f"{len(runs) - 1} others, so the middle one is the fairer guess of what the rules do.\n")
+
+
 def success_tests(corrected, home):
     """The three tests in PLAN.md, judged on the first locked run. Later runs are shown but do not count."""
     first = success_rows(json.loads((home / "results" / "original" / "locked.json").read_text()))
@@ -120,17 +134,20 @@ def success_tests(corrected, home):
 
 
 def before_and_after(results, home):
-    """The first locked run, and the rerun after data errors were fixed, side by side."""
-    old = {n: json.loads((home / "results" / "original" / f"{n}.json").read_text()) for n in ("locked", "dev")}
+    """The first locked run and both reruns after errors were fixed, side by side."""
+    def saved(folder, name):
+        return json.loads((home / "results" / folder / f"{name}.json").read_text())
     rows = []
     for n, years in (("locked", "2023 to 2026"), ("dev", "2016 to 2022")):
-        for label, r in (("original", old[n]), ("corrected", results[n])):
+        for label, r in (("1. first run", saved("original", n)), ("2. price data corrected", saved("second", n)),
+                         ("3. whole shares at real prices", results[n])):
             s, e = r["paanch"], r["equal_weight"]
             rows.append([years, label, pct(s["return_per_year"]), f"{s['sharpe']:.2f}", pct(s["max_drawdown"]),
                          pct(e["return_per_year"]), f"{e['sharpe']:.2f}", pct(e["max_drawdown"])])
-    return ("\n## Original and corrected results\n\nThe locked years were run once with the frozen rules. An outside review then "
-            "led us to real errors in the price data and one in the order rules. We fixed those, changed no trading rule, and ran "
-            "again. That makes the corrected run a second use of the locked years. See Change 6 in PLAN.md.\n\n"
+    return ("\n## First run and corrected results\n\nThe locked years were run once with the frozen rules. Outside reviews then "
+            "led us to errors in the price data and the order rules (Change 6 in PLAN.md) and in how share counts were worked out "
+            "(Change 7). We fixed them, changed no trading rule, and ran again each time, so the locked years have been used three times. "
+            "The differences between the versions are no larger than the noise described below.\n\n"
             + table(["Years", "Version", "Paanch a year", "Sharpe", "Largest drawdown", "Equal weight a year", "Sharpe",
                      "Largest drawdown"], rows) + "\n")
 
@@ -196,5 +213,7 @@ def page_data(results, home, cfg):
             "health": health.to_numpy().tolist(),
             "who": base64.b64encode(who.tobytes()).decode(), "scores": base64.b64encode(values.tobytes()).decode(),
             "rules": {"buy": cfg.buy_score, "stop": cfg.health_stop, "half": cfg.health_half},
+            "typical": {n: {k: median(v[k] for v in results[n]["tiny_changes"].values()) for k in ("return_per_year", "sharpe", "max_drawdown")}
+                        for n in ("locked", "dev") if n in results},
             "original": json.loads((home / "results" / "original" / "locked.json").read_text()),
             "tests": success_rows(json.loads((home / "results" / "original" / "locked.json").read_text())), "capital": cfg.capital, "target": cfg.monthly_target, "periods": periods}

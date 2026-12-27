@@ -11,5 +11,12 @@
   "rules": "833d0398b406",
   "sharpe": 1.2592316978155123,
   "note": "Data and order corrections from Change 6. No trading rule changed"
+ },
+ {
+  "time": "2026-12-27T18:25:59+00:00",
+  "commit": "cc518eb7978752172913023ef9bae416ed8de15d",
+  "rules": "833d0398b406",
+  "sharpe": 1.3178362611055336,
+  "note": "Third use. Share counts now use the price quoted that day (PLAN.md, change 7). No trading rule changed."
  }
 ]

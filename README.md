@@ -25,9 +25,11 @@ python run.py report        # rebuild REPORT.md and the dashboard
 python -m pytest            # tests
 ```
 
-`python run.py final` uses the locked years, 2023 to 2026. It refuses to run on uncommitted code and records every run in `results/final_runs.json`. We have used it twice: once with the frozen rules, and once more after fixing errors in the price data. No trading rule changed in between. Both results are in the report, and the first is kept in `results/original/`.
+`python run.py final` uses the locked years, 2023 to 2026. It refuses to run on uncommitted code and records every run in `results/final_runs.json`. We have used it three times: once with the frozen rules, once after fixing errors in the price data, and once after fixing how share counts were worked out. No trading rule changed in between. All three results are in the report. The first is kept in `results/original/` and decides whether we passed our own tests.
 
 Prices are not in this repository because Yahoo's terms restrict sharing them. Yahoo sometimes revises old prices, so a fresh download can change results slightly. One session, 18 March 2025, is rebuilt from hourly prices that Yahoo keeps for only two years.
+
+`data/splits.csv` holds every split and bonus up to the day of download. Yahoo divides old prices by later splits, so without this list we could not know how many whole shares our money really bought on a past day.
 
 `data/corporate_actions.csv` lists every demerger, bonus and price error we correct, with a source for each. The program warns you about any large overnight jump that is not on the list.
 

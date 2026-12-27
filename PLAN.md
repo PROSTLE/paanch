@@ -142,3 +142,10 @@ New test: rewrite the past with later splits and dividends, and require every or
 No trading rule, threshold or factor changes. Both periods are run again, and the run is recorded as a third use of the locked years. The score stays the one from the first run, 2 of 3.
 
 The same review asked whether the assumptions behind the rivals change the comparison. They do not. Trading the equal-weight rival at the next open instead of the close moves it by 0.1 points a year. Charging it the flat fee, or paying us 6% on idle cash, would both help us, so we leave them out.
+
+### Result of the third run
+Locked years: 19.2% a year, Sharpe 1.32, worst fall 21.9% (second run: 18.2%, 1.26, 22.3%; first run: 18.1%, 1.26, 24.2%). Development years: 14.5%, 1.13, 25.1% (before: 14.7%, 1.15, 23.8%).
+
+This is not an improvement. Eleven copies of the system that differ by 0.01% in slippage made from 15.0% to 19.2% a year in the locked years. Our run is the highest of them. The middle one made 17.8%, Sharpe 1.25, worst fall 23.7%, which is where the first run was. The middle numbers are now shown next to ours everywhere.
+
+Momentum alone still beats the five factors in the locked years (25.7%, 1.39, worst fall 30.1%) and still loses in the development years (13.4%, 0.92). The rules stay as they are, and so does the score: 2 of 3.
