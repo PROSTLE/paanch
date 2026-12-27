@@ -102,7 +102,7 @@ def fetch_splits(names, tries=4):
     def one(name):
         for attempt in range(tries):
             try:
-                h = yf.Ticker(name + ".NS").history(start="2015-01-01", auto_adjust=False, actions=True, raise_errors=True)
+                h = yf.Ticker(name + ".NS").history(start="2015-01-01", auto_adjust=False, actions=True)
                 s = h["Stock Splits"]
                 return [(d.date(), name, r) for d, r in s[s != 0].items()]
             except Exception as e:
@@ -110,6 +110,7 @@ def fetch_splits(names, tries=4):
                 time.sleep(3 * (attempt + 1))
         raise SystemExit(f"No answer for {name} ({error}). Not saving, because a gap would look like 'no splits'.")
 
+    yf.config.debug.hide_exceptions = False      # raise an error instead of returning an empty table
     with ThreadPoolExecutor(4) as pool:
         rows = [r for found in pool.map(one, names) for r in found]
     return pd.DataFrame(rows, columns=["date", "ticker", "ratio"])
@@ -125,7 +126,7 @@ def main():
         fetch_prices(a.start, a.end)
     ever_large = data.load(HERE / "data" / "prices.parquet", Config()).close.columns
     splits = fetch_splits(ever_large)
-    splits.to_csv(HERE / "data" / "splits.csv", index=False, float_format="%.6g")
+    splits.to_csv(HERE / "data" / "splits.csv", index=False)
     print("DONE", len(splits), "splits in", len(ever_large), "stocks that were ever in the top 200")
 
 

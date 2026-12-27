@@ -123,3 +123,22 @@ Locked years: 18.2% a year, Sharpe 1.26, worst fall 22.3% (first run: 18.1%, 1.2
 The failed test (smaller fall than equal weight) would now pass by 0.4 points. We keep the score of the first run, 2 of 3.
 
 New information: momentum alone beat the five-factor system in the locked years on return and Sharpe ratio (26.7%, 1.43, worst fall 29.1%) and lost to it in the development years (13.9%, 0.94). We do not switch, because that would be choosing a rule by looking at the locked years.
+
+---
+## Change 7 (27 Dec 2026, 11:55 PM): share counts used prices rewritten by the future
+Found by a third outside review (ChatGPT Codex, working on the code). It removed all prices after December 2024 and ran 2023 to 2024 again. Every factor score was the same, but the portfolio ended Rs 5,266 apart. We reproduced this to the rupee.
+
+Cause: we buy whole shares, and the number was worked out from corrected prices. Corrected prices carry later splits, dividends and spin-offs back into the past. Example: on 23 January 2023 the engine bought 239 Vedanta shares at Rs 83. The real price that morning was Rs 331, so the same money buys 59. Later dividends and a spin-off in April 2026 had pulled the old price down. Scores, stops and limits are ratios, so they were not affected. Only the rounding to whole shares was.
+
+Fix: the number of shares now comes from the price quoted on the exchange that day.
+- Splits up to today, not up to the end of the test, are saved in `data/splits.csv`. Bosch (December 2026) and Tech Mahindra (30 November 2026) split after our test ends, but had already changed every old price in our file.
+- Yahoo lists only one of two events when a split and a bonus fall on the same day. Real NSE prices move in fixed steps of Rs 0.05, so a wrong ratio is easy to see. Ten missing ratios were found this way and added to `data/corporate_actions.csv`.
+- Check: from November 2016 to May 2024, 92% of the rebuilt prices of top-200 stocks sit on the Rs 0.05 steps.
+- Limit: for 38 stocks Yahoo also mixed spin-offs or rights issues into old prices without giving a ratio, so their quoted price is approximate. Moving those prices by up to 25% changes the development return by less than 1 point a year.
+- Side effect: a stock that costs more than about Rs 20,000 a share, such as Bosch, cannot be bought with Rs 10 lakh split this many ways. That is true in real life as well.
+
+New test: rewrite the past with later splits and dividends, and require every order to stay the same, share for share. The old engine fails it. On the real data, cutting the future off at six different dates now changes the portfolio by Rs 0.
+
+No trading rule, threshold or factor changes. Both periods are run again, and the run is recorded as a third use of the locked years. The score stays the one from the first run, 2 of 3.
+
+The same review asked whether the assumptions behind the rivals change the comparison. They do not. Trading the equal-weight rival at the next open instead of the close moves it by 0.1 points a year. Charging it the flat fee, or paying us 6% on idle cash, would both help us, so we leave them out.
