@@ -45,13 +45,13 @@ The first four are ranked from 0 to 100 against the other 199 stocks and average
 
 | Step | Rule |
 | --- | --- |
-| Buy | Score 75 or more, at least 3 of 4 stock factors at 50 or more, market health 25 or more |
-| Sell | Score below 50, stop hit, out of the top 200, or circuit breaker |
-| Size | Smallest of: 1% of money at risk, 8% of money, 1% of the stock's daily trading |
+| Buy | Score 75 or more, and market health 25 or more |
+| Sell | Score below 50, stop hit, out of the top 200, grown past 8% of the money, or circuit breaker |
+| Size | Smallest of: 1% of money at risk, 8% of money in one stock, 1% of the stock's daily trading |
 | Stop | 5 average daily ranges below the buying price |
 | Sick market | Health below 50: at most half invested. Below 25: no new buys |
-| Total loss | 20% below the peak: sell everything, wait 13 weeks |
-| Timing | Four equal sleeves, each deciding every fourth week on a different week. Trades happen at the next open |
+| Total loss | Whole portfolio 20% below its peak: sell everything, wait 13 weeks |
+| Timing | The money is in four sleeves. One sleeve is reviewed each week, in turn. Trades happen at the next open |
 
 Every number lives in `paanch/config.py`.
 

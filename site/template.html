@@ -82,6 +82,7 @@ footer { margin-top: 64px; color: var(--soft); font-size: 14px; }
       <div class="chart" id="growth"></div>
       <div class="scroll"><table id="score"></table></div>
     </div>
+    <div class="card" style="margin-top:16px" id="testcard"><b id="testhead"></b><p class="soft" style="font-size:14px;margin:2px 0 8px">Set before the first backtest. Judged once, on 2023 to 2026.</p><div class="scroll"><table id="tests"></table></div></div>
   </section>
 
   <section aria-labelledby="t-week">
@@ -183,6 +184,11 @@ function scoreTable() {
   $("score").innerHTML = `<tr><th></th><th class="n">A year</th><th class="n">Sharpe</th><th class="n">Worst fall</th><th class="n">Months at +1%</th></tr>` +
     SERIES.filter(s => S[s[0]]).map(([k, name, c]) => `<tr><td><i class="key" style="background:var(${c})"></i>${name}</td><td class="n">${pct(S[k].return_per_year)}</td><td class="n">${S[k].sharpe.toFixed(2)}</td><td class="n">${pct(S[k].max_drawdown)}</td><td class="n">${pct(S[k].months_hit_target, 0)}</td></tr>`).join("");
 }
+
+if (D.tests.length) {
+  $("testhead").textContent = `Passed ${D.tests.filter(t => t[1]).length} of ${D.tests.length} tests`;
+  $("tests").innerHTML = D.tests.map(([t, ok, n]) => `<tr><td style="width:1%;white-space:nowrap">${ok ? "\u2713 Passed" : `<span class="alert">\u2717 Failed</span>`}</td><td>${t}</td><td class="n">${n}</td></tr>`).join("");
+} else $("testcard").remove();
 
 // ---- replay a week
 const W0 = D.weeks.length;
