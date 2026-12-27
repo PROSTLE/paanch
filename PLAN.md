@@ -42,3 +42,17 @@ On the locked data, after costs: a better Sharpe ratio and a smaller drawdown th
 
 ## Checks for each factor
 Remove one factor at a time and rerun. A factor helped only if removing it makes the Sharpe ratio worse.
+
+---
+## Change 1 (27 Dec 2026, after the first development run)
+First result, Nov 2016 to Dec 2022: 3.9% a year, Sharpe 0.43, worst fall 22%. The equal-weight portfolio: 8.7%, 0.52, 54%. So the first design lost on Sharpe.
+
+Diagnosis: 459 of 536 exits were the 3 x ATR trailing stop, after about 22 days. That is too short for a 12-month trend signal.
+
+Grid to try on development data only. All 24 are counted as trials, plus the first run:
+- stop distance 3, 5 or 7 x ATR
+- stop trails the price, or stays fixed at entry
+- decide weekly or monthly
+- market health on or off
+
+How we choose: highest Sharpe ratio on average over its neighbours in the grid, not the single best cell, so that we do not pick a lucky spike.
