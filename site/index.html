@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paanch: buy, sell or stay out</title>
+<meta name="claude:search" content="Backtest dashboard for Paanch, a five-factor trading decision system for large Indian (NSE) stocks. Compare its growth with the NIFTY 50 fund, replay any week from 2016 to 2026 with a slider, change the buying rules, and read the reason for every trade. Plain cards, line chart and bars, light and dark.">
 <style>
 :root {
   color-scheme: light;
@@ -45,10 +46,20 @@ tr:last-child td { border-bottom: 0; }
 .scroll { overflow-x: auto; }
 .chart { position: relative; }
 svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
-svg text { fill: var(--soft); font-size: 12px; font-family: inherit; }
+svg text { fill: var(--soft); font-size: 12px; font-family: inherit; paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
 .tip { position: absolute; pointer-events: none; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 16px rgb(0 0 0 / .1); display: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .two { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 20px; }
 @media (max-width: 800px) { .two { grid-template-columns: 1fr; } main { padding-top: 28px; } section { margin-top: 44px; } }
+@media (max-width: 600px) {
+  #score td, #score th { padding-left: 6px; font-size: 14px; }
+  #score .wide { display: none; }
+  #tests tr, #trades tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  #tests tr:last-child, #trades tr:last-child { border-bottom: 0; }
+  #tests td, #trades td { display: block; border: 0; padding: 2px 0; text-align: left; white-space: normal; width: auto !important; }
+  #trades tr:first-child { display: none; }
+  #trades td:first-child, #trades td:last-child { font-weight: 600; }
+  .card { padding: 16px; }
+}
 .big { font-size: 60px; line-height: 1; letter-spacing: -.03em; font-weight: 620; font-variant-numeric: tabular-nums; }
 .meter { margin-top: 12px; font-size: 14px; }
 .meter div:first-child { display: flex; justify-content: space-between; }
@@ -191,8 +202,8 @@ function growth() {
 }
 function scoreTable() {
   const S = D.periods[period].summary;
-  $("score").innerHTML = `<tr><th></th><th class="n">A year</th><th class="n">Sharpe</th><th class="n">Worst fall</th><th class="n">Months at +1%</th></tr>` +
-    SERIES.filter(s => S[s[0]]).map(([k, name, c]) => `<tr><td><i class="key" style="background:var(${c})"></i>${name}</td><td class="n">${pct(S[k].return_per_year)}</td><td class="n">${S[k].sharpe.toFixed(2)}</td><td class="n">${pct(S[k].max_drawdown)}</td><td class="n">${pct(S[k].months_hit_target, 0)}</td></tr>`).join("");
+  $("score").innerHTML = `<tr><th></th><th class="n">A year</th><th class="n">Sharpe</th><th class="n">Worst fall</th><th class="n wide">Months at +1%</th></tr>` +
+    SERIES.filter(s => S[s[0]]).map(([k, name, c]) => `<tr><td><i class="key" style="background:var(${c})"></i>${name}</td><td class="n">${pct(S[k].return_per_year)}</td><td class="n">${S[k].sharpe.toFixed(2)}</td><td class="n">${pct(S[k].max_drawdown)}</td><td class="n wide">${pct(S[k].months_hit_target, 0)}</td></tr>`).join("");
 }
 
 if (D.tests.length) {
@@ -248,7 +259,7 @@ function helped() {
   const W = Math.max(320, $("helped").clientWidth), small = W < 600, lab = small ? 0 : 250, rowH = small ? 74 : 54, top = small ? 0 : 0, H = rows.length * rowH + 30;
   const m = Math.max(.1, ...rows.flatMap(r => r.v.map(Math.abs))) * 1.25, x0 = lab, w = W - lab - 8, x = v => x0 + w * (v + m) / (2 * m);
   const col = ["var(--soft)", "var(--us)"].slice(-ps.length);
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Change in Sharpe ratio from each factor">`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Change in Sharpe ratio from each factor"><line class="zero" x1="${x(0)}" x2="${x(0)}" y1="0" y2="${H - 30}"/>`;
   rows.forEach((r, i) => {
     const y = i * rowH + (small ? 22 : 8);
     s += `<text x="0" y="${small ? y - 6 : y + 21}" style="fill:var(--ink);font-size:14px">${QUESTION[r.f]}</text>`;
@@ -257,7 +268,7 @@ function helped() {
       s += `<rect x="${a}" y="${yy}" width="${b}" height="13" rx="3" fill="${col[j]}"><title>${PERIOD[ps[j]]}: ${v > 0 ? "+" : ""}${v.toFixed(2)}</title></rect><text x="${v >= 0 ? x(v) + 6 : x(v) - 6}" y="${yy + 11}" text-anchor="${v >= 0 ? "start" : "end"}">${v > 0 ? "+" : ""}${v.toFixed(2)}</text>`;
     });
   });
-  s += `<line class="zero" x1="${x(0)}" x2="${x(0)}" y1="0" y2="${H - 30}"/></svg>`;
+  s += "</svg>";
   $("helped").innerHTML = s + (ps.length > 1 ? `<div style="font-size:13px">${ps.map((p, j) => `<span style="margin-right:18px"><i class="key" style="background:${col[j]}"></i>${PERIOD[p]}</span>`).join("")}</div>` : "");
 }
 

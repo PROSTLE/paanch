@@ -10,7 +10,7 @@
 
 **What this does not prove.** The lead over equal weight is within the range of luck. Failed companies are missing from the data, so all returns are too high; one hidden wipe-out a year would cut ours to about 13%. The 20% limit was overshot because prices gap. Small changes to settings move the return by 2 to 4 points.
 
-**Left out, and why.** News and sentiment: no reliable history. Company accounts: no free data dated by when it was published. Machine learning: equal weights are easier to explain and harder to overfit. Short selling: retail traders cannot hold NSE stock shorts overnight. Live trading: outside the rules.
+**Left out, and why.** News and sentiment: no reliable history. Company accounts: we had no data showing when each number became public. Machine learning: equal weights are easier to explain and harder to overfit. Short selling: ordinary delivery trades cannot hold a short overnight. Live trading: outside the rules.
 
 **AI log.** Claude (Anthropic) wrote most of the code, tests and dashboard, did the research and suggested the market health factor. A second AI reviewer rebuilt the engine without seeing the first one's reasoning.
 
