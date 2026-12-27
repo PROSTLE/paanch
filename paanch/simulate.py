@@ -29,3 +29,8 @@ def fake_actions(long):
     """The one split in the made-up market, in the same form as data/corporate_actions.csv."""
     days = np.sort(long["date"].unique())
     return pd.DataFrame([{"date": pd.Timestamp(days[-100]), "ticker": "FAKE007", "kind": "wrong date", "ratio": 2.0}])
+
+
+def fake_splits(long):
+    """The same split, in the same form as data/splits.csv."""
+    return fake_actions(long)[["date", "ticker", "ratio"]]

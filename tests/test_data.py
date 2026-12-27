@@ -52,8 +52,22 @@ def test_an_unexplained_gap_raises_the_alarm_only_if_it_can_matter():
 
 def test_every_listed_action_has_a_kind_we_handle():
     listed = pd.read_csv(data.ACTIONS)
-    assert set(listed.kind) <= {"demerger", "wrong date", "unverified", "real", "bad price"}
-    assert listed.ratio[listed.kind == "wrong date"].notna().all()
+    assert set(listed.kind) <= {"demerger", "wrong date", "unverified", "real", "bad price", "missing split"}
+    assert listed.ratio[listed.kind.isin(["wrong date", "missing split"])].notna().all()
+
+
+def test_quoted_price_undoes_every_kind_of_split():
+    """Real prices were 1000, 1000, 100, 100: a split and a bonus on day 3, 10 shares for 1.
+    Yahoo divided the old prices by 10 but lists only a split of 5."""
+    close = tables([100, 100, 100, 100])["close"]
+    split = pd.DataFrame({"date": [pd.Timestamp("2024-01-03")], "ticker": ["A"], "ratio": [5.0]})
+    listed = actions(["2024-01-03", "A", "missing split", 2.0])
+    assert (close * data.undo_splits(close, split, listed))["A"].tolist() == [1000, 1000, 100, 100]
+
+    # Yahoo knows the split date but starts dividing a day too early, so day 1 is still the real price.
+    wrong = tables([1000, 200, 200, 200])["close"]
+    listed = actions(["2024-01-02", "A", "wrong date", 5.0])
+    assert (wrong * data.undo_splits(wrong, split, listed))["A"].tolist() == [1000, 1000, 200, 200]
 
 
 def test_fake_holiday_sessions_are_removed():

@@ -8,7 +8,8 @@ import pandas as pd
 FIELDS = ["open", "high", "low", "close", "volume"]
 PRICES = ["open", "high", "low", "close"]
 INDEX_NAMES = ["^NSEI", "NIFTYBEES"]
-ACTIONS = pathlib.Path(__file__).parents[1] / "data" / "corporate_actions.csv"
+DATA = pathlib.Path(__file__).parents[1] / "data"
+ACTIONS, SPLITS = DATA / "corporate_actions.csv", DATA / "splits.csv"
 BIG_GAP = 0.25
 
 
@@ -23,15 +24,17 @@ class Market:
     rupees: pd.DataFrame         # money traded that day, before any price correction
     universe: pd.DataFrame       # True where the stock may be traded that day
     traded_value: pd.DataFrame   # median daily rupees traded
+    to_quoted: pd.DataFrame      # corrected price x this = the price quoted on the exchange that day
     index_fund: pd.Series | None
     log: dict
 
 
 def load(path, cfg):
-    return build(pd.read_parquet(path), cfg, pd.read_csv(ACTIONS, parse_dates=["date"]))
+    splits = pd.read_csv(SPLITS, parse_dates=["date"]) if SPLITS.exists() else None
+    return build(pd.read_parquet(path), cfg, pd.read_csv(ACTIONS, parse_dates=["date"]), splits)
 
 
-def build(long, cfg, actions=None):
+def build(long, cfg, actions=None, splits=None):
     """Turn a long table (date, ticker, open, high, low, close, volume) into a Market.
 
     If the table has adj_close, prices are also corrected for dividends.
@@ -44,6 +47,7 @@ def build(long, cfg, actions=None):
     # Money traded is measured on uncorrected prices. Corrections rescale the past,
     # so a dividend or demerger next year would change which stocks were large today.
     t["rupees"] = t["close"] * t["volume"].replace(0, np.nan)
+    t["quoted"] = t["close"] * undo_splits(t["close"], splits, actions)
     if "adj_close" in long:
         dividends = long.pivot(index="date", columns="ticker", values="adj_close").astype("float64") / t["close"]
         for f in PRICES:
@@ -62,8 +66,9 @@ def build(long, cfg, actions=None):
     keep = keep[keep].index      # stocks that never qualify are dead weight
     t = {k: v[keep] for k, v in t.items()}
     t, corrected = apply_corporate_actions(t, actions)
+    to_quoted = t.pop("quoted") / t["close"]
     fund = smooth_fund(fund, t["close"].index) if fund is not None else None
-    return Market(**t, universe=universe[keep], traded_value=value[keep], index_fund=fund,
+    return Market(**t, universe=universe[keep], traded_value=value[keep], to_quoted=to_quoted, index_fund=fund,
                   log={"dropped_sessions": dropped, "corrected": corrected,
                        "unexplained_gaps": unexplained_gaps(t, universe[keep], actions)})
 
@@ -72,6 +77,25 @@ def drop_bad_prices(long, actions):
     bad = actions.loc[actions.kind == "bad price", ["date", "ticker"]].assign(bad=True)
     marked = long.merge(bad, on=["date", "ticker"], how="left")
     return marked[marked.bad.isna()].drop(columns="bad")
+
+
+def undo_splits(close, splits, actions):
+    """What to multiply Yahoo's close by to get the price people really paid that day.
+
+    Yahoo divides old prices by every later split. That is right for returns, but
+    we can only buy whole shares, and how many we can afford depends on the real
+    price. Without this, a split next year would change what we buy today.
+    """
+    factor = pd.DataFrame(1.0, close.index, close.columns)
+    if splits is not None:
+        for s in splits.itertuples():
+            factor.loc[factor.index < s.date, factor.columns == s.ticker] *= s.ratio
+        if actions is not None:
+            for a in actions[actions.kind == "missing split"].itertuples():      # Yahoo adjusted for it but does not list it
+                factor.loc[factor.index < a.date, factor.columns == a.ticker] *= a.ratio
+            for a in actions[actions.kind == "wrong date"].itertuples():         # Yahoo left the prices before this date alone
+                factor.loc[factor.index < a.date, factor.columns == a.ticker] /= a.ratio
+    return factor
 
 
 def smooth_fund(fund, days):
@@ -104,7 +128,7 @@ def apply_corporate_actions(t, actions):
     t = {k: v.copy() for k, v in t.items()}
     previous = t["close"].ffill().shift(1)
     for a in actions.itertuples():
-        if a.kind in ("real", "bad price") or a.ticker not in t["close"] or a.date not in t["close"].index:
+        if a.kind in ("real", "bad price", "missing split") or a.ticker not in t["close"] or a.date not in t["close"].index:
             continue
         gap = t["open"].at[a.date, a.ticker] / previous.at[a.date, a.ticker]
         scale = 1 / a.ratio if a.ratio == a.ratio else gap

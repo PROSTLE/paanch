@@ -16,8 +16,14 @@ from .decision import BUY, SELL, decide
 
 @dataclass
 class Lot:
-    """Shares of one stock held by one sleeve."""
-    shares: int
+    """Shares of one stock held by one sleeve.
+
+    Prices in our tables are corrected for splits, dividends and spin-offs. `rate`
+    turns them into the price quoted on the day we bought, so shares x rate x price
+    is what those shares, and everything received on them since, are worth.
+    """
+    shares: int                  # whole shares, at the price quoted that day
+    rate: float
     bought: int                  # day number
     buy_price: float
     paid: float                  # everything spent, costs included
@@ -31,7 +37,7 @@ class Lot:
 
     @property
     def value(self):
-        return self.shares * self.price
+        return self.shares * self.rate * self.price
 
 
 @dataclass
@@ -53,7 +59,7 @@ class Backtest:
         self.dates = market.close.index
         self.names = list(market.close.columns)
         self.o, self.h, self.l, self.c = (x.to_numpy() for x in (market.open, market.high, market.low, market.close))
-        self.value = market.traded_value.to_numpy()
+        self.value, self.to_quoted = market.traded_value.to_numpy(), market.to_quoted.to_numpy()
         self.universe = market.universe.to_numpy()
         self.atr = factors["atr"].to_numpy()
         self.scores = {f: factors[f].to_numpy() for f in cfg.factors}
@@ -183,13 +189,14 @@ class Backtest:
         for sleeve, n, rupees, loss_rate, total, score, reason in self.to_buy:
             if not self.can_buy(d, n):
                 continue
-            price = self.o[d, n] * (1 + cfg.slippage)
-            shares = int(min(rupees, self.cash * 0.997) / price)      # keep a little for costs
+            price, rate = self.o[d, n] * (1 + cfg.slippage), self.to_quoted[d, n]
+            quoted = price * rate                                     # what one share cost on that day
+            shares = int(min(rupees, self.cash * 0.997) / quoted + 1e-9)      # keep a little for costs
             if shares < 1:
                 continue
-            paid = shares * price + buy_cost(shares * price, cfg)
+            paid = shares * quoted + buy_cost(shares * quoted, cfg)
             self.cash -= paid
-            self.book[sleeve, n] = Lot(shares, d, price, paid, shares * price * loss_rate, total,
+            self.book[sleeve, n] = Lot(shares, rate, d, quoted, paid, shares * quoted * loss_rate, total,
                                        price - cfg.stop_atr * self.atr[d - 1, n], price, price, score, reason)
         self.to_buy = []
 
@@ -202,7 +209,7 @@ class Backtest:
 
     def close_lot(self, key, d, price, why):
         lot, cfg = self.book.pop(key), self.cfg
-        price *= 1 - cfg.slippage
+        price *= (1 - cfg.slippage) * lot.rate       # per share bought, with later splits and dividends counted in
         got = lot.shares * price - sell_cost(lot.shares * price, cfg)
         self.cash += got
         self.trades.append({

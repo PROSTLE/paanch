@@ -1,17 +1,24 @@
 """Download daily NSE prices from Yahoo Finance into data/prices.parquet.
 
-Usage:  python fetch_data.py [--end 2026-11-28]
+Usage:  python fetch_data.py [--end 2026-11-28] [--only-splits]
 
 Every ticker is downloaded in one request for its whole history. We keep the
 close with and without dividends taken out: the first is right for returns, the
-second for measuring how many rupees really traded.
+second for measuring how many rupees really traded. Yahoo divides old prices by
+every later split, so the splits are saved too (data/splits.csv). They let us
+work out the price that was really quoted on a day, and so how many whole
+shares we could have bought.
 """
 import argparse
 import pathlib
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import pandas as pd
 import yfinance as yf
+
+from paanch import data
+from paanch.config import Config
 
 HERE = pathlib.Path(__file__).parent
 FIELDS = {"Open": "open", "High": "high", "Low": "low", "Close": "close", "Adj Close": "adj_close", "Volume": "volume"}
@@ -86,14 +93,46 @@ def rebuild_session(daily, day):
     return pd.concat([daily[~replaced], new], ignore_index=True)
 
 
+def fetch_splits(names, tries=4):
+    """Every split and bonus up to today, as date, ticker, ratio.
+
+    Up to today and not up to the end of the test, because a split next month
+    has already changed the old prices we download now.
+    """
+    def one(name):
+        for attempt in range(tries):
+            try:
+                h = yf.Ticker(name + ".NS").history(start="2015-01-01", auto_adjust=False, actions=True, raise_errors=True)
+                s = h["Stock Splits"]
+                return [(d.date(), name, r) for d, r in s[s != 0].items()]
+            except Exception as e:
+                error = e
+                time.sleep(3 * (attempt + 1))
+        raise SystemExit(f"No answer for {name} ({error}). Not saving, because a gap would look like 'no splits'.")
+
+    with ThreadPoolExecutor(4) as pool:
+        rows = [r for found in pool.map(one, names) for r in found]
+    return pd.DataFrame(rows, columns=["date", "ticker", "ratio"])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--start", default="2015-01-01")
     ap.add_argument("--end", default="2026-11-28")
+    ap.add_argument("--only-splits", action="store_true", help="keep the prices, refresh data/splits.csv")
     a = ap.parse_args()
+    if not a.only_splits:
+        fetch_prices(a.start, a.end)
+    ever_large = data.load(HERE / "data" / "prices.parquet", Config()).close.columns
+    splits = fetch_splits(ever_large)
+    splits.to_csv(HERE / "data" / "splits.csv", index=False, float_format="%.6g")
+    print("DONE", len(splits), "splits in", len(ever_large), "stocks that were ever in the top 200")
+
+
+def fetch_prices(start, end):
     names = (HERE / "data" / "tickers.txt").read_text().split()
     target = HERE / "data" / "prices.parquet"
-    p, missing = in_batches([n + ".NS" for n in names] + INDICES, start=a.start, end=a.end)
+    p, missing = in_batches([n + ".NS" for n in names] + INDICES, start=start, end=end)
     p["date"] = pd.to_datetime(p["date"]).dt.tz_localize(None).dt.normalize()
     p["volume"] = p["volume"].astype("float64")
     p = p.drop_duplicates(["ticker", "date"])
@@ -103,7 +142,7 @@ def main():
     p = p.sort_values(["ticker", "date"])
     p.to_parquet(target, index=False)
     (HERE / "data" / "missing.txt").write_text("\n".join(missing))
-    print("DONE", p.ticker.nunique(), "tickers", len(p), "rows", p.date.min(), p.date.max(), "missing", len(missing))
+    print("prices:", p.ticker.nunique(), "tickers", len(p), "rows", p.date.min(), p.date.max(), "missing", len(missing))
 
 
 if __name__ == "__main__":

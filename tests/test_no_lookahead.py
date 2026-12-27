@@ -33,6 +33,31 @@ def test_trades_do_not_change_when_the_future_is_deleted(long, market, scores, c
     pd.testing.assert_frame_equal(closed, again)
 
 
+def test_later_splits_and_dividends_do_not_change_how_many_shares_we_buy(long, cfg):
+    """Download the same past twice: once today, and once after splits, dividends and
+    a spin-off have rewritten every old price. Each order must be the same, share for share."""
+    days = pd.DatetimeIndex(sorted(long.date.unique()))
+    start, day = days[600], days[900]
+    past = long[long.date <= day].assign(adj_close=lambda x: x.close)
+    number = past.ticker.str[-3:].astype(int)
+    ratio = number.map(lambda n: (1, 2, 5, 10)[n % 4]).astype(float)
+    dividend = number.map(lambda n: 1 - 0.07 * (n % 5))
+    later = past.copy()
+    for f in ("open", "high", "low", "close"):
+        later[f] /= ratio
+    later["volume"] *= ratio
+    later["adj_close"] = later.close * dividend
+    splits = pd.DataFrame({"date": days[-1], "ticker": past.ticker, "ratio": ratio}).drop_duplicates("ticker")
+
+    def trades(table, splits):
+        m = data.build(table, cfg, None, splits)
+        return engine.run(m, factors.compute_all(m, cfg), cfg, start, day).trades
+
+    before, after = trades(past, None), trades(later, splits)
+    assert len(before) > 50 and (ratio > 1).any()
+    pd.testing.assert_frame_equal(before, after)
+
+
 def test_a_later_split_does_not_change_who_was_large_today(long, market, cfg):
     """The made-up market has a split near its end. It must not reach back into the universe."""
     assert any(g["ticker"] == "FAKE007" for g in market.log["corrected"])

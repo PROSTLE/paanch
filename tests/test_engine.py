@@ -39,7 +39,8 @@ def test_buys_happen_the_day_after_a_buy_decision(result, market):
 
 def test_buy_price_is_the_open_plus_slippage(result, market, cfg):
     t = result.trades.iloc[0]
-    assert t.buy_price == pytest.approx(market.open.at[t.bought, t.ticker] * (1 + cfg.slippage))
+    quoted = market.open.at[t.bought, t.ticker] * market.to_quoted.at[t.bought, t.ticker]
+    assert t.buy_price == pytest.approx(quoted * (1 + cfg.slippage))
 
 
 def test_planned_loss_stays_inside_the_limit(result, cfg):
@@ -83,7 +84,7 @@ def replace_tables(market):
 
 def give_lot(bt, d, stop, shares=10):
     price = bt.o[d, 0]
-    bt.book[0, 0] = engine.Lot(shares, d, price, shares * price, 0, 1e6, stop, price, price, 80, "")
+    bt.book[0, 0] = engine.Lot(shares, 1.0, d, price, shares * price, 0, 1e6, stop, price, price, 80, "")
 
 
 def test_gap_below_the_stop_fills_at_the_open(market, scores, cfg):

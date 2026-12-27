@@ -7,7 +7,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parents[1]))
 
 from paanch import data, factors                    # noqa: E402
 from paanch.config import Config                    # noqa: E402
-from paanch.simulate import fake_actions, fake_market   # noqa: E402
+from paanch.simulate import fake_actions, fake_market, fake_splits   # noqa: E402
 
 
 @pytest.fixture(scope="session")
@@ -22,7 +22,7 @@ def long():
 
 @pytest.fixture(scope="session")
 def market(long, cfg):
-    return data.build(long, cfg, fake_actions(long))
+    return data.build(long, cfg, fake_actions(long), fake_splits(long))
 
 
 @pytest.fixture(scope="session")

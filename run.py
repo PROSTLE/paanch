@@ -147,10 +147,10 @@ def explain(cfg, ticker, date):
 
 
 def demo(cfg):
-    from paanch.simulate import fake_actions, fake_market
+    from paanch.simulate import fake_actions, fake_market, fake_splits
     print("Made-up market: this shows the system works, not that it makes money.")
     long = fake_market()
-    market = data.build(long, cfg, fake_actions(long))
+    market = data.build(long, cfg, fake_actions(long), fake_splits(long))
     days = market.close.index
     out, result, _ = study(market, factors.compute_all(market, cfg), cfg, str(days[600].date()), str(days[-1].date()), rounds=20)
     show(out)
