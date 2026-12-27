@@ -3,7 +3,7 @@
 A system that looks at 200 large NSE stocks and says BUY, SELL or STAY OUT, with a reason for every answer. "Paanch" is Hindi for five: it uses five factors.
 
 - **Results:** [REPORT.md](REPORT.md)
-- **Dashboard:** open `site/index.html` in a browser. It is one file and works offline.
+- **Dashboard:** open `site/index.html` in a browser. It is one file and works offline. The look follows UpCrest, an earlier project of mine. The code was written for this one.
 - **What we decided, and when:** [PLAN.md](PLAN.md), written before the first backtest and only added to since.
 
 ## Run it

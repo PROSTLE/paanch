@@ -212,7 +212,7 @@ def page_data(results, home, cfg):
             "weeks": [str(d.date()) for d in weeks], "locked_start": cfg.locked_start,
             "health": health.to_numpy().tolist(),
             "who": base64.b64encode(who.tobytes()).decode(), "scores": base64.b64encode(values.tobytes()).decode(),
-            "rules": {"buy": cfg.buy_score, "stop": cfg.health_stop, "half": cfg.health_half},
+            "rules": {"buy": cfg.buy_score, "sell": cfg.sell_score, "stop": cfg.health_stop, "half": cfg.health_half},
             "typical": {n: {k: median(v[k] for v in results[n]["tiny_changes"].values()) for k in ("return_per_year", "sharpe", "max_drawdown")}
                         for n in ("locked", "dev") if n in results},
             "original": json.loads((home / "results" / "original" / "locked.json").read_text()),
