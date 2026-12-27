@@ -85,10 +85,10 @@ def markdown(results, home, cfg):
 
 
 def success_tests(r):
-    """The three tests we set in PLAN.md before the first backtest."""
+    """The three tests in PLAN.md, all fixed before the locked run."""
     tests = success_rows(r)
-    return (f"\n## Did it pass? {sum(ok for _, ok, _ in tests)} of 3\n\nWe set these tests before the first backtest. "
-            "They were judged once, on years we had not looked at.\n\n"
+    return (f"\n## Did it pass? {sum(ok for _, ok, _ in tests)} of 3\n\nWe set the first two tests before the first backtest. "
+            "The third was made stricter later, before the locked run (Change 4 in PLAN.md). All were judged once, on the locked years.\n\n"
             + table(["Test", "Result", "Numbers"], [[t, "passed" if ok else "**failed**", n] for t, ok, n in tests]) + "\n")
 
 

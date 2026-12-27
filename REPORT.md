@@ -5,7 +5,7 @@ All numbers are after costs and come from the files in `results/`. Rebuild with 
 
 ## Did it pass? 2 of 3
 
-We set these tests before the first backtest. They were judged once, on years we had not looked at.
+We set the first two tests before the first backtest. The third was made stricter later, before the locked run (Change 4 in PLAN.md). All were judged once, on the locked years.
 
 | Test | Result | Numbers |
 | --- | --- | --- |

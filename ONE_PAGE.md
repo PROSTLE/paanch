@@ -6,7 +6,7 @@
 
 **Limits.** 1% of money at risk per stock, 8% in one stock, stop at 5 average daily ranges, everything sold if the portfolio falls 20%. Target: 1% a month.
 
-**Result on locked years (2023 to 2026, run once).** 18.1% a year after costs, Sharpe 1.26, worst fall 24.2%. All 200 stocks equally: 18.1%, 1.07, 22.9%. NIFTY 50 fund: 10.3%, 0.92, 15.2%. We set three tests before starting and passed two. We failed "smaller fall than equal weight". Market health helped from 2016 to 2022 but hurt from 2023 to 2026.
+**Result on locked years (2023 to 2026, run once).** 18.1% a year after costs, Sharpe 1.26, worst fall 24.2%. All 200 stocks equally: 18.1%, 1.07, 22.9%. NIFTY 50 fund: 10.3%, 0.92, 15.2%. We fixed three tests before this run and passed two. We failed "smaller fall than equal weight". Market health helped from 2016 to 2022 but hurt from 2023 to 2026.
 
 **What this does not prove.** The lead over equal weight is within the range of luck. Failed companies are missing from the data, so all returns are too high; one hidden wipe-out a year would cut ours to about 13%. The 20% limit was overshot because prices gap. Small changes to settings move the return by 2 to 4 points.
 
