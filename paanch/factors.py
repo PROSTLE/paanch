@@ -44,9 +44,8 @@ def conviction(m, cfg):
 
     Why: a rise backed by heavy trading is harder to fake than a quiet one.
     """
-    money = m.close * m.volume
-    signed = (money * np.sign(daily_returns(m))).rolling(cfg.conviction_days, min_periods=50).sum()
-    total = money.rolling(cfg.conviction_days, min_periods=50).sum()
+    signed = (m.rupees * np.sign(daily_returns(m))).rolling(cfg.conviction_days, min_periods=50).sum()
+    total = m.rupees.rolling(cfg.conviction_days, min_periods=50).sum()
     return rank_in_universe(signed / total, m.universe)
 
 
@@ -73,8 +72,7 @@ def busier(m, cfg):
 
     Why: stocks that suddenly attract attention have tended to earn more soon after.
     """
-    money = m.close * m.volume
-    return rank_in_universe(money.rolling(21, min_periods=15).mean() / money.rolling(126, min_periods=100).mean(),
+    return rank_in_universe(m.rupees.rolling(21, min_periods=15).mean() / m.rupees.rolling(126, min_periods=100).mean(),
                             m.universe)
 
 
@@ -87,6 +85,9 @@ def market_health(m, cfg):
       breadth       share of stocks above their 200-day average
       steadiness    how quiet the average stock is, against its own last 3 years
       independence  whether stocks move on their own news or all together
+
+    The last two compare today with the last 756 days. Prices start in January
+    2015, so before early 2019 they use whatever history exists, at least 126 days.
     """
     r = daily_returns(m).where(m.universe.shift(1, fill_value=False))
     average = r.mean(axis=1)

@@ -4,6 +4,7 @@ from dataclasses import replace
 import numpy as np
 
 from . import engine, evaluate
+from .costs import buy_cost, sell_cost
 
 
 def remove_one_factor(market, factors, cfg, start, end):
@@ -29,6 +30,52 @@ def nearby_settings(market, factors, cfg, start, end):
         for v in values:
             tests[f"{field} = {v}"] = replace(cfg, **{field: v})
     return {name: _score(market, factors, c, start, end) for name, c in tests.items()}
+
+
+def same_trades_other_costs(result, cfg):
+    """Keep every trade and share count, change only the slippage. More slippage must always cost more."""
+    t, out = result.trades, {}
+    bare_buy, bare_sell = t.buy_price / (1 + cfg.slippage), t.sell_price / (1 - cfg.slippage)
+    for s in (0.0, 0.001, 0.002, 0.003, 0.005):
+        spent = t.shares * bare_buy * (1 + s)
+        got = t.shares * bare_sell * (1 - s)
+        profit = sum(g - sell_cost(g, cfg) - b - buy_cost(b, cfg) for g, b in zip(got, spent))
+        out[f"{s:.2%}"] = float(profit)
+    return out
+
+
+def tiny_changes(market, factors, cfg, start, end):
+    """How much does the result move when slippage changes by almost nothing?"""
+    return {f"{s:.3%}": _score(market, factors, replace(cfg, slippage=s), start, end)
+            for s in np.arange(0.0005, 0.00151, 0.0001)}
+
+
+def momentum_only(market, factors, cfg, start, end):
+    """Is the five-factor system worth its extra parts?"""
+    one = replace(cfg, factors=("momentum",))
+    return {"momentum only": _score(market, factors, replace(one, use_health=False), start, end),
+            "momentum and market health": _score(market, factors, one, start, end)}
+
+
+def factor_overlap(factors, cfg, start, end):
+    """Average correlation between each pair of stock factors on the same day."""
+    t = {f: factors[f].loc[start:end].iloc[::5] for f in cfg.factors}
+    return {a: {b: float(t[a].corrwith(t[b], axis=1).mean()) for b in cfg.factors} for a in cfg.factors}
+
+
+def how_often_it_matters(market, factors, cfg, start, end):
+    """Share of stocks bought by all factors together that would not be bought without this one."""
+    days = market.universe.loc[start:end].index[::5]
+    total = sum(factors[f].loc[days] for f in cfg.factors)
+    n = len(cfg.factors)
+    buys = total / n >= cfg.buy_score
+    out = {}
+    for f in cfg.factors:
+        others = (total - factors[f].loc[days]) / (n - 1) >= cfg.buy_score
+        out[f] = float((buys & ~others).to_numpy().sum() / buys.to_numpy().sum())
+    health = factors["health"]["health"].loc[days]
+    out["market_health"] = float(buys.sum(axis=1)[health < cfg.health_stop].sum() / buys.to_numpy().sum())
+    return out
 
 
 def without_best_stock(market, factors, cfg, result, start, end):

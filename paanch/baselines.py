@@ -11,7 +11,7 @@ from .factors import rank_in_universe
 def equal_weight(market, cfg, start, end):
     """Hold all 200 stocks equally, rebalanced monthly, with percentage costs and slippage.
 
-    We leave out the flat Rs 20 fee per sale. A sensible investor would not pay it
+    Fractions of a share are allowed, and we leave out the flat Rs 20 fee per sale. A sensible investor would not pay it
     on 100 tiny trims a month, and charging it would make this rival too easy to beat.
     """
     days = market.close.loc[start:end].index
@@ -33,6 +33,16 @@ def equal_weight(market, cfg, start, end):
             weights = new
         curve.append(value)
     return pd.Series(curve, days) * cfg.capital
+
+
+def same_cash_level(equal, invested):
+    """The equal-weight portfolio, but holding cash exactly when we did.
+
+    If this does as well as we do, our edge is only in when we were in the market.
+    Yesterday's level is used, and changing it is free, which favours this rival.
+    """
+    r = equal.pct_change().fillna(0) * invested.shift(1).fillna(0)
+    return (1 + r).cumprod() * equal.iloc[0]
 
 
 def index_fund(market, cfg, start, end):
@@ -65,8 +75,8 @@ def random_scores_test(market, factors, cfg, start, end, rounds=200, seed=11):
             fake[f] = rank_in_universe(table, member).reindex(days)
         r = run(market, fake, cfg, start, end)
         s = summary(r.equity)
-        results.append((s["return_per_year"], s["sharpe"], s["max_drawdown"], len(r.trades)))
-    return pd.DataFrame(results, columns=["return_per_year", "sharpe", "max_drawdown", "trades"])
+        results.append((s["return_per_year"], s["sharpe"], s["max_drawdown"], len(r.trades), r.invested.mean()))
+    return pd.DataFrame(results, columns=["return_per_year", "sharpe", "max_drawdown", "trades", "invested"])
 
 
 def weekly_memory(scores):

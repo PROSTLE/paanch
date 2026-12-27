@@ -7,7 +7,7 @@ from scipy.stats import norm
 def summary(equity, trades=None, target=0.01, cash_rate=0.06):
     r = equity.pct_change().dropna()
     years = (equity.index[-1] - equity.index[0]).days / 365.25
-    months = equity.resample("ME").last().pct_change().dropna()
+    months = monthly_returns(equity)
     out = {
         "return_per_year": (equity.iloc[-1] / equity.iloc[0]) ** (1 / years) - 1,
         "volatility": r.std() * np.sqrt(252),
@@ -29,6 +29,12 @@ def summary(equity, trades=None, target=0.01, cash_rate=0.06):
             "average_days_held": trades.days.mean(),
         }
     return out
+
+
+def monthly_returns(equity):
+    """One return per calendar month. The first month starts from the first day's value."""
+    ends = equity.resample("ME").last()
+    return ends / ends.shift(1).fillna(equity.iloc[0]) - 1
 
 
 def sharpe(r):

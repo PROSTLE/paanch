@@ -175,13 +175,13 @@ class Backtest:
         for key in list(self.to_sell):
             if key not in self.book:
                 del self.to_sell[key]
-            elif self.can_trade(d, key[1]):
+            elif self.can_sell(d, key[1]):
                 self.close_lot(key, d, self.o[d, key[1]], self.to_sell.pop(key))
 
     def buy_at_open(self, d):
         cfg = self.cfg
         for sleeve, n, rupees, loss_rate, total, score, reason in self.to_buy:
-            if not self.can_trade(d, n):
+            if not self.can_buy(d, n):
                 continue
             price = self.o[d, n] * (1 + cfg.slippage)
             shares = int(min(rupees, self.cash * 0.997) / price)      # keep a little for costs
@@ -196,7 +196,7 @@ class Backtest:
     def check_stops(self, d):
         for key, lot in list(self.book.items()):
             n = key[1]
-            if self.can_trade(d, n) and self.l[d, n] <= lot.stop:
+            if self.can_sell(d, n) and self.l[d, n] <= lot.stop:
                 self.close_lot(key, d, min(self.o[d, n], lot.stop), "stop hit")   # a gap down fills at the open
                 self.to_sell.pop(key, None)
 
@@ -221,6 +221,13 @@ class Backtest:
                     lot.stop = np.fmax(lot.stop, lot.top - self.cfg.stop_atr * self.atr[d, n])
         return sum(lot.value for lot in self.book.values())
 
-    def can_trade(self, d, n):
-        """False with no price, or when the stock is locked at one price all day (circuit limit)."""
-        return self.o[d, n] == self.o[d, n] and self.h[d, n] > self.l[d, n]
+    # A stock at its circuit limit can show one price all day. Locked up, nobody sells
+    # to us. Locked down, nobody buys from us.
+    def can_buy(self, d, n):
+        return self.has_price(d, n) and (self.h[d, n] > self.l[d, n] or self.c[d, n] < self.c[d - 1, n])
+
+    def can_sell(self, d, n):
+        return self.has_price(d, n) and (self.h[d, n] > self.l[d, n] or self.c[d, n] > self.c[d - 1, n])
+
+    def has_price(self, d, n):
+        return self.o[d, n] == self.o[d, n]

@@ -23,3 +23,9 @@ def fake_market(stocks=260, days=1100, seed=3):
         "open": open_.ravel(), "high": (np.maximum(open_, close) * (1 + wiggle)).ravel(),
         "low": (np.minimum(open_, close) * (1 - wiggle)).ravel(), "close": close.ravel(), "volume": volume.ravel()})
     return long
+
+
+def fake_actions(long):
+    """The one split in the made-up market, in the same form as data/corporate_actions.csv."""
+    days = np.sort(long["date"].unique())
+    return pd.DataFrame([{"date": pd.Timestamp(days[-100]), "ticker": "FAKE007", "kind": "wrong date", "ratio": 2.0}])

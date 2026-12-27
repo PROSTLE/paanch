@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from paanch import engine
+from paanch import engine, evaluate, experiments
 from paanch.costs import buy_cost, sell_cost
 
 
@@ -100,6 +100,25 @@ def test_cannot_sell_when_locked_at_the_circuit_limit(market, scores, cfg):
     give_lot(bt, len(m.close) - 2, stop=90)
     bt.check_stops(len(m.close) - 1)
     assert (0, 0) in bt.book
+
+
+def test_circuit_limits_block_only_the_impossible_side(market, scores, cfg):
+    d = len(market.close) - 1
+    for price, buy, sell in ((80, True, False), (120, False, True)):
+        m = one_stock_market(market, {"open": [100, price], "high": [101, price], "low": [99, price], "close": [100, price]})
+        bt = engine.Backtest(m, scores, cfg, m.close.index[-5], m.close.index[-1])
+        assert (bt.can_buy(d, 0), bt.can_sell(d, 0)) == (buy, sell)
+
+
+def test_with_the_same_trades_more_slippage_always_costs_more(result, cfg):
+    profit = list(experiments.same_trades_other_costs(result, cfg).values())
+    assert profit == sorted(profit, reverse=True)
+    assert experiments.same_trades_other_costs(result, cfg)["0.10%"] == pytest.approx(result.trades.profit.sum(), rel=1e-6)
+
+
+def test_every_month_is_counted():
+    days = pd.bdate_range("2023-01-02", "2026-11-27")
+    assert len(evaluate.monthly_returns(pd.Series(1.0, days))) == 47
 
 
 def test_circuit_breaker_sells_everything_and_waits(market, scores, cfg):

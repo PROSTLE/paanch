@@ -1,4 +1,6 @@
 """The most important property: tomorrow's prices must not change today's answer."""
+from dataclasses import replace
+
 import pandas as pd
 
 from paanch import data, engine, factors
@@ -33,9 +35,27 @@ def test_trades_do_not_change_when_the_future_is_deleted(long, market, scores, c
 
 def test_a_later_split_does_not_change_who_was_large_today(long, market, cfg):
     """The made-up market has a split near its end. It must not reach back into the universe."""
-    assert any(g["ticker"] == "FAKE007" for g in market.log["repaired_gaps"])
+    assert any(g["ticker"] == "FAKE007" for g in market.log["corrected"])
     day = market.close.index[800]
     past = data.build(long[long.date <= day], cfg)
     now = set(market.universe.columns[market.universe.loc[day]])
     then = set(past.universe.columns[past.universe.loc[day]])
     assert now == then
+
+
+def test_the_rest_of_the_day_does_not_change_orders_placed_at_the_open(market, scores, cfg):
+    """Change tomorrow's high, low, close and volume. What we buy at tomorrow's open must stay the same."""
+    days = market.close.index
+    checked = 0
+    review_day = engine.Backtest(market, scores, cfg, days[0], days[-1]).review_day
+    for d in [d for d in range(700, 1000) if review_day[d - 1]][::2]:
+        rest = {f: getattr(market, f).copy() for f in ("high", "low", "close", "volume", "rupees")}
+        for f, change in (("high", 1.2), ("low", 0.97), ("close", 1.1), ("volume", 9), ("rupees", 9)):
+            rest[f].iloc[d] *= change
+        a = engine.Backtest(market, scores, cfg, days[600], days[d])
+        b = engine.Backtest(replace(market, **rest), scores, cfg, days[600], days[d])
+        bought = [{(t["ticker"], t["sleeve"], t["shares"], t["buy_price"]) for t in x.run().trades.to_dict("records")
+                   if t["bought"] == days[d]} for x in (a, b)]
+        assert bought[0] == bought[1]
+        checked += len(bought[0])
+    assert checked > 20
