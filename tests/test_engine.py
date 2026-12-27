@@ -31,6 +31,7 @@ def test_never_borrows(result):
 def test_buys_happen_the_day_after_a_buy_decision(result, market):
     days = market.close.index
     decided = result.decisions[result.decisions.action == "BUY"]
+    assert len(result.trades) > 50
     allowed = set(zip(decided.sleeve, decided.ticker, decided.date))
     for t in result.trades.itertuples():
         assert (t.sleeve, t.ticker, days[days.get_loc(t.bought) - 1]) in allowed
@@ -42,12 +43,30 @@ def test_buy_price_is_the_open_plus_slippage(result, market, cfg):
 
 
 def test_planned_loss_stays_inside_the_limit(result, cfg):
-    sleeve_money = cfg.capital / cfg.sleeves
-    assert (result.trades.planned_loss <= cfg.risk_per_trade * sleeve_money * 2.0).all()
+    t = result.trades
+    assert (t.planned_loss <= cfg.risk_per_stock * t.money_then / cfg.sleeves * 1.001).all()
 
 
-def test_no_position_is_bought_too_large(result, cfg):
-    assert result.trades.spent.max() < cfg.max_weight * result.equity.max() / cfg.sleeves * 1.5
+def test_one_stock_stays_near_its_limit_across_all_sleeves(market, scores, cfg):
+    """A stock may drift above 8% between reviews, but never by much."""
+    days = market.close.index
+    bt = engine.Backtest(market, scores, cfg, days[600], days[-1])
+    seen, mark = [], bt.mark_to_market
+
+    def watch(d):
+        held = mark(d)
+        if held:
+            seen.append(max(bt.stock_value(n) for _, n in bt.book) / (bt.cash + held))
+        return held
+
+    bt.mark_to_market = watch
+    bt.run()
+    assert max(seen) < cfg.max_weight * 1.35
+
+
+def test_each_week_only_one_sleeve_decides(result):
+    assert (result.decisions.groupby("date").sleeve.nunique() == 1).all()
+    assert set(result.decisions.sleeve) == {0, 1, 2, 3}
 
 
 def one_stock_market(market, prices):
@@ -62,15 +81,15 @@ def replace_tables(market):
     return replace(market, **{f: getattr(market, f).copy() for f in ("open", "high", "low", "close", "volume")})
 
 
-def make_position(bt, d, stop, shares=10):
+def give_lot(bt, d, stop, shares=10):
     price = bt.o[d, 0]
-    bt.book[0] = engine.Position(0, shares, d, price, shares * price, 0, stop, price, 80, "", price)
+    bt.book[0, 0] = engine.Lot(shares, d, price, shares * price, 0, 1e6, stop, price, price, 80, "")
 
 
 def test_gap_below_the_stop_fills_at_the_open(market, scores, cfg):
     m = one_stock_market(market, {"open": [100, 70], "high": [101, 72], "low": [99, 65], "close": [100, 68]})
     bt = engine.Backtest(m, scores, cfg, m.close.index[-5], m.close.index[-1])
-    make_position(bt, len(m.close) - 2, stop=90)
+    give_lot(bt, len(m.close) - 2, stop=90)
     bt.check_stops(len(m.close) - 1)
     assert bt.trades[0]["sell_price"] == pytest.approx(70 * (1 - cfg.slippage))
 
@@ -78,9 +97,9 @@ def test_gap_below_the_stop_fills_at_the_open(market, scores, cfg):
 def test_cannot_sell_when_locked_at_the_circuit_limit(market, scores, cfg):
     m = one_stock_market(market, {"open": [100, 80], "high": [101, 80], "low": [99, 80], "close": [100, 80]})
     bt = engine.Backtest(m, scores, cfg, m.close.index[-5], m.close.index[-1])
-    make_position(bt, len(m.close) - 2, stop=90)
+    give_lot(bt, len(m.close) - 2, stop=90)
     bt.check_stops(len(m.close) - 1)
-    assert 0 in bt.book
+    assert (0, 0) in bt.book
 
 
 def test_circuit_breaker_sells_everything_and_waits(market, scores, cfg):
@@ -89,7 +108,7 @@ def test_circuit_breaker_sells_everything_and_waits(market, scores, cfg):
     for f in ("open", "high", "low", "close"):
         table = getattr(m, f)
         table.iloc[crash:] *= np.linspace(1, 0.4, len(table) - crash)[:, None]
-    nervous = replace(cfg, max_drawdown=0.05, stop_atr=50, use_health=False, capital=250_000, risk_per_trade=1)
+    nervous = replace(cfg, max_drawdown=0.05, stop_atr=50, use_health=False, risk_per_stock=1)
     r = engine.Backtest(m, scores, nervous, m.close.index[700], m.close.index[-1]).run()
     assert r.pauses
     pause = r.equity.index.get_loc(pd.Timestamp(r.pauses[0]))

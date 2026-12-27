@@ -117,5 +117,5 @@ def page_data(results, home, cfg):
             "weeks": [str(d.date()) for d in weeks], "locked_start": cfg.locked_start,
             "health": health.to_numpy().tolist(),
             "who": base64.b64encode(who.tobytes()).decode(), "scores": base64.b64encode(values.tobytes()).decode(),
-            "rules": {"buy": cfg.buy_score, "agree": cfg.min_agree, "stop": cfg.health_stop, "half": cfg.health_half},
+            "rules": {"buy": cfg.buy_score, "stop": cfg.health_stop, "half": cfg.health_half},
             "capital": cfg.capital, "target": cfg.monthly_target, "periods": periods}

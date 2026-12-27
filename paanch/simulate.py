@@ -14,6 +14,10 @@ def fake_market(stocks=260, days=1100, seed=3):
     open_ = np.vstack([close[:1], close[:-1]]) * (1 + rng.normal(0, 0.003, close.shape))
     wiggle = np.abs(rng.normal(0, 0.008, close.shape))
     volume = rng.lognormal(13, 0.4, close.shape) * rng.uniform(0.3, 3, stocks)
+    split = days - 100                              # one stock splits 2 for 1 and nobody adjusts the price
+    for table in (open_, close):
+        table[split:, 7] /= 2
+    volume[split:, 7] *= 2
     long = pd.DataFrame({
         "date": np.repeat(dates, stocks), "ticker": np.tile([f"FAKE{i:03d}" for i in range(stocks)], days),
         "open": open_.ravel(), "high": (np.maximum(open_, close) * (1 + wiggle)).ravel(),

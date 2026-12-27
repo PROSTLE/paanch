@@ -19,7 +19,7 @@ def test_the_page_and_the_engine_agree():
     health = [int(x) for x in rng.integers(0, 101, 4000)]
     code = ("const {decide}=require('./decide.js');const [r,h,k]=JSON.parse(require('fs').readFileSync(0));"
             "console.log(JSON.stringify(r.map((x,i)=>decide(x,h[i],k).action)))")
-    rules = {"buy": cfg.buy_score, "agree": cfg.min_agree, "stop": cfg.health_stop}
+    rules = {"buy": cfg.buy_score, "stop": cfg.health_stop}
     page = json.loads(subprocess.run(["node", "-e", code], cwd=SITE, input=json.dumps([rows, health, rules]),
                                      capture_output=True, text=True, check=True).stdout)
     engine = [decide({f: float("nan") if v is None else v for f, v in zip(cfg.factors, r)}, h, False, cfg).action

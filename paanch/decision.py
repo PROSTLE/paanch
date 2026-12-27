@@ -28,8 +28,6 @@ def decide(scores, health, held, cfg):
         return Decision(SELL if held else STAY_OUT, float("nan"), "not enough data, or no longer in the top 200")
 
     score = sum(values) / len(values)
-    agree = sum(v >= 50 for v in values)
-    needed = min(cfg.min_agree, len(values))
     why = explain(scores, cfg.factors)
 
     if held:
@@ -39,11 +37,9 @@ def decide(scores, health, held, cfg):
 
     if score < cfg.buy_score:
         return Decision(STAY_OUT, score, f"score {score:.0f} is below {cfg.buy_score:.0f}: {why}")
-    if agree < needed:
-        return Decision(STAY_OUT, score, f"only {agree} of {len(values)} factors agree: {why}")
     if cfg.use_health and not health >= cfg.health_stop:
         return Decision(STAY_OUT, score, f"good stock, unhealthy market (health {health:.0f}): {why}")
-    return Decision(BUY, score, f"score {score:.0f}, {agree} of {len(values)} factors agree: {why}")
+    return Decision(BUY, score, f"score {score:.0f}: {why}")
 
 
 def explain(scores, factors):

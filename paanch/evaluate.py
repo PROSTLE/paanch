@@ -4,7 +4,7 @@ import pandas as pd
 from scipy.stats import norm
 
 
-def summary(equity, trades=None, target=0.01):
+def summary(equity, trades=None, target=0.01, cash_rate=0.06):
     r = equity.pct_change().dropna()
     years = (equity.index[-1] - equity.index[0]).days / 365.25
     months = equity.resample("ME").last().pct_change().dropna()
@@ -12,6 +12,7 @@ def summary(equity, trades=None, target=0.01):
         "return_per_year": (equity.iloc[-1] / equity.iloc[0]) ** (1 / years) - 1,
         "volatility": r.std() * np.sqrt(252),
         "sharpe": sharpe(r),
+        "sharpe_over_cash": sharpe(r - cash_rate / 252),
         "max_drawdown": drawdown(equity).min(),
         "months": len(months),
         "months_up": float((months > 0).mean()),
@@ -46,10 +47,10 @@ def by_year(equity):
 
 
 def sharpe_difference_interval(a, b, rounds=2000, block=21, seed=7):
-    """90% range for Sharpe(a) - Sharpe(b). Resamples whole months, because days are not independent."""
+    """90% range for Sharpe(a) - Sharpe(b). Resamples blocks of 21 days, because days are not independent."""
     x = pd.concat([a.pct_change(), b.pct_change()], axis=1).dropna().to_numpy()
     rng, n = np.random.default_rng(seed), len(x)
-    starts = rng.integers(0, n - block, size=(rounds, n // block + 1))
+    starts = rng.integers(0, n - block + 1, size=(rounds, n // block + 1))
     rows = (starts[:, :, None] + np.arange(block)).reshape(rounds, -1)[:, :n]
     s = x[rows]
     sh = s.mean(axis=1) / s.std(axis=1) * np.sqrt(252)
@@ -58,17 +59,15 @@ def sharpe_difference_interval(a, b, rounds=2000, block=21, seed=7):
             "chance_better": float((diff > 0).mean())}
 
 
-def deflated_sharpe(r, all_sharpes):
-    """Probability that the true Sharpe is above what luck alone gives the best of N tries.
+def deflated_sharpe(equity, tried_sharpes, tries):
+    """Chance that the true Sharpe ratio beats what the best of many useless tries would show.
 
-    Bailey and Lopez de Prado (2014). all_sharpes: yearly Sharpe of every variant we tried.
+    Bailey and Lopez de Prado (2014). tried_sharpes gives the spread between the
+    variants we recorded; tries is how many we count, which can be higher.
     """
-    n, trials = len(r), len(all_sharpes)
-    if trials < 2:
-        return float("nan")
-    spread = np.std(all_sharpes, ddof=1) / np.sqrt(252)
+    r = equity.pct_change().dropna()
+    spread = np.std(tried_sharpes, ddof=1) / np.sqrt(252)
     e = 0.5772156649
-    lucky = spread * ((1 - e) * norm.ppf(1 - 1 / trials) + e * norm.ppf(1 - 1 / (trials * np.e)))
-    s = r.mean() / r.std()
-    skew, kurt = r.skew(), r.kurt() + 3
-    return float(norm.cdf((s - lucky) * np.sqrt(n - 1) / np.sqrt(1 - skew * s + (kurt - 1) / 4 * s ** 2)))
+    lucky = spread * ((1 - e) * norm.ppf(1 - 1 / tries) + e * norm.ppf(1 - 1 / (tries * np.e)))
+    s, skew, kurt = r.mean() / r.std(), r.skew(), r.kurt() + 3
+    return float(norm.cdf((s - lucky) * np.sqrt(len(r) - 1) / np.sqrt(1 - skew * s + (kurt - 1) / 4 * s ** 2)))

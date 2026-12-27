@@ -48,7 +48,8 @@ def study(market, scores, cfg, start, end, rounds=200):
         "by_year": {k: {str(y): float(v) for y, v in evaluate.by_year(c).items()} for k, c in curves.items()},
         "average_invested": float(result.invested.mean()),
         "pauses": result.pauses,
-        "worst_trade_share_of_sleeve": worst_trade(result, cfg),
+        "worst_lot": worst_lot(result, cfg),
+        "best_stock": experiments.without_best_stock(market, scores, cfg, result, start, end),
         "random_scores": beat_random(market, scores, cfg, start, end, result, rounds),
         "sharpe_vs_rivals": {k: evaluate.sharpe_difference_interval(result.equity, v)
                              for k, v in curves.items() if k != "paanch"},
@@ -69,8 +70,10 @@ def beat_random(market, scores, cfg, start, end, result, rounds=200):
             "beats_share_return": float((luck.return_per_year < ours["return_per_year"]).mean())}
 
 
-def worst_trade(result, cfg):
-    return float(result.trades.profit.min() / (cfg.capital / cfg.sleeves))
+def worst_lot(result, cfg):
+    """Largest loss on one lot, as a share of its sleeve's money when we decided to buy it."""
+    share = result.trades.profit / (result.trades.money_then / cfg.sleeves)
+    return {"loss": float(share.min()), "over_limit": int((share < -1.1 * cfg.risk_per_stock).sum()), "lots": len(share)}
 
 
 def save(name, out, result, curves):
@@ -86,11 +89,11 @@ def save(name, out, result, curves):
 
 def show(out):
     print(f"\n{out['period'][0]} to {out['period'][1]}, after costs")
-    print(f"{'':16}{'a year':>9}{'Sharpe':>8}{'worst fall':>12}{'months >= 1%':>14}")
+    print(f"{'':16}{'a year':>9}{'Sharpe':>8}{'over 6% cash':>14}{'worst fall':>12}{'months >= 1%':>14}")
     for k in ("paanch", "nifty_fund", "equal_weight"):
         if k in out:
             s = out[k]
-            print(f"{k:16}{s['return_per_year']:>9.1%}{s['sharpe']:>8.2f}{s['max_drawdown']:>12.1%}{s['months_hit_target']:>14.0%}")
+            print(f"{k:16}{s['return_per_year']:>9.1%}{s['sharpe']:>8.2f}{s['sharpe_over_cash']:>14.2f}{s['max_drawdown']:>12.1%}{s['months_hit_target']:>14.0%}")
     s, r = out["paanch"], out["random_scores"]
     print(f"\n{s['trades']} trades, {s['win_rate']:.0%} won. Sharpe beats {r['beats_share_sharpe']:.0%} of {r['rounds']} "
           f"runs of the same engine with random scores (their average: {r['average_sharpe']:.2f}).")
@@ -159,6 +162,8 @@ def main():
     elif a.command == "dev":
         market, scores = load(cfg)
         out, result, curves = study(market, scores, cfg, cfg.dev_start, cfg.dev_end)
+        tried = pd.read_csv(RESULTS / "trials.csv").sharpe
+        out["deflated_sharpe"] = {str(n): evaluate.deflated_sharpe(result.equity, tried, n) for n in (30, 60, 100)}
         save("dev", out, result, curves)
         show(out)
     elif a.command == "final":

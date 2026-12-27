@@ -35,10 +35,13 @@ def build(long, cfg):
 
     tables = {f: long.pivot(index="date", columns="ticker", values=f).astype("float64") for f in FIELDS}
     tables, dropped = drop_fake_sessions(tables)
+
+    # Rupees traded must be measured before prices are repaired. Repairing rescales
+    # the past, so a demerger next year would change which stocks were large today.
+    rupees = tables["close"] * tables["volume"].replace(0, np.nan)
+    value = rupees.rolling(cfg.liquidity_days, min_periods=int(cfg.liquidity_days * 0.8)).median()
     tables, repaired = remove_impossible_gaps(tables)
 
-    value = (tables["close"] * tables["volume"].replace(0, np.nan)).rolling(
-        cfg.liquidity_days, min_periods=int(cfg.liquidity_days * 0.8)).median()
     has_history = tables["close"].notna().rolling(cfg.year + 1).sum() >= cfg.year * 0.97
     trades_today = tables["close"].notna()
     rank = value.where(has_history & trades_today).rank(axis=1, ascending=False)
@@ -70,10 +73,10 @@ def drop_fake_sessions(t):
 def remove_impossible_gaps(t):
     """Scale out overnight jumps above 25%.
 
-    In this data real crashes open at most about 10% down, even in March 2020.
-    Bigger overnight jumps are demergers, bonuses and glitches. We rescale all
-    earlier prices so the jump becomes zero. This removes false gains as well
-    as false losses.
+    Among large stocks in this data, crashes open about 10% down at most, even
+    in March 2020. Bigger overnight jumps are nearly always demergers, bonuses
+    or glitches. We rescale all earlier prices so the jump becomes zero. This
+    removes false gains as well as false losses.
     """
     prev = t["close"].ffill().shift(1)
     gap = t["open"] / prev - 1

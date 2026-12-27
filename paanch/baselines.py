@@ -5,16 +5,21 @@ import pandas as pd
 from .costs import buy_cost, sell_cost
 from .engine import run
 from .evaluate import summary
+from .factors import rank_in_universe
 
 
 def equal_weight(market, cfg, start, end):
-    """Hold all 200 stocks equally, rebalanced monthly, with the same costs and slippage."""
+    """Hold all 200 stocks equally, rebalanced monthly, with percentage costs and slippage.
+
+    We leave out the flat Rs 20 fee per sale. A sensible investor would not pay it
+    on 100 tiny trims a month, and charging it would make this rival too easy to beat.
+    """
     days = market.close.loc[start:end].index
     r = market.close.pct_change(fill_method=None).loc[days].fillna(0).to_numpy()
     member = market.universe.to_numpy()[market.close.index.get_indexer(days)]
     month = days.to_period("M")
     rate_in = buy_cost(1, cfg) + cfg.slippage
-    rate_out = sell_cost(1, cfg) - cfg.dp_fee * (1 + cfg.gst) + cfg.slippage   # flat fee added per sale below
+    rate_out = sell_cost(1, cfg) - cfg.dp_fee * (1 + cfg.gst) + cfg.slippage
     weights, value, curve = np.zeros(r.shape[1]), 1.0, []
     for i in range(len(days)):
         weights = weights * (1 + r[i])
@@ -24,9 +29,7 @@ def equal_weight(market, cfg, start, end):
         if i == 0 or month[i] != month[i - 1]:
             new = member[i] / max(member[i].sum(), 1)
             change = new - weights
-            sold = change < -1e-6
-            value *= 1 - change[change > 0].sum() * rate_in + change[sold].sum() * rate_out
-            value -= sold.sum() * cfg.dp_fee * (1 + cfg.gst) / cfg.capital
+            value *= 1 - change[change > 0].sum() * rate_in + change[change < 0].sum() * rate_out
             weights = new
         curve.append(value)
     return pd.Series(curve, days) * cfg.capital
@@ -41,20 +44,25 @@ def index_fund(market, cfg, start, end):
 def random_scores_test(market, factors, cfg, start, end, rounds=200, seed=11):
     """Same engine, same market health, same stops and costs, but the stock scores are random.
 
-    The random scores change as slowly as the real ones, so both trade about as
-    often. They pick from the same list of stocks, so the missing failures in
-    our data help them as much as they help us.
+    The random scores change as slowly as the real ones and agree with each other
+    as often as the real ones, so both trade about as much. They pick from the
+    same list of stocks, so the missing failures in our data help them as much
+    as they help us.
     """
     rng = np.random.default_rng(seed)
     days = market.close.index
     window = slice(days.searchsorted(pd.Timestamp(start)), days.searchsorted(pd.Timestamp(end), side="right"))
     member = market.universe.iloc[window]
     memory = [weekly_memory(factors[f].iloc[window]) for f in cfg.factors]
+    overlap = average_overlap([factors[f].iloc[window] for f in cfg.factors])
     results = []
     for _ in range(rounds):
         fake = dict(factors)
+        shared = slow_random(member.shape, float(np.mean(memory)), rng)
         for f, keep in zip(cfg.factors, memory):
-            fake[f] = slow_random_ranks(member, keep, rng).reindex(days)
+            mixed = np.sqrt(overlap) * shared + np.sqrt(1 - overlap) * slow_random(member.shape, keep, rng)
+            table = pd.DataFrame(mixed, member.index, member.columns)
+            fake[f] = rank_in_universe(table, member).reindex(days)
         r = run(market, fake, cfg, start, end)
         s = summary(r.equity)
         results.append((s["return_per_year"], s["sharpe"], s["max_drawdown"], len(r.trades)))
@@ -66,12 +74,17 @@ def weekly_memory(scores):
     return float(np.clip(scores.iloc[5:].corrwith(scores.shift(5).iloc[5:], axis=1).mean(), 0, 0.999))
 
 
-def slow_random_ranks(member, keep, rng):
-    """Random numbers that drift from week to week, ranked 0 to 100 among tradable stocks."""
+def average_overlap(tables):
+    """Average correlation between two different factors on the same day."""
+    pairs = [a.iloc[::5].corrwith(b.iloc[::5], axis=1).mean()
+             for i, a in enumerate(tables) for b in tables[i + 1:]]
+    return float(np.clip(np.mean(pairs), 0, 1)) if pairs else 0.0
+
+
+def slow_random(shape, keep, rng):
+    """Random numbers for each stock that drift from week to week."""
     step = keep ** (1 / 5)
-    noise = rng.standard_normal(member.shape)
-    x = np.empty_like(noise)
-    x[0] = noise[0]
+    x = rng.standard_normal(shape)
     for i in range(1, len(x)):
-        x[i] = step * x[i - 1] + np.sqrt(1 - step ** 2) * noise[i]
-    return pd.DataFrame(x, member.index, member.columns).where(member).rank(axis=1, pct=True) * 100
+        x[i] = step * x[i - 1] + np.sqrt(1 - step ** 2) * x[i]
+    return x

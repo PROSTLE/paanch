@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paanch: buy, sell or stay out</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #fbfbf9; --card: #ffffff; --ink: #191919; --soft: #5f5f5b; --line: #e4e3dd; --grid: #efeee9;
+  --us: #257de0; --nifty: #f47230; --equal: #00b894; --fill: #e8f1fc; --alert: #c22f30;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --bg: #131312; --card: #191919; --ink: #efefef; --soft: #a3a3a0; --line: #313130; --grid: #262625;
+    --us: #338ced; --nifty: #e76624; --equal: #00a888; --fill: #172a40; --alert: #ff8a8a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #131312; --card: #191919; --ink: #efefef; --soft: #a3a3a0; --line: #313130; --grid: #262625;
+  --us: #338ced; --nifty: #e76624; --equal: #00a888; --fill: #172a40; --alert: #ff8a8a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 40px 20px 64px; }
+h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 12px; font-weight: 650; }
+h2 { font-size: 24px; letter-spacing: -.015em; margin: 0 0 4px; font-weight: 620; }
+p { margin: 0; max-width: 64ch; }
+.soft { color: var(--soft); }
+section { margin-top: 56px; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; margin: 0 0 16px; }
+.pick { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; padding: 3px; background: var(--card); }
+.pick button { border: 0; background: none; color: var(--soft); font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 7px; cursor: pointer; min-height: 40px; }
+.pick button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+button:focus-visible, input:focus-visible, tr:focus-visible { outline: 2px solid var(--us); outline-offset: 2px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 500; color: var(--soft); font-size: 13px; }
+td, th { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n, th.n { text-align: right; padding-right: 0; padding-left: 12px; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.key { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 8px; }
+.scroll { overflow-x: auto; }
+.chart { position: relative; }
+svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+svg text { fill: var(--soft); font-size: 12px; font-family: inherit; }
+.tip { position: absolute; pointer-events: none; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 16px rgb(0 0 0 / .1); display: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.two { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 20px; }
+@media (max-width: 800px) { .two { grid-template-columns: 1fr; } main { padding-top: 28px; } section { margin-top: 44px; } }
+.big { font-size: 60px; line-height: 1; letter-spacing: -.03em; font-weight: 620; font-variant-numeric: tabular-nums; }
+.meter { margin-top: 12px; font-size: 14px; }
+.meter div:first-child { display: flex; justify-content: space-between; }
+.track { height: 6px; border-radius: 3px; background: var(--grid); margin-top: 5px; overflow: hidden; }
+.track i { display: block; height: 100%; background: var(--us); border-radius: 3px; }
+input[type=range] { width: 100%; accent-color: var(--us); height: 32px; margin: 0; }
+label { font-size: 14px; display: block; }
+label b { font-weight: 600; float: right; font-variant-numeric: tabular-nums; }
+.list { max-height: 470px; overflow: auto; }
+.list tr { cursor: pointer; }
+.list tr[aria-selected="true"] td { background: var(--fill); }
+.list td:first-child, .list th:first-child { padding-left: 10px; }
+.list td:last-child, .list th:last-child { padding-right: 10px; }
+.tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); white-space: nowrap; }
+.tag.buy { background: var(--us); border-color: var(--us); color: #fff; }
+:root[data-theme="dark"] .tag.buy { color: #0b1420; }
+.alert { color: var(--alert); font-weight: 600; }
+input[type=search] { font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: var(--ink); width: 220px; max-width: 100%; }
+footer { margin-top: 64px; color: var(--soft); font-size: 14px; }
+.zero { stroke: var(--soft); stroke-width: 1; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Buy, sell, or stay out.</h1>
+  <p class="soft">Paanch asks five questions about every large NSE stock. Four are about the stock. The fifth asks whether the market itself is healthy enough to trade.</p>
+
+  <section aria-labelledby="t-result">
+    <div class="bar"><h2 id="t-result">What Rs 10 lakh became</h2><div class="pick" id="period" role="group" aria-label="Period"></div></div>
+    <div class="card">
+      <div class="chart" id="growth"></div>
+      <div class="scroll"><table id="score"></table></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-week">
+    <div class="bar"><h2 id="t-week">Replay any week</h2><span class="soft" id="weekname"></span></div>
+    <input type="range" id="week" min="0" aria-label="Week">
+    <div class="two" style="margin-top:12px">
+      <div class="card">
+        <div class="soft">Market health</div>
+        <div class="big" id="health"></div>
+        <div id="state" style="margin-top:8px"></div>
+        <div id="vitals"></div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:20px 0 14px">
+        <div class="soft" style="margin-bottom:8px">Change the rules</div>
+        <label>Buy at a score of <b id="buyv"></b><input type="range" id="buy" min="55" max="95"></label>
+        <label>No new buys below health <b id="stopv"></b><input type="range" id="stop" min="0" max="80"></label>
+        <button id="reset" style="font:inherit;font-size:14px;background:none;border:0;color:var(--us);padding:8px 0;cursor:pointer">Back to our rules</button>
+      </div>
+      <div class="card">
+        <div id="count" style="margin-bottom:10px"></div>
+        <div id="detail"></div>
+        <div class="list"><table id="stocks"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-factor">
+    <div class="bar"><h2 id="t-factor">Did each factor help?</h2></div>
+    <div class="card">
+      <p class="soft" style="font-size:14px;margin-bottom:12px">Change in Sharpe ratio when the factor is added to the other four. Right of the line means it helped.</p>
+      <div class="chart" id="helped"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-luck">
+    <div class="bar"><h2 id="t-luck">Skill or luck?</h2></div>
+    <div class="card">
+      <p class="soft" style="font-size:14px;margin-bottom:12px" id="lucktext"></p>
+      <div class="chart" id="luck"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-trades">
+    <div class="bar"><h2 id="t-trades">Every trade, with its reason</h2><input type="search" id="find" placeholder="Find a stock" aria-label="Find a stock"></div>
+    <div class="card"><div class="list" style="max-height:520px"><table id="trades"></table></div></div>
+  </section>
+
+  <footer><p>A backtest on past prices, with no real money. It is not investment advice. Companies that failed and left the exchange are missing from the data, so every line on this page, including the rivals, is somewhat too high.</p></footer>
+</main>
+<script>
+/*DECIDE*/
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const pct = (x, d = 1) => (x < 0 ? "\u2212" : "") + Math.abs(x * 100).toFixed(d) + "%";
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v);
+const day = s => new Date(s + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const lakh = v => "Rs " + (v / 1e5).toFixed(1) + " lakh";
+const SERIES = [["paanch", "Paanch", "--us"], ["nifty_fund", "NIFTY 50 fund", "--nifty"], ["equal_weight", "All 200 equally", "--equal"]];
+const QUESTION = { momentum: "Has it been rising for a year?", near_high: "Is it close to its 52-week high?", smoothness: "Is it climbing in small steps?", conviction: "Is money flowing in?", market_health: "Is the market healthy?", calm: "Is its price steady?" };
+const PERIOD = { dev: "2016 to 2022, designed on", locked: "2023 to 2026, never seen" };
+const bytes = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+const who = new Uint16Array(bytes(D.who).buffer), marks = bytes(D.scores), F = D.factors.length;
+let period = D.periods.locked ? "locked" : "dev", rules = { ...D.rules }, chosen = null;
+
+// ---- period picker, growth chart, score table
+$("period").innerHTML = Object.keys(D.periods).map(p => `<button data-p="${p}">${PERIOD[p]}</button>`).join("");
+$("period").onclick = e => { const p = e.target.dataset.p; if (p) { period = p; drawPeriod(); } };
+
+function drawPeriod() {
+  for (const b of $("period").children) b.setAttribute("aria-pressed", b.dataset.p === period);
+  growth(); scoreTable(); luck(); trades();
+}
+function growth() {
+  const P = D.periods[period], W = Math.max(320, $("growth").clientWidth), H = W < 600 ? 260 : 360, L = 8, R = W < 600 ? 8 : 128, T = 12, B = 26;
+  const shown = SERIES.filter(s => P.curves[s[0]]), all = shown.flatMap(s => P.curves[s[0]]);
+  const lo = Math.min(...all) * .97, hi = Math.max(...all) * 1.03, n = P.dates.length;
+  const x = i => L + (W - L - R) * i / (n - 1), y = v => T + (H - T - B) * (Math.log(hi) - Math.log(v)) / (Math.log(hi) - Math.log(lo));
+  const ticks = [4, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50].map(v => v * 1e5).filter(v => v > lo && v < hi).filter((v, i, a) => i === 0 || y(a[i - 1]) - y(v) > 26);
+  let years = [], last = ""; P.dates.forEach((d, i) => { const q = d.slice(0, 4); if (q !== last) { if (i > 0) years.push([i, q]); last = q; } });
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Growth of ten lakh rupees">`;
+  for (const v of ticks) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L}" y="${y(v) - 4}">${v / 1e5} lakh</text>`;
+  for (const [i, q] of years) s += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${q}</text>`;
+  const ends = shown.map(([k, name, c]) => ({ name, c, y: y(P.curves[k][n - 1]) })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 16);
+  for (const [k, , c] of [...shown].reverse()) s += `<polyline fill="none" stroke="var(${c})" stroke-width="2" stroke-linejoin="round" points="${P.curves[k].map((v, i) => x(i).toFixed(1) + "," + y(v).toFixed(1)).join(" ")}"/>`;
+  if (R > 20) for (const e of ends) s += `<text x="${W - R + 8}" y="${e.y + 4}" style="fill:var(--ink)">${e.name}</text>`;
+  s += `<line id="cross" y1="${T}" y2="${H - B}" stroke="var(--soft)" visibility="hidden"/><rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/></svg><div class="tip"></div>`;
+  $("growth").innerHTML = s;
+  const box = $("growth"), tip = box.querySelector(".tip"), cross = box.querySelector("#cross");
+  box.onpointermove = e => {
+    const r = box.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round(((e.clientX - r.left) * W / r.width - L) / (W - L - R) * (n - 1))));
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+    tip.innerHTML = `<div class="soft">${day(P.dates[i])}</div>` + shown.map(([k, name, c]) => `<div><i class="key" style="background:var(${c})"></i>${name} <b>${lakh(P.curves[k][i])}</b></div>`).join("");
+    tip.style.display = "block"; tip.style.left = Math.min(r.width - tip.offsetWidth - 4, Math.max(4, x(i) * r.width / W + 12)) + "px"; tip.style.top = "12px";
+  };
+  box.onpointerleave = () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); };
+}
+function scoreTable() {
+  const S = D.periods[period].summary;
+  $("score").innerHTML = `<tr><th></th><th class="n">A year</th><th class="n">Sharpe</th><th class="n">Worst fall</th><th class="n">Months at +1%</th></tr>` +
+    SERIES.filter(s => S[s[0]]).map(([k, name, c]) => `<tr><td><i class="key" style="background:var(${c})"></i>${name}</td><td class="n">${pct(S[k].return_per_year)}</td><td class="n">${S[k].sharpe.toFixed(2)}</td><td class="n">${pct(S[k].max_drawdown)}</td><td class="n">${pct(S[k].months_hit_target, 0)}</td></tr>`).join("");
+}
+
+// ---- replay a week
+const W0 = D.weeks.length;
+$("week").max = W0 - 1;
+$("week").value = Math.max(0, D.weeks.findIndex(w => w >= "2020-03-20"));
+$("buy").value = rules.buy; $("stop").value = rules.stop;
+$("week").oninput = () => { chosen = null; drawWeek(); };
+$("buy").oninput = e => { rules.buy = +e.target.value; drawWeek(); };
+$("stop").oninput = e => { rules.stop = +e.target.value; drawWeek(); };
+$("reset").onclick = () => { rules = { ...D.rules }; $("buy").value = rules.buy; $("stop").value = rules.stop; drawWeek(); };
+
+function weekStocks(w) {
+  const out = [];
+  for (let i = 0; i < D.size; i++) {
+    const at = (w * D.size + i) * F, s = [...marks.slice(at, at + F)].map(v => v === 255 ? null : v);
+    if (s.every(v => v === null)) continue;
+    out.push({ name: D.tickers[who[w * D.size + i]], s, d: decide(s, D.health[w][3], rules) });
+  }
+  return out.sort((a, b) => (b.d.action === "BUY") - (a.d.action === "BUY") || (b.d.score ?? -1) - (a.d.score ?? -1));
+}
+const meter = (name, v) => `<div class="meter"><div><span>${name}</span><span>${v === null ? "no data" : v}</span></div><div class="track"><i style="width:${v ?? 0}%"></i></div></div>`;
+function drawWeek() {
+  const w = +$("week").value, h = D.health[w], list = weekStocks(w), buys = list.filter(s => s.d.action === "BUY").length;
+  const blocked = list.filter(s => s.d.why === "good stock, unhealthy market").length;
+  $("weekname").textContent = "Week ending " + day(D.weeks[w]) + (D.weeks[w] >= D.locked_start ? ", never seen while designing" : "");
+  $("health").textContent = h[3];
+  $("state").innerHTML = !(h[3] >= rules.stop) ? `<span class="alert">\u25A0 No new buys. At most half invested.</span>` : h[3] < D.rules.half ? "Careful: at most half invested." : "Healthy: free to invest fully.";
+  $("vitals").innerHTML = meter("Breadth: stocks above their 200-day average", h[0]) + meter("Steadiness: how quiet the market is", h[1]) + meter("Independence: stocks moving on their own", h[2]);
+  $("buyv").textContent = rules.buy; $("stopv").textContent = rules.stop;
+  $("count").innerHTML = `<b>${buys}</b> to buy, <b>${list.length - buys}</b> to stay out of` + (blocked ? `, <b>${blocked}</b> of them only because the market is unhealthy` : "");
+  if (!chosen || !list.some(s => s.name === chosen)) chosen = list[0]?.name;
+  $("stocks").innerHTML = `<tr><th>Stock</th><th class="n">Score</th><th></th></tr>` + list.map(s =>
+    `<tr tabindex="0" data-n="${s.name}" aria-selected="${s.name === chosen}"><td>${s.name}<div class="soft" style="font-size:13px">${s.d.why}</div></td><td class="n">${s.d.score === null ? "" : s.d.score.toFixed(0)}</td><td class="n"><span class="tag ${s.d.action === "BUY" ? "buy" : ""}">${s.d.action}</span></td></tr>`).join("");
+  detail(list);
+}
+function detail(list) {
+  const s = list.find(q => q.name === chosen);
+  $("detail").innerHTML = s ? `<div style="border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:6px"><b>${s.name}</b> <span class="soft">${s.d.action.toLowerCase()}: ${s.d.why}</span>${D.factors.map((f, i) => meter(QUESTION[f], s.s[i])).join("")}</div>` : "";
+}
+const pickRow = e => { const r = e.target.closest("tr[data-n]"); if (!r) return; chosen = r.dataset.n; for (const q of $("stocks").querySelectorAll("tr[data-n]")) q.setAttribute("aria-selected", q === r); detail(weekStocks(+$("week").value)); };
+$("stocks").onclick = pickRow;
+$("stocks").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickRow(e); } };
+
+// ---- factor contribution, both periods side by side
+function helped() {
+  const ps = Object.keys(D.periods), rows = [...D.factors, "market_health"].map(f => ({ f, v: ps.map(p => { const r = D.periods[p].summary.remove_one_factor; return r["all five"].sharpe - r["without " + f].sharpe; }) }));
+  const W = Math.max(320, $("helped").clientWidth), small = W < 600, lab = small ? 0 : 250, rowH = small ? 74 : 54, top = small ? 0 : 0, H = rows.length * rowH + 30;
+  const m = Math.max(.1, ...rows.flatMap(r => r.v.map(Math.abs))) * 1.25, x0 = lab, w = W - lab - 8, x = v => x0 + w * (v + m) / (2 * m);
+  const col = ["var(--soft)", "var(--us)"].slice(-ps.length);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Change in Sharpe ratio from each factor">`;
+  rows.forEach((r, i) => {
+    const y = i * rowH + (small ? 22 : 8);
+    s += `<text x="0" y="${small ? y - 6 : y + 21}" style="fill:var(--ink);font-size:14px">${QUESTION[r.f]}</text>`;
+    r.v.forEach((v, j) => {
+      const yy = y + j * 17, a = Math.min(x(0), x(v)), b = Math.max(2, Math.abs(x(v) - x(0)));
+      s += `<rect x="${a}" y="${yy}" width="${b}" height="13" rx="3" fill="${col[j]}"><title>${PERIOD[ps[j]]}: ${v > 0 ? "+" : ""}${v.toFixed(2)}</title></rect><text x="${v >= 0 ? x(v) + 6 : x(v) - 6}" y="${yy + 11}" text-anchor="${v >= 0 ? "start" : "end"}">${v > 0 ? "+" : ""}${v.toFixed(2)}</text>`;
+    });
+  });
+  s += `<line class="zero" x1="${x(0)}" x2="${x(0)}" y1="0" y2="${H - 30}"/></svg>`;
+  $("helped").innerHTML = s + (ps.length > 1 ? `<div style="font-size:13px">${ps.map((p, j) => `<span style="margin-right:18px"><i class="key" style="background:${col[j]}"></i>${PERIOD[p]}</span>`).join("")}</div>` : "");
+}
+
+// ---- luck: histogram of random runs
+function luck() {
+  const S = D.periods[period].summary, L = S.random_scores, ours = S.paanch.sharpe, v = L.sharpes;
+  $("lucktext").textContent = `Each bar counts runs of the same engine where the stock scores were random numbers. Our Sharpe ratio beats ${pct(L.beats_share_sharpe, 0)} of ${L.rounds} random runs.`;
+  const W = Math.max(320, $("luck").clientWidth), H = 220, lo = Math.floor(Math.min(...v, ours) * 10) / 10, hi = Math.ceil(Math.max(...v, ours) * 10) / 10 + .1, n = Math.round((hi - lo) / .1);
+  const bins = Array(n).fill(0); v.forEach(q => bins[Math.min(n - 1, Math.floor((q - lo) / .1 + 1e-9))]++);
+  const top = Math.max(...bins), x = q => 8 + (W - 16) * (q - lo) / (hi - lo), y = c => 24 + (H - 52) * (1 - c / top);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sharpe ratios of random runs compared with ours">`;
+  bins.forEach((c, i) => { if (c) s += `<rect x="${x(lo + i * .1) + 1}" width="${x(.1) - x(0) - 2}" y="${y(c)}" height="${y(0) - y(c)}" rx="3" fill="var(--soft)" opacity=".55"><title>${c} runs between ${(lo + i * .1).toFixed(1)} and ${(lo + i * .1 + .1).toFixed(1)}</title></rect>`; });
+  for (let i = 0; i <= n; i += W < 600 ? 4 : 2) s += `<text x="${x(lo + i * .1)}" y="${H - 8}" text-anchor="middle">${(lo + i * .1).toFixed(1)}</text>`;
+  const right = x(ours) > W * .7;
+  s += `<line x1="8" x2="${W - 8}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/><line x1="${x(ours)}" x2="${x(ours)}" y1="18" y2="${y(0)}" stroke="var(--us)" stroke-width="2"/><text x="${x(ours) + (right ? -8 : 8)}" y="28" text-anchor="${right ? "end" : "start"}" style="fill:var(--ink);font-size:14px">Paanch ${ours.toFixed(2)}</text></svg>`;
+  $("luck").innerHTML = s;
+}
+
+// ---- trades
+$("find").oninput = trades;
+function trades() {
+  const q = $("find").value.trim().toUpperCase(), t = D.periods[period].trades.filter(r => r[0].includes(q));
+  $("trades").innerHTML = `<tr><th>Stock</th><th>Why bought</th><th>Why sold</th><th class="n">Result</th></tr>` + (t.length ? t.map(r =>
+    `<tr style="cursor:default"><td>${r[0]}</td><td><div class="soft" style="font-size:13px">${day(r[1])}</div>${r[4]}</td><td><div class="soft" style="font-size:13px">${day(r[2])}</div>${r[5]}</td><td class="n">${r[3] > 0 ? "+" : ""}${pct(r[3])}</td></tr>`).join("") : `<tr><td colspan="4" class="soft">No trades in ${q} in these years. Try another stock or the other period.</td></tr>`);
+}
+drawPeriod(); drawWeek(); helped();
+let timer; addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(() => { growth(); luck(); helped(); }, 120); });
+</script>
+</body>
+</html>

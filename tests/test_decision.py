@@ -19,13 +19,6 @@ def test_stays_out_of_a_strong_stock_in_a_sick_market():
     assert d.action == STAY_OUT and "unhealthy market" in d.reason
 
 
-def test_needs_three_factors_to_agree():
-    assert decide(row(100, 100, 100, 1), 60, False, cfg).action == BUY
-    assert decide(row(100, 100, 49, 49), 60, False, cfg).action == STAY_OUT
-    split = decide(row(100, 100, 49, 49), 60, False, Config(buy_score=70))
-    assert split.action == STAY_OUT and "only 2 of 4" in split.reason
-
-
 def test_holds_between_the_two_lines_and_sells_below():
     assert decide(row(60, 60, 60, 60), 60, True, cfg).action == HOLD
     assert decide(row(40, 40, 40, 40), 60, True, cfg).action == SELL

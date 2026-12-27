@@ -1,5 +1,11 @@
-"""Day-by-day simulation. Decide on the week's last close, trade at the next open."""
-from dataclasses import dataclass, replace
+"""Day-by-day simulation. Decide on the week's last close, trade at the next open.
+
+The money is split into four sleeves. Each week only one sleeve is reviewed, so
+every sleeve decides once in four weeks. A single portfolio that decides every
+fourth week can be lucky or unlucky with its weeks; four in turn average that out.
+Cash, the stock limit and the circuit breaker are shared by the whole portfolio.
+"""
+from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
@@ -9,18 +15,23 @@ from .decision import BUY, SELL, decide
 
 
 @dataclass
-class Position:
-    name: int
+class Lot:
+    """Shares of one stock held by one sleeve."""
     shares: int
-    entry_day: int
-    entry_price: float
+    bought: int                  # day number
+    buy_price: float
     paid: float                  # everything spent, costs included
     planned_loss: float
+    money_then: float            # value of the whole portfolio when we decided to buy
     stop: float
-    top: float                   # highest close since entry
+    top: float                   # highest close since buying
+    price: float                 # latest close
     score: float
     reason: str
-    last_price: float
+
+    @property
+    def value(self):
+        return self.shares * self.price
 
 
 @dataclass
@@ -33,23 +44,11 @@ class Result:
 
 
 def run(market, factors, cfg, start, end, keep_decisions=False):
-    """Split the money into sleeves that decide on different weeks, and add them up.
-
-    One portfolio that decides every fourth week can be lucky or unlucky with
-    its weeks. Four staggered ones average that luck away.
-    """
-    part = replace(cfg, capital=cfg.capital / cfg.sleeves)
-    runs = [Backtest(market, factors, part, start, end, k, keep_decisions).run() for k in range(cfg.sleeves)]
-    equity = sum(r.equity for r in runs)
-    invested = sum(r.invested * r.equity for r in runs) / equity
-    trades = pd.concat([r.trades.assign(sleeve=k) for k, r in enumerate(runs)], ignore_index=True)
-    decisions = pd.concat([r.decisions.assign(sleeve=k) for k, r in enumerate(runs)], ignore_index=True)
-    pauses = [f"sleeve {k + 1}: {d}" for k, r in enumerate(runs) for d in r.pauses]
-    return Result(equity, invested, trades, decisions, pauses)
+    return Backtest(market, factors, cfg, start, end, keep_decisions).run()
 
 
 class Backtest:
-    def __init__(self, market, factors, cfg, start, end, sleeve=0, keep_decisions=False):
+    def __init__(self, market, factors, cfg, start, end, keep_decisions=False):
         self.cfg, self.keep = cfg, keep_decisions
         self.dates = market.close.index
         self.names = list(market.close.columns)
@@ -61,13 +60,12 @@ class Backtest:
         self.health = factors["health"]["health"].to_numpy()
         self.first = self.dates.searchsorted(pd.Timestamp(start))
         self.last = self.dates.searchsorted(pd.Timestamp(end), side="right") - 1
-        week = self.dates.to_period("W")
-        last_of_week = np.append(week[1:] != week[:-1], False)
-        turn = (week.astype("int64") - sleeve) % cfg.review_weeks == 0
-        self.decision_day = last_of_week & turn
+        week = self.dates.to_period("W").astype("int64")
+        self.review_day = np.append(week[1:] != week[:-1], False)     # last session of each week
+        self.turn = week % cfg.sleeves                                # whose turn it is that week
 
         self.cash = cfg.capital
-        self.book = {}               # column number -> Position
+        self.book = {}               # (sleeve, stock) -> Lot
         self.to_sell, self.to_buy = {}, []
         self.trades, self.log, self.pauses = [], [], []
 
@@ -89,121 +87,139 @@ class Backtest:
             if d > paused_until and total < peak * (1 - self.cfg.max_drawdown):
                 paused_until = d + self.cfg.pause_days
                 self.pauses.append(str(self.dates[d].date()))
-                self.to_sell = {n: "circuit breaker: portfolio fell 20% from its peak" for n in self.book}
+                self.to_sell = {key: f"circuit breaker: portfolio fell {self.cfg.max_drawdown:.0%} from its peak"
+                                for key in self.book}
                 self.to_buy = []
-            elif self.decision_day[d]:
-                self.make_decisions(d, total, allow_buys=d > paused_until)
+            elif self.review_day[d]:
+                self.review(d, self.turn[d], total, allow_buys=d > paused_until)
 
-        for n in list(self.book):    # value what is left at the last close, costs included
-            self.close_position(n, self.last, self.book[n].last_price, "still open when the test ended")
+        for key in list(self.book):  # value what is left at the last close, costs included
+            self.close_lot(key, self.last, self.book[key].price, "still open when the test ended")
         equity[-1] = self.cash
         days = self.dates[self.first:self.last + 1]
         return Result(pd.Series(equity, days), pd.Series(invested, days), pd.DataFrame(self.trades),
                       pd.DataFrame(self.log), self.pauses)
 
     # ---- deciding -------------------------------------------------------
-    def make_decisions(self, d, total, allow_buys):
+    def review(self, d, sleeve, total, allow_buys):
+        """Decide on every stock for one sleeve, then queue orders for the next open."""
         cfg, health = self.cfg, self.health[d]
-        buys = []
-        self.to_sell, self.to_buy = dict(self.to_sell), []
-        members = set(np.flatnonzero(self.universe[d])) | set(self.book)
-        scores_now = {}
-        for n in sorted(members):
+        mine = {n for s, n in self.book if s == sleeve}
+        buys, score_of = [], {}
+        for n in sorted(set(np.flatnonzero(self.universe[d])) | mine):
             row = {f: s[d, n] for f, s in self.scores.items()}
-            choice = decide(row, health, n in self.book, cfg)
-            scores_now[n] = choice.score
+            choice = decide(row, health, n in mine, cfg)
+            score_of[n] = choice.score
             if choice.action == SELL:
-                self.to_sell.setdefault(n, choice.reason)
+                self.to_sell.setdefault((sleeve, n), choice.reason)
             elif choice.action == BUY and allow_buys:
                 buys.append((choice.score, n, choice.reason))
             if self.keep:
-                self.log.append({"date": self.dates[d], "ticker": self.names[n], "action": choice.action,
-                                 "score": choice.score, "health": health, "reason": choice.reason, **row})
+                self.log.append({"date": self.dates[d], "sleeve": sleeve, "ticker": self.names[n],
+                                 "action": choice.action, "score": choice.score, "health": health,
+                                 "reason": choice.reason, **row})
 
-        limit = 0.5 if cfg.use_health and not health >= cfg.health_half else 1.0
-        self.trim_to(limit * total, scores_now, health)
-        staying = sum(p.shares * p.last_price for n, p in self.book.items() if n not in self.to_sell)
-        room = limit * total - staying
-        slots = cfg.max_positions - sum(n not in self.to_sell for n in self.book)
+        for n in mine:
+            weight = self.stock_value(n) / total
+            if weight > cfg.max_weight:
+                self.to_sell.setdefault((sleeve, n), f"grew to {weight:.0%} of our money, above the "
+                                                     f"{cfg.max_weight:.0%} limit for one stock")
+
+        limit = total / cfg.sleeves
+        if cfg.use_health and not health >= cfg.health_half:
+            limit /= 2
+            self.trim_to(limit, sleeve, score_of, health)
+        staying = self.staying(sleeve)
+        room = limit - sum(self.book[k].value for k in staying)
+        slots = cfg.max_positions - len(staying)
         for score, n, reason in sorted(buys, reverse=True):
-            if slots == 0 or room < 0.01 * total:
+            if slots == 0 or room < 0.01 * total / cfg.sleeves:
                 break
-            order = self.size_order(d, n, total, room)
-            if order:
-                self.to_buy.append((n, order, score, reason))
-                room -= order
+            rupees, planned_loss = self.size_order(d, n, total, room)
+            if rupees > 0:
+                self.to_buy.append((sleeve, n, rupees, planned_loss / rupees, total, score, reason))
+                room -= rupees
                 slots -= 1
 
-    def trim_to(self, limit, scores_now, health):
-        """In an unhealthy market, sell the weakest stocks until we are under the limit."""
-        keep = [n for n in self.book if n not in self.to_sell]
-        held = sum(self.book[n].shares * self.book[n].last_price for n in keep)
-        for n in sorted(keep, key=lambda n: scores_now[n]):
+    def staying(self, sleeve):
+        return [k for k in self.book if k[0] == sleeve and k not in self.to_sell]
+
+    def stock_value(self, n):
+        return sum(lot.value for (_, name), lot in self.book.items() if name == n)
+
+    def trim_to(self, limit, sleeve, score_of, health):
+        """In an unhealthy market, sell this sleeve's weakest stocks until it is under the limit."""
+        keep = self.staying(sleeve)
+        held = sum(self.book[k].value for k in keep)
+        for k in sorted(keep, key=lambda k: score_of[k[1]]):
             if held <= limit * 1.02:     # small tolerance, so price drift does not cause trades
                 break
-            held -= self.book[n].shares * self.book[n].last_price
-            self.to_sell[n] = f"market health fell to {health:.0f}, cutting to half invested, weakest first"
+            held -= self.book[k].value
+            self.to_sell[k] = f"market health fell to {health:.0f}, cutting to half invested, weakest first"
 
     def size_order(self, d, n, total, room):
-        """Rupees to spend: the smallest of four limits."""
-        cfg = self.cfg
-        stop_distance = cfg.stop_atr * self.atr[d, n] / self.c[d, n]
+        """Rupees to spend on one lot: the smallest of five limits."""
+        cfg, share = self.cfg, total / self.cfg.sleeves
+        stop_distance = cfg.stop_atr * self.atr[d, n] / self.c[d, n]      # as a fraction of the price
         if not stop_distance > 0:
-            return 0
-        return min(cfg.risk_per_trade * total / stop_distance, cfg.max_weight * total,
-                   cfg.max_volume_share * self.value[d, n], room)
+            return 0, 0
+        rupees = min(cfg.risk_per_stock * share / stop_distance,          # hitting the stop costs 1%
+                     cfg.max_weight * share,
+                     cfg.max_weight * total - self.stock_value(n),        # what other sleeves already hold
+                     cfg.max_volume_share * self.value[d, n],
+                     room)
+        return max(rupees, 0), rupees * stop_distance
 
     # ---- trading --------------------------------------------------------
     def sell_at_open(self, d):
-        for n in list(self.to_sell):
-            if n not in self.book:
-                del self.to_sell[n]
-            elif self.can_trade(d, n):
-                self.close_position(n, d, self.o[d, n], self.to_sell.pop(n))
+        for key in list(self.to_sell):
+            if key not in self.book:
+                del self.to_sell[key]
+            elif self.can_trade(d, key[1]):
+                self.close_lot(key, d, self.o[d, key[1]], self.to_sell.pop(key))
 
     def buy_at_open(self, d):
         cfg = self.cfg
-        for n, rupees, score, reason in self.to_buy:
+        for sleeve, n, rupees, loss_rate, total, score, reason in self.to_buy:
             if not self.can_trade(d, n):
                 continue
             price = self.o[d, n] * (1 + cfg.slippage)
-            shares = int(min(rupees, self.cash * 0.997) / price)
+            shares = int(min(rupees, self.cash * 0.997) / price)      # keep a little for costs
             if shares < 1:
                 continue
             paid = shares * price + buy_cost(shares * price, cfg)
-            distance = cfg.stop_atr * self.atr[d - 1, n]
             self.cash -= paid
-            self.book[n] = Position(n, shares, d, price, paid, shares * distance, price - distance, price,
-                                    score, reason, price)
+            self.book[sleeve, n] = Lot(shares, d, price, paid, shares * price * loss_rate, total,
+                                       price - cfg.stop_atr * self.atr[d - 1, n], price, price, score, reason)
         self.to_buy = []
 
     def check_stops(self, d):
-        for n, p in list(self.book.items()):
-            if self.can_trade(d, n) and self.l[d, n] <= p.stop:
-                fill = min(self.o[d, n], p.stop)     # a gap down fills at the open, not at the stop
-                self.close_position(n, d, fill, "stop hit")
-                self.to_sell.pop(n, None)
+        for key, lot in list(self.book.items()):
+            n = key[1]
+            if self.can_trade(d, n) and self.l[d, n] <= lot.stop:
+                self.close_lot(key, d, min(self.o[d, n], lot.stop), "stop hit")   # a gap down fills at the open
+                self.to_sell.pop(key, None)
 
-    def close_position(self, n, d, price, why):
-        p, cfg = self.book.pop(n), self.cfg
+    def close_lot(self, key, d, price, why):
+        lot, cfg = self.book.pop(key), self.cfg
         price *= 1 - cfg.slippage
-        got = p.shares * price - sell_cost(p.shares * price, cfg)
+        got = lot.shares * price - sell_cost(lot.shares * price, cfg)
         self.cash += got
         self.trades.append({
-            "ticker": self.names[n], "bought": self.dates[p.entry_day], "sold": self.dates[d],
-            "days": d - p.entry_day, "shares": p.shares, "buy_price": p.entry_price, "sell_price": price,
-            "spent": p.paid, "profit": got - p.paid, "return": got / p.paid - 1,
-            "planned_loss": p.planned_loss, "score": p.score, "why_bought": p.reason, "why_sold": why})
+            "ticker": self.names[key[1]], "sleeve": int(key[0]), "bought": self.dates[lot.bought], "sold": self.dates[d],
+            "days": d - lot.bought, "shares": lot.shares, "buy_price": lot.buy_price, "sell_price": price,
+            "spent": lot.paid, "profit": got - lot.paid, "return": got / lot.paid - 1,
+            "planned_loss": lot.planned_loss, "money_then": lot.money_then, "score": lot.score,
+            "why_bought": lot.reason, "why_sold": why})
 
     def mark_to_market(self, d):
-        for n, p in self.book.items():
-            if self.c[d, n] == self.c[d, n]:
-                p.last_price = self.c[d, n]
-                p.top = max(p.top, p.last_price)
-                trail = p.top - self.cfg.stop_atr * self.atr[d, n]
-                if self.cfg.trailing and trail > p.stop:
-                    p.stop = trail
-        return sum(p.shares * p.last_price for p in self.book.values())
+        for (_, n), lot in self.book.items():
+            if self.c[d, n] == self.c[d, n]:         # skip days without a price
+                lot.price = self.c[d, n]
+                lot.top = max(lot.top, lot.price)
+                if self.cfg.trailing:
+                    lot.stop = np.fmax(lot.stop, lot.top - self.cfg.stop_atr * self.atr[d, n])
+        return sum(lot.value for lot in self.book.values())
 
     def can_trade(self, d, n):
         """False with no price, or when the stock is locked at one price all day (circuit limit)."""

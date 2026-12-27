@@ -85,3 +85,18 @@ Success on the locked data is judged by the three tests written at the top of th
 ---
 ## Change 4 (27 Dec 2026): a fairer luck test, still before the locked run
 The random-stock test in the original plan kept our dates and holding times. That is unfair in our favour: a stock we held for 200 days was held that long because it did not fall. Replaced by random scores run through the full engine, with the same stops, costs and market health. The third success test now reads: the Sharpe ratio beats 95% of 200 random-score runs.
+
+---
+## Change 5 (27 Dec 2026): fixes from an independent review, still before the locked run
+A reviewer who had not seen our reasoning rebuilt the engine and matched it to the rupee. It also found these problems, all fixed here:
+1. Look-ahead: repairing a later demerger changed how large a stock looked in the past, so about 2 of the 200 stocks a day were wrong. Traded value is now measured before repairs.
+2. The limits were per sleeve, not for the whole portfolio as this plan says. One stock (ADANIENT) reached 22% of the money. Now one shared book: the 8% limit and the 20% circuit breaker apply to everything. If a stock grows past 8%, the sleeve under review sells its lot. "At most 15 stocks" stays per sleeve, so up to 60 lots.
+3. The equal-weight rival paid a flat fee on about 100 tiny trims a month. Removed, which makes that rival harder to beat.
+4. The luck test used unrelated random factors. Real ones overlap, so the random ones now overlap as much.
+5. The hidden-failure test hit one sleeve only. Now it hits every lot of the dead stock.
+6. The rule "3 of 4 factors must agree" could never matter when the average must be 75. Removed.
+7. The count of 29 trials left out the runs that led us to reject Calm. We now report the deflated Sharpe ratio for 30, 60 and 100 tries.
+
+Disclosure: we know from the news that ADANIENT fell hard in early 2023, inside the locked years. The 8% limit was already in this plan before any result, and it is a limit for every stock.
+Another weakness the reviewer found: with other decision weeks, the first grid would have picked "health off, 7 x ATR" three times out of four. The choice of settings is therefore less certain than Change 2 made it sound.
+The recorded variants are in `results/trials.csv`. They were run on the earlier per-sleeve engine.

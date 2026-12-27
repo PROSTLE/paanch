@@ -21,26 +21,24 @@ class Config:
     health_memory: int = 756
 
     # Decision
-    review_weeks: int = 4        # each sleeve decides every this many weeks
-    sleeves: int = 4             # copies of the portfolio, each deciding on a different week
+    sleeves: int = 4             # one quarter of the money is reviewed each week, in turn
     factors: tuple = STOCK_FACTORS
     use_health: bool = True
     buy_score: float = 75
     sell_score: float = 50
-    min_agree: int = 3           # stock factors that must be at 50 or more
     health_half: float = 50      # below this, at most half the money is invested
     health_stop: float = 25      # below this, no new buys
 
     # Risk
     capital: float = 1_000_000
-    max_positions: int = 15
-    max_weight: float = 0.08
+    max_positions: int = 15      # per sleeve
+    max_weight: float = 0.08     # one stock, across all sleeves
     max_volume_share: float = 0.01
-    risk_per_trade: float = 0.01
+    risk_per_stock: float = 0.01 # across all sleeves
     atr_days: int = 20
     stop_atr: float = 5.0
     trailing: bool = False       # does the stop rise with the price?
-    max_drawdown: float = 0.20
+    max_drawdown: float = 0.20   # whole portfolio, from its peak
     pause_days: int = 65         # 13 weeks
     monthly_target: float = 0.01
 
@@ -52,6 +50,7 @@ class Config:
     gst: float = 0.18            # on exchange fee, SEBI fee and depository fee
     dp_fee: float = 20.0         # rupees per stock sold
     slippage: float = 0.001      # each side
+    cash_rate: float = 0.06      # assumed fixed-deposit rate, used only for a stricter Sharpe ratio
 
     # Dates
     dev_start: str = "2016-11-01"   # first day with enough history for every factor
