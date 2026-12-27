@@ -4,23 +4,25 @@
 
 **Design.** Four factors score each stock from 0 to 100 against the others: 12-month momentum, closeness to its 52-week high, smoothness of the climb, and money flowing in. The plain average is the score. Buy at 75, sell below 50. The fifth factor, market health, is our own: a check-up for the whole market from breadth, steadiness and independence, borrowed from engine monitoring. When health is low the system invests half, or stops buying.
 
-**Limits.** 1% of money at risk per stock, 8% in one stock, stop at 5 average daily ranges, everything sold if the portfolio falls 20%. Target: 1% a month.
+**Limits.** Planned risk of 1% of money per stock, 8% in one stock, stop at 5 average daily ranges. A 20% fall from the peak triggers selling everything. Target: 1% a month.
 
-**Result on locked years (2023 to 2026, run once).** 18.1% a year after costs, Sharpe 1.26, worst fall 24.2%. All 200 stocks equally: 18.1%, 1.07, 22.9%. NIFTY 50 fund: 10.3%, 0.92, 15.2%. We fixed three tests before this run and passed two. We failed "smaller fall than equal weight". Market health helped from 2016 to 2022 but hurt from 2023 to 2026.
+**Result, 2023 to 2026, held back while designing, after costs.** 18.2% a year, Sharpe 1.26, worst fall 22.3%. All 200 stocks equally: 18.1%, 1.07, 22.7%. NIFTY 50 fund: 10.3%, 0.92, 15.2%. We hit the monthly target in 55% of months. Our first run passed two of three tests fixed beforehand and failed "smaller fall than equal weight". These are the numbers after we fixed data errors; the first run gave 18.1%, 1.26 and 24.2%.
 
-**What this does not prove.** The lead over equal weight is within the range of luck. Failed companies are missing from the data, so all returns are too high; one hidden wipe-out a year would cut ours to about 13%. The 20% limit was overshot because prices gap. Small changes to settings move the return by 2 to 4 points.
+**What went against us.** Momentum alone did better in 2023 to 2026 (26.7% a year, Sharpe 1.43, but a 29.1% fall), though worse in 2016 to 2022. Volume conviction helped in neither period.
 
-**Left out, and why.** News and sentiment: no reliable history. Company accounts: we had no data showing when each number became public. Machine learning: equal weights are easier to explain and harder to overfit. Short selling: ordinary delivery trades cannot hold a short overnight. Live trading: outside the rules.
+**What this does not prove.** The lead over equal weight is within the range of luck. Failed companies are missing from the data; one hidden wipe-out a year would cut our return to about 14%. The 20% trigger was overshot. Tiny changes move the return by about 2 points a year.
 
-**AI log.** Claude (Anthropic) wrote most of the code, tests and dashboard, did the research and suggested the market health factor. A second AI reviewer rebuilt the engine without seeing the first one's reasoning.
+**Left out, and why.** News: no reliable history. Company accounts: no record of when each number became public. Machine learning: harder to explain and easier to overfit. Short selling: a delivery trade cannot hold a short overnight. Live trading: outside the rules.
+
+**AI log.** Claude wrote most of the code, tests and dashboard, did the research and suggested the market health factor. A second AI rebuilt the engine independently and got the same result. ChatGPT reviewed our summary.
 
 | What AI got wrong | What we changed |
 | --- | --- |
-| First design sold winners after 22 days: Sharpe 0.43, worse than doing nothing clever | Fixed stop, slower decisions |
-| Repairing a later demerger changed which stocks looked large earlier (look-ahead) | Measure size before repairs, with a test |
-| Rival portfolio was charged unfair fees, which flattered us | Removed the fees |
-| First luck test was too easy, and so was the second | Random scores that overlap like real ones |
-| "3 of 4 factors must agree" could never matter | Deleted |
-| Blamed our old data file for a wrong Trent price; the error is in Yahoo's data | A rule that removes overnight jumps above 25% |
+| First design sold winners after 22 days: Sharpe 0.43 | Fixed stop, slower decisions |
+| "Any overnight jump above 25% is fake." This erased a real 32% crash | A checked list of 17 events, each with its evidence |
+| Missed a fake 20% fall: Yahoo dates some bonuses 1 January | Added to the list, plus an alarm for unexplained jumps |
+| Threw away a real trading day, 18 March 2025 | Rebuilt from hourly prices |
+| Two look-ahead leaks through price corrections | Money traded is measured on uncorrected prices |
+| Rival and luck tests were too easy on us | Made both harder |
 
-Rejected: a low-volatility factor that published studies support but our test did not, plus short-term reversal and rising volume.
+Rejected: low volatility, short-term reversal and rising volume.

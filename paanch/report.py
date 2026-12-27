@@ -24,11 +24,11 @@ def write_all(home, cfg):
 
 # ---- REPORT.md --------------------------------------------------------------
 def markdown(results, home, cfg):
-    titles = {"dev": "Years we designed on", "locked": "Locked years, never looked at while designing"}
+    titles = {"dev": "Years we designed on", "locked": "Locked years, held back while designing"}
     parts = ["# Backtest report\n\nAll numbers are after costs and come from the files in `results/`. "
              "Rebuild with `python run.py report`.\n"]
     if "locked" in results:
-        parts.append(success_tests(results["locked"]))
+        parts.append(success_tests(results["locked"], home))
         parts.append(before_and_after(results, home))
     for name in ("locked", "dev"):
         if name not in results:
@@ -43,7 +43,11 @@ def markdown(results, home, cfg):
         extra = r["momentum_only"]
         parts.append("\nSimpler versions of our own system:\n")
         parts.append(table(["", "Return a year", "Sharpe", "Largest drawdown"],
-                           [[k.capitalize(), pct(v["return_per_year"]), f"{v['sharpe']:.2f}", pct(v["max_drawdown"])] for k, v in extra.items()]))
+                           [["All five factors", pct(s["return_per_year"]), f"{s['sharpe']:.2f}", pct(s["max_drawdown"])]]
+                           + [[k.capitalize(), pct(v["return_per_year"]), f"{v['sharpe']:.2f}", pct(v["max_drawdown"])] for k, v in extra.items()]))
+        if extra["momentum only"]["sharpe"] > s["sharpe"]:
+            parts.append("\nIn these years momentum alone did better than our five-factor system on return and Sharpe ratio, with a deeper "
+                         "fall. The other factors did not earn their place here. We learned this after the rules were frozen and did not switch.\n")
         parts.append(f"\n- Win rate: {s['win_rate']:.0%} of {s['trades']} trades. Average win {pct(s['average_win'])}, "
                      f"average loss {pct(s['average_loss'])}, average holding time {s['average_days_held']:.0f} sessions."
                      f"\n- Money invested on average: {r['average_invested']:.0%}. The rest sat in cash and earned nothing."
@@ -103,12 +107,16 @@ def markdown(results, home, cfg):
     return "\n".join(parts) + "\n"
 
 
-def success_tests(r):
-    """The three tests in PLAN.md, all fixed before the locked run."""
-    tests = success_rows(r)
-    return (f"\n## Did it pass? {sum(ok for _, ok, _ in tests)} of 3\n\nWe set the first two tests before the first backtest. "
-            "The third was made stricter later, before the locked run (Change 4 in PLAN.md).\n\n"
-            + table(["Test", "Result", "Numbers"], [[t, "passed" if ok else "**failed**", n] for t, ok, n in tests]) + "\n")
+def success_tests(corrected, home):
+    """The three tests in PLAN.md, judged on the first locked run. Later runs are shown but do not count."""
+    first = success_rows(json.loads((home / "results" / "original" / "locked.json").read_text()))
+    later = success_rows(corrected)
+    return (f"\n## Did it pass? {sum(ok for _, ok, _ in first)} of 3\n\nWe set the first two tests before the first backtest. "
+            "The third was made stricter later, before the locked run (Change 4 in PLAN.md). The score comes from the first locked run only. "
+            "After the data errors were fixed, the second test would pass by a hair. We do not count that: it is a second look at "
+            "the same years, and the gap is far smaller than the noise.\n\n"
+            + table(["Test", "First run", "Numbers", "After corrections"],
+                    [[t, "passed" if ok else "**failed**", n, m] for (t, ok, n), (_, _, m) in zip(first, later)]) + "\n")
 
 
 def before_and_after(results, home):
@@ -134,7 +142,7 @@ def success_rows(r):
              ("Smaller largest drawdown than all 200 stocks equally", ours["max_drawdown"] > equal["max_drawdown"],
               f"{pct(ours['max_drawdown'])} against {pct(equal['max_drawdown'])}"),
              ("Better Sharpe ratio than 95% of random-score runs", luck["beats_share_sharpe"] >= 0.95,
-              f"better than {luck['beats_share_sharpe']:.0%}")]
+              f"better than {luck['beats_share_sharpe']:.0%} of {luck['rounds']}")]
 
 
 def verdict(name, change):
@@ -188,4 +196,5 @@ def page_data(results, home, cfg):
             "health": health.to_numpy().tolist(),
             "who": base64.b64encode(who.tobytes()).decode(), "scores": base64.b64encode(values.tobytes()).decode(),
             "rules": {"buy": cfg.buy_score, "stop": cfg.health_stop, "half": cfg.health_half},
-            "tests": success_rows(results["locked"]) if "locked" in results else [], "capital": cfg.capital, "target": cfg.monthly_target, "periods": periods}
+            "original": json.loads((home / "results" / "original" / "locked.json").read_text()),
+            "tests": success_rows(json.loads((home / "results" / "original" / "locked.json").read_text())), "capital": cfg.capital, "target": cfg.monthly_target, "periods": periods}

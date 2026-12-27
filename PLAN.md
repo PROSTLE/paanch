@@ -116,3 +116,10 @@ Corrections:
 6. Monthly statistics left out the first month of each period.
 
 Added, for information only: a momentum-only version, an equal-weight portfolio with our exact cash level, a fixed-trades cost test, factor overlap, and 1,000 random runs instead of 200.
+
+### Result of the corrected runs
+Locked years: 18.2% a year, Sharpe 1.26, worst fall 22.3% (first run: 18.1%, 1.26, 24.2%). Development years: 14.7%, 1.15, 23.8% (before: 13.7%, 1.08, 20.7%).
+
+The failed test (smaller fall than equal weight) would now pass by 0.4 points. We keep the score of the first run, 2 of 3.
+
+New information: momentum alone beat the five-factor system in the locked years on return and Sharpe ratio (26.7%, 1.43, worst fall 29.1%) and lost to it in the development years (13.9%, 0.94). We do not switch, because that would be choosing a rule by looking at the locked years.

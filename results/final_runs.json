@@ -4,5 +4,12 @@
   "commit": "deb0cb65cff9c219813b8663c35d3d4ab7aa8373",
   "rules": "833d0398b406",
   "sharpe": 1.2573564616008108
+ },
+ {
+  "time": "2026-12-27T17:04:25+00:00",
+  "commit": "c4d3a15ef55ddea5813ced9b3129a7ac6cef49ae",
+  "rules": "833d0398b406",
+  "sharpe": 1.2592316978155123,
+  "note": "Data and order corrections from Change 6. No trading rule changed"
  }
 ]

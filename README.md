@@ -25,9 +25,11 @@ python run.py report        # rebuild REPORT.md and the dashboard
 python -m pytest            # tests
 ```
 
-`python run.py final` uses the locked years, 2023 to 2026. It is meant to be run once. It refuses to run on uncommitted code and records every run in `results/final_runs.json`.
+`python run.py final` uses the locked years, 2023 to 2026. It refuses to run on uncommitted code and records every run in `results/final_runs.json`. We have used it twice: once with the frozen rules, and once more after fixing errors in the price data. No trading rule changed in between. Both results are in the report, and the first is kept in `results/original/`.
 
-Prices are not in this repository because Yahoo's terms do not let us share them. Yahoo sometimes revises old prices, so a fresh download can change results slightly.
+Prices are not in this repository because Yahoo's terms restrict sharing them. Yahoo sometimes revises old prices, so a fresh download can change results slightly. One session, 18 March 2025, is rebuilt from hourly prices that Yahoo keeps for only two years.
+
+`data/corporate_actions.csv` lists every demerger, bonus and price error we correct, with a source for each. The program warns you about any large overnight jump that is not on the list.
 
 ## The five factors
 
@@ -50,10 +52,14 @@ The first four are ranked from 0 to 100 against the other 199 stocks and average
 | Size | Smallest of: 1% of money at risk, 8% of money in one stock, 1% of the stock's daily trading |
 | Stop | 5 average daily ranges below the buying price |
 | Sick market | Health below 50: at most half invested. Below 25: no new buys |
-| Total loss | Whole portfolio 20% below its peak: sell everything, wait 13 weeks |
+| Drawdown trigger | Whole portfolio 20% below its peak: sell everything at the next open, wait 13 weeks. Losses can go past 20% before the sales happen |
 | Timing | The money is in four sleeves. One sleeve is reviewed each week, in turn. Trades happen at the next open |
 
 Every number lives in `paanch/config.py`.
+
+Market health compares today with the last 756 sessions. Prices start in January 2015, so before early 2019 it uses the history available, at least 126 sessions. It never looks forward.
+
+Costs are NSE delivery rates for December 2026 plus 0.10% slippage, which is our estimate. The depository fee is Rs 20 plus GST per sale. Some brokers charge less, so this is on the high side.
 
 ## Where things are
 
