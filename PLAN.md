@@ -56,3 +56,18 @@ Grid to try on development data only. All 24 are counted as trials, plus the fir
 - market health on or off
 
 How we choose: highest Sharpe ratio on average over its neighbours in the grid, not the single best cell, so that we do not pick a lucky spike.
+
+---
+## Change 2 (27 Dec 2026, after the grid)
+Chosen by the neighbour rule: 5 x ATR, fixed stop, monthly, market health on.
+
+Two problems found on development data:
+1. Timing luck. Moving the decision day by a few sessions moved the Sharpe ratio between 0.49 and 1.10. Fix: four sleeves with a quarter of the money each. Each sleeve decides every fourth week, on a different week. We report the combined result.
+2. The Calm factor hurts. Without it the average Sharpe over six start days went from 0.90 to 1.12. Likely reason: position size already shrinks for jumpy stocks, so risk was counted twice.
+
+Calm is rejected. Three candidates to take its place, declared before testing (3 more trials, plus 1 for the version with Calm on sleeves):
+- pullback: low return over the last 21 days (short-term reversal)
+- smoothness: more up days than down days over 12 months, skipping the last month (small steady gains get noticed late)
+- busier: money traded in the last 21 days against the last 126 days (high-volume premium)
+
+Rule: keep the candidate with the highest development Sharpe on sleeves. After that the rules are frozen.
