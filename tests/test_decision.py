@@ -39,3 +39,9 @@ def test_the_exact_limits():
     assert decide(row(75, 75, 75, 75), 60, False, cfg).action == BUY
     assert decide(row(74, 75, 75, 75), 60, False, cfg).action == STAY_OUT
     assert decide(row(50, 50, 50, 50), 60, True, cfg).action == HOLD
+
+
+def test_a_sick_market_blocks_buying_but_does_not_force_a_sale():
+    assert decide(row(90, 90, 90, 90), 24.9, False, cfg).action == STAY_OUT
+    assert decide(row(90, 90, 90, 90), 25, False, cfg).action == BUY
+    assert decide(row(60, 60, 60, 60), 5, True, cfg).action == HOLD
