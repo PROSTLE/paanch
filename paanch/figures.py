@@ -149,3 +149,25 @@ def falls(curves, **_):
             c.path([(x(i), y(v)) for i, v in enumerate(t[key])], color, 2.2 if key == "paanch" else 1.5)
     c.legend(544, [(n, color) for _, n, color in RIVALS])
     return c.svg()
+
+
+@figure("years")
+def years(results, **_):
+    """Profit in every year, next to the rivals."""
+    c = Canvas(360, "Year by year", "2016 and 2026 are part years. Everything from 2023 on was held back.")
+    rows = {**{k: {} for k, *_ in RIVALS}}
+    for r in results.values():
+        for k in rows:
+            rows[k] |= r["by_year"][k]
+    labels = sorted(rows["paanch"])
+    y, step = scale(-0.25, 0.75, 310, 84), 800 / len(labels)
+    for v in (0, 0.25, 0.5):
+        c.line(28, y(v), 832, y(v), GREY if v == 0 else LINE)
+        c.text(832, y(v) - 4, percent(v), color=SOFT, anchor="end")
+    for i, year in enumerate(labels):
+        for j, (k, _, color) in enumerate(RIVALS):
+            v = rows[k][year]
+            c.box(34 + i * step + j * 17, min(y(v), y(0)), 15, abs(y(v) - y(0)), color, 3)
+        c.text(34 + i * step + 25, 330, year, color=SOFT, anchor="middle")
+    c.legend(352, [(n, color) for _, n, color in RIVALS])
+    return c.svg()
