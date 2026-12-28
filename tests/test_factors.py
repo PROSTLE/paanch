@@ -91,3 +91,9 @@ def test_conviction_follows_the_money(cfg):
     m = toy({"IN": zigzag, "OUT": zigzag}, {"IN": np.where(up_day, 9e8, 1e8), "OUT": np.where(up_day, 1e8, 9e8)})
     last = factors.conviction(m, cfg).iloc[-1]
     assert last["IN"] > last["OUT"]
+
+
+def test_conviction_does_not_reward_size(cfg):
+    path = grow(0.001, 0.01)
+    last = factors.conviction(toy({"SMALL": path, "BIG": path}, {"SMALL": np.full(len(DAYS), 1e7), "BIG": np.full(len(DAYS), 1e10)}), cfg).iloc[-1]
+    assert last["SMALL"] == last["BIG"]
