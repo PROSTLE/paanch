@@ -83,3 +83,11 @@ def test_small_steps_beat_one_jump(cfg):
     jump = np.where(np.arange(len(DAYS)) < 250, 100.0, 150.0)
     last = factors.smoothness(toy({"STEPS": steps, "JUMP": jump}), cfg).iloc[-1]
     assert last["STEPS"] > last["JUMP"]
+
+
+def test_conviction_follows_the_money(cfg):
+    zigzag = 100 + np.arange(len(DAYS)) % 2                  # up, down, up, down
+    up_day = np.arange(len(DAYS)) % 2 == 1
+    m = toy({"IN": zigzag, "OUT": zigzag}, {"IN": np.where(up_day, 9e8, 1e8), "OUT": np.where(up_day, 1e8, 9e8)})
+    last = factors.conviction(m, cfg).iloc[-1]
+    assert last["IN"] > last["OUT"]
