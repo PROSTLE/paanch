@@ -146,6 +146,12 @@ In 2016 to 2022 all five factors beat momentum with market health at 11 of 11 se
 
 Momentum does most of the work. Market health lowers the risk. Volume conviction is our weakest factor and would be the first to go in a next version, tested on years nobody has seen.
 
+## Skill or luck?
+
+<img src="docs/img/luck.svg" alt="Sharpe ratio of Paanch among 1,000 runs with random scores" width="100%">
+
+We gave the same engine random scores 1,000 times. Few did as well. That is encouraging, not proof: our lead over simply holding all 200 stocks could be anywhere from 0.31 worse to 0.74 better in Sharpe ratio, and that range includes zero.
+
 ## Run it
 
 Needs Python 3.11 or newer.
