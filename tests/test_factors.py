@@ -52,3 +52,12 @@ def test_momentum_prefers_the_calmer_of_two_equal_rises(cfg):
     wild = wild * (calm[-1] / wild[-1]) ** (np.arange(len(DAYS)) / (len(DAYS) - 1))      # both end at the same price
     last = factors.momentum(toy({"CALM": calm, "WILD": wild}), cfg).iloc[-1]
     assert last["CALM"] > last["WILD"]
+
+
+def test_momentum_ignores_the_last_month(cfg):
+    """EARLY rose all year and fell in the last weeks. LATE did nothing all year and jumped in the last weeks."""
+    recent = np.arange(len(DAYS)) >= len(DAYS) - cfg.skip_month + 1
+    early = grow(0.001, 0.005) * np.where(recent, 0.8, 1)
+    late = grow(0.0, 0.005) * np.where(recent, 1.4, 1)
+    last = factors.momentum(toy({"EARLY": early, "LATE": late}), cfg).iloc[-1]
+    assert last["EARLY"] > last["LATE"]
