@@ -144,14 +144,7 @@ flowchart TD
 
 ## Every use of the held-back years
 
-```mermaid
-timeline
-    title Rules frozen on 27 December 2026, results of 2023 to 2026
-    First run : 18.1% a year, Sharpe 1.26 : passed 2 of 3 tests
-    Second run : price data corrected : 18.2%, 1.26
-    Third run : whole shares at real prices : 19.2%, 1.32
-    Fourth run : unfilled orders keep their money : nothing changed
-```
+<img src="docs/img/runs.svg" alt="Four runs on 2023 to 2026, with what was corrected before each and the result" width="100%">
 
 No factor, weight, threshold or limit changed in between. All four results are in the [report](REPORT.md). `python run.py final` refuses to run on uncommitted code and writes down every use in [`results/final_runs.json`](results/final_runs.json).
 
