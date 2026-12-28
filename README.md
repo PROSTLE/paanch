@@ -132,6 +132,10 @@ Design years always look good, because the rules were chosen on them. The held-b
 
 <img src="docs/img/years.svg" alt="Profit by year for Paanch and its rivals" width="100%">
 
+<img src="docs/img/falls.svg" alt="Drawdown of Paanch and its rivals in both periods" width="100%">
+
+The clearest gain is here. At the bottom in March 2020, holding all 200 stocks was down by half from its peak. Paanch was down by a quarter: the circuit breaker had sold everything.
+
 ## Run it
 
 Needs Python 3.11 or newer.
