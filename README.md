@@ -25,17 +25,7 @@ Results for 2023 to 2026, after all costs. We held these years back while design
 
 ## How a week works
 
-```mermaid
-flowchart LR
-    A["Last close<br>of the week"] --> B["Pick the 200<br>most traded stocks"]
-    B --> C["Score each stock<br>on 4 factors, 0 to 100"]
-    B --> D["Check the health of<br>the whole market"]
-    C --> E{"Decide"}
-    D --> E
-    E -->|BUY| F["Size the order, buy at<br>the next open, then watch<br>its stop every day"]
-    E -->|SELL| G["Sell at the next open"]
-    E -->|STAY OUT| H["Do nothing"]
-```
+<img src="docs/img/week.svg" alt="How a week works: score 200 stocks, check market health, decide, trade at the next open" width="100%">
 
 Decisions use the evening's closing prices. Trades happen at the next morning's open, never at a price we already knew. [One day in the engine, step by step](docs/engine.md).
 
