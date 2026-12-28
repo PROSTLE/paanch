@@ -188,3 +188,11 @@ Simpler versions, at 11 slippage settings each. "Better" means better than all f
 | Without market health | 3 of 11, 0 of 11 | 11 of 11, 1 of 11 |
 
 Market health is the factor with the clearest case: without it the return is higher in the locked years, but the Sharpe is worse and the fall is deeper. Volume conviction has the weakest: it did not clearly help even in the years we designed on. In a next version it would be the first to go, tested on years nobody has seen.
+
+---
+## Experiment (28 Dec 2026, 10:30 AM): weights that learn. No change to the rules
+ChatGPT proposed letting the factor weights learn from past outcomes. Codex and Claude each tried it on 2016 to 2022. The locked years were not used, and this is not a fifth run.
+
+Codex's best version returned 14.5% a year against 14.4% for equal weights, better at 7 of 11 slippage settings. Claude's returned 9.2%. We then gave Codex's learned weights to the wrong factors in all 23 possible ways, and 9 of those did better than the real one. So the small win is not learning. XGBoost lost at every setting.
+
+Nothing in Paanch changes. The code, every run and the reasons are in [`learning/`](learning/README.md).

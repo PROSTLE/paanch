@@ -118,6 +118,14 @@ Momentum does most of the work. Market health lowers the risk. Volume conviction
 
 We gave the same engine random scores 1,000 times. Few did as well. That is encouraging, not proof: our lead over simply holding all 200 stocks could be anywhere from 0.31 worse to 0.74 better in Sharpe ratio, and that range includes zero.
 
+## Can it learn from its mistakes?
+
+We tried. An experiment moves the four weights every week towards the factors that picked winners lately. It runs on 2016 to 2022 only, and Paanch does not use it.
+
+<img src="docs/img/learning.svg" alt="The learning version among 23 versions that gave its weights to the wrong factors" width="100%">
+
+It returned 14.5% a year against 14.4% for equal weights. But giving the same weights to the wrong factors worked just as well, so it had learned nothing useful. XGBoost lost at every setting. [Everything we tried](learning/README.md).
+
 ## How we stop it from seeing the future
 
 The most common way to fool yourself in a backtest is to use something nobody knew yet. Our check is simple: delete the future and see whether the past changes.
@@ -200,6 +208,7 @@ Reading it for the first time? Start with `decision.py`, then `factors.py`, then
 | `test_data.py` | Splits, bonuses, demergers and fake holidays |
 | `test_costs.py`, `test_evaluate.py`, `test_baselines.py` | Charges, measures and rivals, against hand calculations |
 | `test_dashboard.py`, `test_documents.py` | The page and these documents say what the engine says |
+| `test_learning.py` | The learning experiment uses finished outcomes only, and Paanch never uses it |
 
 ## What this cannot tell you
 
