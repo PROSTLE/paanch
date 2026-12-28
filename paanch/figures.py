@@ -151,6 +151,32 @@ def growth(curves, **_):
     return c.svg()
 
 
+@figure("crash")
+def crash(home, **_):
+    """The years 2005 to 2014, with the 2008 crash. Every line starts at Rs 10 lakh, the index on the average stock."""
+    t = pd.read_csv(home / "before2015" / "results" / "equity.csv", index_col="date", parse_dates=True)[["paanch", "equal_weight", "nifty"]] / 1e5
+    t["nifty"] *= t.equal_weight[t.nifty.first_valid_index()] / t.nifty.dropna().iloc[0]
+    t = t.iloc[::-5].iloc[::-1]
+    c = Canvas(400, "The 2008 crash, with the same frozen rules", "What Rs 10 lakh became, 2005 to 2014. Shaded: January 2008 to March 2009. Each step up is a doubling.")
+    x, y = scale(0, len(t) - 1, 70, 700), scale(math.log(t.min().min() * 0.94), math.log(t.max().max() * 1.05), 350, 84)
+    a, b = t.index.searchsorted(pd.Timestamp("2008-01-01")), t.index.searchsorted(pd.Timestamp("2009-03-31"))
+    c.box(x(a), 84, x(b) - x(a), 266, FILL, 0)
+    for v in (10, 20, 40, 80):
+        c.line(70, y(math.log(v)), 700, y(math.log(v)))
+        c.text(28, y(math.log(v)) + 4, f"{v} lakh", color=SOFT)
+    year_marks(c, t.index, x, 376)
+    ends = []
+    for key, name, color in (("nifty", "NIFTY 50 index", BLUE), ("equal_weight", "All 200 equally", AMBER), ("paanch", "Paanch", GREEN)):
+        c.path([(x(i), y(math.log(v))) for i, v in enumerate(t[key]) if v == v], color, 2.5 if key == "paanch" else 1.8)
+        ends.append([y(math.log(t[key].iloc[-1])), name, color])
+    ends.sort()
+    for i, (height, name, color) in enumerate(ends):
+        height = ends[i][0] = max(height, ends[i - 1][0] + 18) if i else height
+        c.box(708, height - 3, 10, 5, color, 2)
+        c.text(724, height + 4, name, weight=600)
+    return c.svg()
+
+
 @figure("falls")
 def falls(curves, **_):
     """How far below its last peak each portfolio was, over both periods."""

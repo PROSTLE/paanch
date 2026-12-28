@@ -265,7 +265,8 @@ def older_data(home):
             "middle": {w: middle(runs) for w, runs in r["settings"].items()}, "better": {
                 w: [sum(r["settings"]["paanch"][s][k] > runs[s][k] for s in runs) for k in ("return_per_year", "sharpe", "max_drawdown")]
                 for w, runs in r["settings"].items()}, **{k: r[k] for k in ("crash", "by_year", "stocks", "pauses", "corrected")},
-            "left_alone": len(r["left_alone"])}
+            "left_alone": len(r["left_alone"]),
+            "events": json.loads((folder / "events.json").read_text()), "checks": json.loads((folder / "checks.json").read_text())}
 
 
 def learning_data(home):

@@ -1,0 +1,160 @@
+{
+ "falls": [
+  {
+   "top": "2005-03-08",
+   "bottom": "2005-03-29",
+   "over": "2005-06-01",
+   "average": -0.110640241880681,
+   "health": 56.86032855628557,
+   "what": "",
+   "paanch": -0.04370046289815899,
+   "nifty_fund": null
+  },
+  {
+   "top": "2005-09-19",
+   "bottom": "2005-10-28",
+   "over": "2005-12-13",
+   "average": -0.1645400473180324,
+   "health": 34.554382208331596,
+   "what": "Crackdown on manipulated small stocks",
+   "paanch": -0.07387749446861858,
+   "nifty_fund": null
+  },
+  {
+   "top": "2006-05-10",
+   "bottom": "2006-06-14",
+   "over": "2007-01-12",
+   "average": -0.37728176534489133,
+   "health": 9.097680097680097,
+   "what": "Worldwide sell-off",
+   "paanch": -0.18722612175126507,
+   "nifty_fund": null
+  },
+  {
+   "top": "2007-02-07",
+   "bottom": "2007-03-07",
+   "over": "2007-05-21",
+   "average": -0.18245413517995457,
+   "health": 27.524578551171857,
+   "what": "China sell-off, disappointing Budget",
+   "paanch": -0.12692915165397034,
+   "nifty_fund": null
+  },
+  {
+   "top": "2007-07-23",
+   "bottom": "2007-08-23",
+   "over": "2007-09-10",
+   "average": -0.1273673285043967,
+   "health": 31.75132275132275,
+   "what": "US home-loan crisis begins",
+   "paanch": -0.10716299576303756,
+   "nifty_fund": null
+  },
+  {
+   "top": "2008-01-07",
+   "bottom": "2009-03-09",
+   "over": "2010-10-01",
+   "average": -0.7108324774128134,
+   "health": 3.312169312169312,
+   "what": "World financial crisis; Satyam fraud",
+   "paanch": -0.3348147034686183,
+   "nifty_fund": -0.5902040325810382
+  },
+  {
+   "top": "2010-11-10",
+   "bottom": "2011-12-20",
+   "over": "2014-05-21",
+   "average": -0.4132998771528714,
+   "health": 28.796296296296294,
+   "what": "Rising interest rates, scams, Europe's debt crisis",
+   "paanch": -0.20166353757544908,
+   "nifty_fund": -0.2759054678870734
+  }
+ ],
+ "days": [
+  {
+   "day": "2008-01-21",
+   "average": -0.12150291407129528,
+   "paanch": -0.07909203757259997,
+   "health": 43.95590828924162,
+   "what": "World financial crisis"
+  },
+  {
+   "day": "2008-10-24",
+   "average": -0.10121102808757734,
+   "paanch": -0.00018769590373191036,
+   "health": 6.751322751322751,
+   "what": "World financial crisis"
+  },
+  {
+   "day": "2008-01-22",
+   "average": -0.08978434901973241,
+   "paanch": -0.026949840814649018,
+   "health": 23.924162257495592,
+   "what": "World financial crisis"
+  },
+  {
+   "day": "2008-10-10",
+   "average": -0.08555539319692315,
+   "paanch": -0.002809613053886495,
+   "health": 10.048500881834215,
+   "what": "World financial crisis"
+  },
+  {
+   "day": "2009-01-07",
+   "average": -0.07806085684926721,
+   "paanch": -0.0002667773657462069,
+   "health": 15.566137566137565,
+   "what": "World financial crisis; Satyam fraud"
+  },
+  {
+   "day": "2006-05-18",
+   "average": -0.07653941154695926,
+   "paanch": -0.06090467402666566,
+   "health": 55.79291847408914,
+   "what": "Worldwide sell-off"
+  },
+  {
+   "day": "2006-06-08",
+   "average": -0.07396217454314258,
+   "paanch": -0.038694412939517586,
+   "health": 16.034509817598437,
+   "what": "Worldwide sell-off"
+  },
+  {
+   "day": "2008-10-06",
+   "average": -0.07296945984224744,
+   "paanch": -0.00663953169267173,
+   "health": 16.34920634920635,
+   "what": "World financial crisis"
+  },
+  {
+   "day": "2008-03-17",
+   "average": -0.0681165759738706,
+   "paanch": 0.0,
+   "health": 10.203703703703704,
+   "what": "World financial crisis"
+  },
+  {
+   "day": "2006-05-22",
+   "average": -0.066497580998786,
+   "paanch": -0.028035533090626563,
+   "health": 32.411217437533224,
+   "what": "Worldwide sell-off"
+  },
+  {
+   "day": "2005-09-22",
+   "average": -0.06253231767434471,
+   "paanch": -0.03755234873422786,
+   "health": 69.67069544174761,
+   "what": "Crackdown on manipulated small stocks"
+  },
+  {
+   "day": "2006-06-13",
+   "average": -0.06241034416270349,
+   "paanch": -0.022373017640955672,
+   "health": 14.787166231680382,
+   "what": "Worldwide sell-off"
+  }
+ ]
+}

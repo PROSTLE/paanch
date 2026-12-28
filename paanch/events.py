@@ -31,7 +31,8 @@ def falls(daily):
 def change(curve, a, b):
     """How a portfolio did between two days. None if it did not exist yet."""
     before, after = curve.loc[:a], curve.loc[:b]
-    return float(after.iloc[-1] / before.iloc[-1] - 1) if len(before) and len(after) else None
+    moved = float(after.iloc[-1] / before.iloc[-1] - 1) if len(before) and len(after) else np.nan
+    return moved if np.isfinite(moved) else None
 
 
 def told(names, a, b):

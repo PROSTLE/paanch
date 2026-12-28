@@ -1,0 +1,959 @@
+ticker,sleeve,bought,sold,days,shares,buy_price,sell_price,spent,profit,return,planned_loss,money_then,score,why_bought,why_sold
+TAJGVK,0,2005-01-10,2005-02-07,18,28,319.1188,364.6350,8945.9360,1229.6513,0.1375,2415.4109,1000000.0000,84.2291,score 84: strong 12-month trend (84),"not enough data, or no longer in the top 200"
+SHREECEM,0,2005-01-10,2005-06-27,116,51,293.2930,344.6551,14975.7042,2559.8705,0.1709,2477.2875,1000000.0000,86.3918,score 86: strong 12-month trend (86),"not enough data, or no longer in the top 200"
+BAJAJHIND,0,2005-01-10,2005-06-27,116,66,122.5773,120.9507,8099.7078,-148.8457,-0.0184,2469.9229,1000000.0000,89.7443,score 90: strong 12-month trend (90),"score fell to 49, below 50: weak 12-month trend (49)"
+TATACONSUM,0,2005-01-10,2006-04-03,304,35,498.3979,887.5687,17464.6398,13544.4382,0.7755,2450.4559,1000000.0000,76.9727,score 77: strong 12-month trend (77),"score fell to 44, below 50: weak 12-month trend (44)"
+ARVIND,0,2005-01-10,2005-08-22,154,242,46.0258,49.0699,11151.4748,687.5228,0.0617,2498.7937,1000000.0000,77.1815,score 77: strong 12-month trend (77),"score fell to 40, below 50: weak 12-month trend (40)"
+ABAN,0,2005-01-10,2005-12-12,228,18,1111.1100,2457.2816,20023.7281,24137.8552,1.2055,2174.6202,1000000.0000,78.8636,score 79: strong 12-month trend (79),"not enough data, or no longer in the top 200"
+IOB,0,2005-01-10,2005-04-04,57,117,74.5745,77.9220,8735.5769,348.2384,0.0399,2489.3404,1000000.0000,79.3255,score 79: strong 12-month trend (79),"score fell to 45, below 50: weak 12-month trend (45)"
+HCL-INSYS,0,2005-01-10,2005-04-04,57,24,806.8158,801.1483,19386.5707,-202.5581,-0.0104,2443.2462,1000000.0000,91.2253,score 91: strong 12-month trend (91),"score fell to 49, below 50: weak 12-month trend (49)"
+INDSWFTLAB,0,2005-01-10,2005-03-29,53,31,262.6124,184.7899,8150.6497,-2451.7054,-0.3008,2459.7991,1000000.0000,75.3125,score 75: strong 12-month trend (75),stop hit
+ICICIBANK,0,2005-01-10,2005-10-17,192,50,360.3600,522.7876,18039.3943,8049.2691,0.4462,2497.7556,1000000.0000,77.0882,score 77: strong 12-month trend (77),"market health fell to 41, cutting this sleeve to half, weakest first"
+BIRLACORPN,0,2005-01-10,2005-07-25,136,69,170.0699,176.2235,11748.7567,374.4537,0.0319,2494.0435,1000000.0000,76.0850,score 76: strong 12-month trend (76),"score fell to 46, below 50: weak 12-month trend (46)"
+IPCALAB,0,2005-01-10,2005-02-22,29,11,932.9320,733.1355,10274.4371,-2241.9122,-0.2182,2296.0886,1000000.0000,81.8972,score 82: strong 12-month trend (82),stop hit
+FEDERALBNK,0,2005-01-10,2005-02-08,19,92,126.5693,91.7553,11658.2026,-3249.0758,-0.2787,2498.1481,1000000.0000,85.9902,score 86: strong 12-month trend (86),stop hit
+RADICO,0,2005-01-10,2005-03-07,38,56,230.1299,343.6560,12902.5765,6298.5968,0.4882,2485.8039,1000000.0000,77.8712,score 78: strong 12-month trend (78),"not enough data, or no longer in the top 200"
+BIRLACORPN,1,2005-01-17,2005-05-09,76,52,185.0349,168.8310,9633.2375,-886.7330,-0.0920,2466.8788,997640.4436,81.4535,score 81: strong 12-month trend (81),"score fell to 43, below 50: weak 12-month trend (43)"
+BEML,1,2005-01-17,2006-05-08,320,28,269.7711,1293.0380,7562.5597,28581.3456,3.7793,2410.3335,997640.4436,83.3354,score 83: strong 12-month trend (83),"score fell to 38, below 50: weak 12-month trend (38)"
+FEDERALBNK,1,2005-01-17,2005-07-04,116,79,121.2445,124.8254,9589.6892,237.6873,0.0248,2464.1881,997640.4436,80.5905,score 81: strong 12-month trend (81),"score fell to 49, below 50: weak 12-month trend (49)"
+SHREECEM,1,2005-01-17,2005-06-06,96,41,285.5853,345.6541,11722.9001,2410.6169,0.2056,2475.7996,997640.4436,87.2343,score 87: strong 12-month trend (87),"not enough data, or no longer in the top 200"
+BAJAJHIND,1,2005-01-17,2005-09-26,173,56,125.2824,172.7987,7024.1475,2618.9433,0.3728,2462.2126,997640.4436,94.9843,score 95: strong 12-month trend (95),"market health fell to 47, cutting this sleeve to half, weakest first"
+GUJALKALI,1,2005-01-17,2005-09-26,173,53,121.4713,144.2798,6445.6260,1169.6731,0.1815,2492.7301,997640.4436,77.7230,score 78: strong 12-month trend (78),"market health fell to 47, cutting this sleeve to half, weakest first"
+BHARTIARTL,1,2005-01-17,2005-04-11,57,41,192.1598,191.5957,7887.9051,-64.2301,-0.0081,2450.1863,997640.4436,78.7836,score 79: strong 12-month trend (79),"score fell to 48, below 50: weak 12-month trend (48)"
+ICICIBANK,1,2005-01-17,2007-08-27,646,42,360.1598,898.1741,15144.6733,22515.9054,1.4867,2441.4249,997640.4436,78.8640,score 79: strong 12-month trend (79),"market health fell to 31, cutting this sleeve to half, weakest first"
+HCL-INSYS,1,2005-01-17,2005-03-14,38,24,777.6035,830.3036,18684.6429,1198.3720,0.0641,2423.7915,997640.4436,89.9793,score 90: strong 12-month trend (90),"score fell to 46, below 50: weak 12-month trend (46)"
+DHAMPURSUG,1,2005-01-17,2005-11-21,208,58,109.1090,156.6932,6335.8363,2719.3409,0.4292,2471.6328,997640.4436,80.1027,score 80: strong 12-month trend (80),"market health fell to 46, cutting this sleeve to half, weakest first"
+IPCALAB,1,2005-01-17,2005-03-14,38,11,827.8270,715.2841,9116.9093,-1280.5469,-0.1405,2471.8808,997640.4436,79.2472,score 79: strong 12-month trend (79),"score fell to 37, below 50: weak 12-month trend (37)"
+PANACEABIO,1,2005-01-17,2005-03-14,38,82,129.3034,107.8206,10615.4712,-1806.9571,-0.1702,2486.1504,997640.4436,87.1542,score 87: strong 12-month trend (87),"not enough data, or no longer in the top 200"
+SANOFI,1,2005-01-17,2005-05-09,76,9,1239.4382,1229.7694,11168.1888,-135.3463,-0.0121,2395.9874,997640.4436,78.5503,score 79: strong 12-month trend (79),"not enough data, or no longer in the top 200"
+SHANTIGEAR,1,2005-01-17,2005-04-11,57,165,38.7387,38.5115,6399.4754,-75.2775,-0.0118,2485.9665,997640.4436,77.7798,score 78: strong 12-month trend (78),"not enough data, or no longer in the top 200"
+VEDL,2,2005-01-24,2005-06-13,97,20,520.5200,609.0905,10422.7614,1722.8109,0.1653,2460.2819,992610.5565,76.2874,score 76: strong 12-month trend (76),"score fell to 46, below 50: weak 12-month trend (46)"
+IDBI,2,2005-01-24,2005-03-21,39,67,123.1230,95.3125,8259.0362,-1903.3258,-0.2305,2471.8100,992610.5565,77.3675,score 77: strong 12-month trend (77),"score fell to 43, below 50: weak 12-month trend (43)"
+MFSL,2,2005-01-24,2005-07-11,117,20,327.3270,540.5981,6554.3136,4222.8320,0.6443,2432.2861,992610.5565,82.1862,score 82: strong 12-month trend (82),"not enough data, or no longer in the top 200"
+ICICIBANK,2,2005-01-24,2006-06-12,341,38,350.3500,509.7888,13329.1084,5999.1701,0.4501,2443.3676,992610.5565,76.9149,score 77: strong 12-month trend (77),"market health fell to 16, cutting this sleeve to half, weakest first"
+SHREECEM,2,2005-01-24,2005-06-13,97,39,281.2810,344.6551,10982.9848,2421.0189,0.2204,2476.4220,992610.5565,86.8081,score 87: strong 12-month trend (87),"not enough data, or no longer in the top 200"
+BIRLACORPN,2,2005-01-24,2005-05-16,77,45,185.1850,163.8360,8343.2200,-1001.8497,-0.1201,2430.6491,992610.5565,77.0854,score 77: strong 12-month trend (77),"score fell to 32, below 50: weak 12-month trend (32)"
+BAJAJHIND,2,2005-01-24,2005-06-13,97,50,130.1855,109.7014,6517.0060,-1061.2252,-0.1628,2473.5686,992610.5565,95.9224,score 96: strong 12-month trend (96),"score fell to 47, below 50: weak 12-month trend (47)"
+SANOFI,2,2005-01-24,2005-05-16,77,9,1314.3130,1277.7216,11842.8626,-378.8983,-0.0320,2350.6845,992610.5565,87.5848,score 88: strong 12-month trend (88),"not enough data, or no longer in the top 200"
+PANACEABIO,2,2005-01-24,2005-03-18,38,82,125.5179,96.0495,10304.6899,-2460.4028,-0.2388,2478.9795,992610.5565,83.9048,score 84: strong 12-month trend (84),stop hit
+BHARATFORG,2,2005-01-24,2006-03-20,285,8,1211.2100,2306.3089,9701.1856,8706.5451,0.8975,2414.5105,992610.5565,88.3056,score 88: strong 12-month trend (88),"score fell to 48, below 50: weak 12-month trend (48)"
+BEML,2,2005-01-24,2006-05-15,321,28,258.8117,1194.8431,7255.3311,26141.9684,3.6031,2396.3845,992610.5565,77.9962,score 78: strong 12-month trend (78),"score fell to 35, below 50: weak 12-month trend (35)"
+GUJALKALI,2,2005-01-24,2005-10-03,174,60,119.0689,148.3157,7152.6198,1713.4906,0.2396,2477.4755,992610.5565,81.5575,score 82: strong 12-month trend (82),"market health fell to 45, cutting this sleeve to half, weakest first"
+FEDERALBNK,2,2005-01-24,2005-06-13,97,78,113.9660,129.9866,8899.9033,1204.9359,0.1354,2452.7562,992610.5565,75.8037,score 76: strong 12-month trend (76),"score fell to 47, below 50: weak 12-month trend (47)"
+NCC,3,2005-01-31,2005-10-10,175,47,258.5441,718.9304,12166.0013,21565.0752,1.7726,2481.9248,1008090.9358,77.5377,score 78: strong 12-month trend (78),"market health fell to 45, cutting this sleeve to half, weakest first"
+DHAMPURSUG,3,2005-01-31,2005-10-10,175,53,126.1260,158.3914,6692.6154,1669.8223,0.2495,2489.2195,1008090.9358,78.9177,score 79: strong 12-month trend (79),"market health fell to 45, cutting this sleeve to half, weakest first"
+BEML,3,2005-01-31,2006-04-24,303,31,276.1782,1247.7884,8571.6888,30046.0240,3.5053,2496.4704,1008090.9358,80.7475,score 81: strong 12-month trend (81),"score fell to 47, below 50: weak 12-month trend (47)"
+TATACONSUM,3,2005-01-31,2006-03-27,286,21,488.9885,902.2771,10280.9514,8623.6122,0.8388,2407.6515,1008090.9358,78.7092,score 79: strong 12-month trend (79),"score fell to 48, below 50: weak 12-month trend (48)"
+GUJALKALI,3,2005-01-31,2005-10-10,175,67,126.1260,152.3515,8460.4761,1712.8821,0.2025,2492.2537,1008090.9358,79.1693,score 79: strong 12-month trend (79),"market health fell to 45, cutting this sleeve to half, weakest first"
+ABAN,3,2005-01-31,2006-01-02,230,17,1171.1700,2517.4601,19933.5311,22795.2935,1.1436,2265.1416,1008090.9358,81.5286,score 82: strong 12-month trend (82),"not enough data, or no longer in the top 200"
+BAJAJHIND,3,2005-01-31,2005-06-20,98,48,145.8247,108.6864,7007.8974,-1819.9606,-0.2597,2486.8561,1008090.9358,98.9969,score 99: strong 12-month trend (99),"score fell to 49, below 50: weak 12-month trend (49)"
+MFSL,3,2005-01-31,2005-07-18,118,18,399.3990,530.0731,7197.7188,2310.0993,0.3209,2508.6029,1008090.9358,87.1244,score 87: strong 12-month trend (87),"not enough data, or no longer in the top 200"
+SHREECEM,3,2005-01-31,2005-06-20,98,39,281.6814,341.6582,10998.6187,2288.6267,0.2081,2494.7825,1008090.9358,82.3081,score 82: strong 12-month trend (82),"not enough data, or no longer in the top 200"
+BHARATFORG,3,2005-01-31,2005-10-10,175,9,1322.3211,1796.0193,11915.0207,4208.7839,0.3532,2439.8440,1008090.9358,91.3712,score 91: strong 12-month trend (91),"market health fell to 45, cutting this sleeve to half, weakest first"
+PANACEABIO,3,2005-01-31,2005-02-28,20,79,121.1794,110.5798,9584.5429,-881.4047,-0.0920,2507.4128,1008090.9358,79.8866,score 80: strong 12-month trend (80),"not enough data, or no longer in the top 200"
+TAJGVK,3,2005-01-31,2005-02-28,20,33,330.3300,349.6500,10913.8338,589.0461,0.0540,2503.6817,1008090.9358,88.4356,score 88: strong 12-month trend (88),"not enough data, or no longer in the top 200"
+TATACHEM,3,2005-01-31,2005-04-25,58,180,71.0554,68.6451,12805.1667,-485.4618,-0.0379,2515.1084,1008090.9358,76.2337,score 76: strong 12-month trend (76),"score fell to 46, below 50: weak 12-month trend (46)"
+SHANTIGEAR,3,2005-01-31,2005-04-25,58,198,39.4394,40.0599,7818.2740,81.7566,0.0105,2513.6172,1008090.9358,77.6530,score 78: strong 12-month trend (78),"not enough data, or no longer in the top 200"
+HCL-INSYS,3,2005-01-31,2005-04-25,58,24,793.8987,800.3885,19076.1938,89.6024,0.0047,2454.7160,1008090.9358,75.5430,score 76: strong 12-month trend (76),"score fell to 46, below 50: weak 12-month trend (46)"
+GSFC,0,2005-02-07,2005-06-27,98,82,124.5244,115.3845,10223.1251,-795.0124,-0.0778,2568.6115,1031989.5036,85.5625,score 86: strong 12-month trend (86),"score fell to 49, below 50: weak 12-month trend (49)"
+GUJALKALI,0,2005-02-07,2005-10-17,174,72,136.1861,144.2799,9817.0388,536.7357,0.0547,2561.2477,1031989.5036,84.9375,score 85: strong 12-month trend (85),"score fell to 46, below 50: weak 12-month trend (46)"
+JINDALSTEL,1,2005-02-14,2005-05-23,68,15,1081.0800,911.2429,16235.4552,-2604.5911,-0.1604,2554.5022,1042969.4827,89.8750,score 90: strong 12-month trend (90),stop hit
+FMGOETZE,2,2005-02-21,2005-03-10,13,49,223.9237,170.8290,10985.2897,-2646.9521,-0.2410,2604.4691,1044524.2897,85.8750,score 86: strong 12-month trend (86),stop hit
+ABAN,2,2005-02-21,2005-03-21,20,7,1681.6800,2062.9349,11785.7379,2616.2256,0.2220,2443.5861,1044524.2897,92.6875,score 93: strong 12-month trend (93),"grew to 8.6% of our money, above the 8% limit for one stock"
+MIRZAINT,3,2005-02-28,2005-03-28,19,281,43.6436,39.9400,12278.4133,-1090.5109,-0.0888,2572.2311,1031829.9155,90.0000,score 90: strong 12-month trend (90),"not enough data, or no longer in the top 200"
+RAJESHEXPO,3,2005-02-28,2005-10-10,155,373,35.1226,61.8430,13116.2769,9903.6388,0.7551,2574.8118,1031829.9155,93.6250,score 94: strong 12-month trend (94),"market health fell to 45, cutting this sleeve to half, weakest first"
+JINDALSTEL,0,2005-03-07,2005-03-30,16,12,1218.0168,1004.2741,14633.5575,-2618.3706,-0.1789,2579.4629,1072665.1683,90.0961,score 90: strong 12-month trend (90),stop hit
+MARKSANS,0,2005-03-07,2005-05-02,38,35,338.1878,263.1744,11850.6295,-2672.6806,-0.2255,2676.2970,1072665.1683,97.4356,score 97: strong 12-month trend (97),stop hit
+BHARATFORG,0,2005-03-07,2005-04-18,28,8,1531.4300,1220.1584,12265.9871,-2538.4459,-0.2069,2603.2692,1072665.1683,93.9793,score 94: strong 12-month trend (94),stop hit
+ABAN,1,2005-03-14,2005-12-19,190,3,1981.9800,2507.4304,5953.0002,1537.8873,0.2583,1191.2200,1073581.2791,90.6175,score 91: strong 12-month trend (91),"not enough data, or no longer in the top 200"
+RAJESHEXPO,1,2005-03-14,2005-12-19,190,288,47.4639,56.6053,13685.8389,2575.9648,0.1882,2675.2878,1073581.2791,94.9755,score 95: strong 12-month trend (95),"not enough data, or no longer in the top 200"
+MARKSANS,1,2005-03-14,2005-04-28,31,36,360.3600,284.5627,12988.3642,-2778.3348,-0.2139,2666.7218,1073581.2791,90.9943,score 91: strong 12-month trend (91),stop hit
+NCC,2,2005-03-21,2006-06-12,302,27,332.1250,799.0172,8978.0231,12549.4604,1.3978,2581.4174,1066633.8041,94.4193,score 94: strong 12-month trend (94),"market health fell to 16, cutting this sleeve to half, weakest first"
+PRAJIND,2,2005-03-21,2005-10-03,135,46,206.7065,488.4050,9519.7893,12899.9360,1.3551,2637.5995,1066633.8041,85.6580,score 86: strong 12-month trend (86),"market health fell to 45, cutting this sleeve to half, weakest first"
+RICOAUTO,2,2005-03-21,2005-09-05,116,199,60.8107,105.8362,12115.7085,8900.2440,0.7346,2654.3744,1066633.8041,85.3430,score 85: strong 12-month trend (85),"not enough data, or no longer in the top 200"
+RAJESHEXPO,2,2005-03-21,2005-11-28,170,244,49.6326,59.9498,12124.7287,2464.2567,0.2032,2664.7136,1066633.8041,91.9698,score 92: strong 12-month trend (92),"not enough data, or no longer in the top 200"
+GRAPHITE,3,2005-03-28,2005-10-10,136,51,187.1870,278.9831,9557.8730,4631.9057,0.4846,2545.2376,1027079.7948,87.5955,score 88: strong 12-month trend (88),"market health fell to 45, cutting this sleeve to half, weakest first"
+NCC,0,2005-04-04,2005-10-17,135,20,390.0830,649.3170,7810.9236,5138.3438,0.6578,2645.8812,1075044.8878,98.1015,score 98: strong 12-month trend (98),"market health fell to 41, cutting this sleeve to half, weakest first"
+PRAJIND,0,2005-04-04,2005-10-17,135,53,220.2200,496.5114,11685.5190,14578.6843,1.2476,2652.6494,1075044.8878,92.5998,score 93: strong 12-month trend (93),"market health fell to 41, cutting this sleeve to half, weakest first"
+RAJESHEXPO,0,2005-04-04,2005-10-17,135,215,55.3853,58.0146,11921.9836,514.6237,0.0432,2681.6659,1075044.8878,96.8567,score 97: strong 12-month trend (97),"market health fell to 41, cutting this sleeve to half, weakest first"
+RICOAUTO,0,2005-04-04,2005-08-22,97,155,65.0650,89.4212,10097.0501,3725.2567,0.3689,2674.4653,1075044.8878,93.6412,score 94: strong 12-month trend (94),"not enough data, or no longer in the top 200"
+PRAJIND,1,2005-04-11,2005-07-04,59,63,211.2110,442.7059,13322.0932,14515.8417,1.0896,2672.8865,1079792.4925,90.0802,score 90: strong 12-month trend (90),"grew to 8.2% of our money, above the 8% limit for one stock"
+RICOAUTO,1,2005-04-11,2005-08-29,97,163,59.9098,85.3681,9776.9007,4100.0702,0.4194,2692.1343,1079792.4925,89.6617,score 90: strong 12-month trend (90),"not enough data, or no longer in the top 200"
+RICOAUTO,3,2005-04-25,2005-09-12,97,147,66.6166,99.8072,9804.2611,4828.5820,0.4925,2708.2061,1085051.9132,95.1250,score 95: strong 12-month trend (95),"not enough data, or no longer in the top 200"
+PRAJIND,3,2005-04-25,2005-10-10,117,58,245.2450,455.9800,14241.0999,12154.7031,0.8535,2686.5657,1085051.9132,95.1812,score 95: strong 12-month trend (95),"market health fell to 45, cutting this sleeve to half, weakest first"
+TITAN,3,2005-04-25,2005-10-10,117,78,132.1971,243.2713,10323.6149,8608.2599,0.8338,2689.3316,1085051.9132,87.3031,score 87: strong 12-month trend (87),"market health fell to 45, cutting this sleeve to half, weakest first"
+MFSL,0,2005-05-02,2005-07-25,60,120,105.1050,108.6937,12627.5763,378.5361,0.0300,2665.7635,1070416.6694,91.8643,score 92: strong 12-month trend (92),"not enough data, or no longer in the top 200"
+LINDEINDIA,1,2005-05-09,2005-09-26,97,47,230.2300,345.9060,10833.6587,5383.4564,0.4969,2687.5380,1086176.4116,90.0430,score 90: strong 12-month trend (90),"market health fell to 47, cutting this sleeve to half, weakest first"
+NCC,1,2005-05-09,2006-08-28,323,26,488.2930,894.4141,12710.6924,10496.3504,0.8258,2668.8920,1086176.4116,96.8649,score 97: strong 12-month trend (97),"score fell to 36, below 50: weak 12-month trend (36)"
+MFSL,1,2005-05-09,2005-08-01,59,131,105.1050,105.2492,13785.1041,-35.3659,-0.0026,2695.3981,1086176.4116,92.0499,score 92: strong 12-month trend (92),"not enough data, or no longer in the top 200"
+KEC,2,2005-05-16,2005-08-08,59,60,230.2300,220.8789,13830.2026,-614.8175,-0.0445,2752.1250,1115860.5249,90.2336,score 90: strong 12-month trend (90),"score fell to 47, below 50: weak 12-month trend (47)"
+VTL,2,2005-05-16,2005-06-13,20,72,252.9227,268.3613,18232.0562,1046.3157,0.0574,2780.4334,1115860.5249,92.0361,score 92: strong 12-month trend (92),"not enough data, or no longer in the top 200"
+TITAN,0,2005-05-30,2005-10-17,96,96,148.0779,235.0260,14232.3610,8283.1323,0.5820,2783.2051,1122434.6175,88.9299,score 89: strong 12-month trend (89),"market health fell to 41, cutting this sleeve to half, weakest first"
+TITAN,1,2005-06-06,2005-09-26,77,91,157.8177,234.2938,14378.4597,6896.5608,0.4796,2805.8344,1126923.9066,89.5524,score 90: strong 12-month trend (90),"market health fell to 47, cutting this sleeve to half, weakest first"
+HAVELLS,1,2005-06-06,2005-08-01,39,40,388.3880,614.2275,15553.9667,8966.0438,0.5764,2795.5955,1126923.9066,88.9987,score 89: strong 12-month trend (89),"grew to 8.2% of our money, above the 8% limit for one stock"
+KPIL,2,2005-06-13,2005-10-03,77,631,26.4764,41.8603,16726.4774,9636.3509,0.5761,2862.6556,1146827.2774,84.7268,score 85: strong 12-month trend (85),"not enough data, or no longer in the top 200"
+TITAN,2,2005-06-13,2005-10-03,77,105,166.1009,239.6602,17461.3074,7653.3094,0.4383,2863.4894,1146827.2774,88.2406,score 88: strong 12-month trend (88),"market health fell to 45, cutting this sleeve to half, weakest first"
+ESABINDIA,2,2005-06-13,2005-10-03,77,54,256.2560,376.8228,13854.2551,6449.4685,0.4655,2833.3145,1146827.2774,84.2387,score 84: strong 12-month trend (84),"market health fell to 45, cutting this sleeve to half, weakest first"
+HAVELLS,2,2005-06-13,2006-04-17,205,44,410.5301,1216.3918,18084.7742,35357.3423,1.9551,2818.5346,1146827.2774,92.8750,score 93: strong 12-month trend (93),"grew to 8.3% of our money, above the 8% limit for one stock"
+HAVELLS,3,2005-06-20,2006-05-22,224,45,419.6192,1407.3151,18905.2848,44334.5958,2.3451,2835.7649,1135695.2530,90.0000,score 90: strong 12-month trend (90),"market health fell to 32, cutting this sleeve to half, weakest first"
+AMBUJACEM,3,2005-06-20,2006-05-22,224,390,58.1080,98.0700,22689.0484,15494.9853,0.6829,2123.7527,1135695.2530,84.5342,score 85: strong 12-month trend (85),"market health fell to 32, cutting this sleeve to half, weakest first"
+VTL,0,2005-06-27,2005-07-25,20,56,269.8396,283.7160,15128.9582,719.0542,0.0475,2811.9572,1140350.2987,90.3681,score 90: strong 12-month trend (90),"not enough data, or no longer in the top 200"
+HAVELLS,0,2005-06-27,2006-10-16,322,46,388.3880,1279.0489,17887.0617,40864.5496,2.2846,2812.3282,1140350.2987,89.5625,score 90: strong 12-month trend (90),"score fell to 42, below 50: weak 12-month trend (42)"
+GRAPHITE,0,2005-06-27,2006-03-06,169,81,198.1980,299.3469,16073.1000,8125.2444,0.5055,2838.6761,1140350.2987,84.5430,score 85: strong 12-month trend (85),"score fell to 40, below 50: weak 12-month trend (40)"
+KPIL,1,2005-07-04,2005-09-26,57,604,28.0280,37.2091,16949.0132,5478.3858,0.3232,2911.5405,1165764.1171,86.6143,score 87: strong 12-month trend (87),"not enough data, or no longer in the top 200"
+ADOR,1,2005-07-04,2006-02-13,149,62,190.1900,386.6594,11805.7816,12118.6333,1.0265,2900.7386,1165764.1171,88.9969,score 89: strong 12-month trend (89),"not enough data, or no longer in the top 200"
+ADOR,2,2005-07-11,2006-02-20,149,58,201.2010,395.8971,11683.5146,11231.0962,0.9613,2920.3114,1182830.4788,88.3693,score 88: strong 12-month trend (88),"not enough data, or no longer in the top 200"
+KOTAKBANK,2,2005-07-11,2005-09-05,38,52,422.4220,483.4722,21992.0254,3098.8473,0.1409,2901.9125,1182830.4788,86.9199,score 87: strong 12-month trend (87),"score fell to 49.8, below 50: weak 12-month trend (50)"
+HCC,3,2005-07-18,2005-10-10,57,36,517.3265,902.0896,18645.8667,13772.0692,0.7386,3010.3305,1231554.6693,89.7399,score 90: strong 12-month trend (90),"market health fell to 45, cutting this sleeve to half, weakest first"
+HCC,0,2005-07-25,2005-10-17,56,34,547.8155,858.6209,18647.8442,10491.3822,0.5626,3090.4909,1272039.3006,96.3649,score 96: strong 12-month trend (96),"market health fell to 41, cutting this sleeve to half, weakest first"
+ADOR,0,2005-07-25,2005-10-17,56,52,235.2350,242.8569,12246.7446,345.1125,0.0282,3179.8773,1272039.3006,86.6793,score 87: strong 12-month trend (87),"market health fell to 41, cutting this sleeve to half, weakest first"
+ACC,0,2005-07-25,2005-10-17,56,41,450.4500,448.5509,18490.3795,-142.4716,-0.0077,3129.6058,1272039.3006,89.1762,score 89: strong 12-month trend (89),"market health fell to 41, cutting this sleeve to half, weakest first"
+HCC,1,2005-08-01,2006-08-28,264,30,565.7767,949.6936,16993.4551,11444.1970,0.6734,3229.0770,1308118.9108,93.7443,score 94: strong 12-month trend (94),"score fell to 43, below 50: weak 12-month trend (43)"
+BIRLANU,1,2005-08-01,2006-01-16,112,39,439.8394,542.0574,17174.1048,3920.6042,0.2283,3243.7477,1308118.9108,94.1049,score 94: strong 12-month trend (94),"not enough data, or no longer in the top 200"
+HCC,2,2005-08-08,2005-10-03,38,29,643.4587,1003.8156,18682.4611,10374.3913,0.5553,3388.6113,1377379.8532,95.7500,score 96: strong 12-month trend (96),"grew to 8.1% of our money, above the 8% limit for one stock"
+KPIL,0,2005-08-22,2005-09-19,19,481,32.9329,30.3197,15859.5341,-1314.5085,-0.0829,3598.4069,1441029.3679,91.8112,score 92: strong 12-month trend (92),"not enough data, or no longer in the top 200"
+BIRLANU,0,2005-08-22,2005-10-24,43,25,609.3087,469.3887,15250.8052,-3551.8605,-0.2329,3591.5191,1441029.3679,83.9325,score 84: strong 12-month trend (84),stop hit
+GRAPHITE,1,2005-08-29,2005-11-21,54,53,282.2319,285.6141,14976.0548,122.1887,0.0082,3537.1663,1440945.3269,88.2381,score 88: strong 12-month trend (88),"market health fell to 46, cutting this sleeve to half, weakest first"
+BHARTIARTL,2,2005-09-05,2006-06-12,186,67,291.3972,305.2207,19546.7959,858.1732,0.0439,3663.7270,1470775.7561,90.3750,score 90: strong 12-month trend (90),"market health fell to 16, cutting this sleeve to half, weakest first"
+GRAPHITE,2,2005-09-05,2006-01-23,93,46,302.3020,272.7769,13922.4043,-1411.2820,-0.1014,3643.4483,1470775.7561,89.4375,score 89: strong 12-month trend (89),"score fell to 47, below 50: weak 12-month trend (47)"
+BHARTIARTL,3,2005-09-12,2006-05-22,167,75,299.5166,368.9659,22490.4204,5129.7124,0.2281,3689.2664,1476681.1170,92.8750,score 93: strong 12-month trend (93),"market health fell to 32, cutting this sleeve to half, weakest first"
+BHARTIARTL,0,2005-09-19,2005-10-27,27,72,329.2428,276.8504,23733.6269,-3844.6776,-0.1620,3771.5513,1509275.0534,91.8125,score 92: strong 12-month trend (92),stop hit
+BHARTIARTL,1,2005-09-26,2007-10-22,512,27,314.9887,855.3383,8514.7922,14531.7837,1.7067,1676.4308,1440165.4566,89.9786,score 90: strong 12-month trend (90),"market health fell to 36, cutting this sleeve to half, weakest first"
+ACC,2,2005-10-03,2005-10-14,8,29,492.4920,438.6778,14299.2269,-1614.3672,-0.1129,1564.8504,1521713.6849,90.2500,score 90: strong 12-month trend (90),stop hit
+ACC,3,2005-10-10,2006-05-22,147,18,477.4770,777.2043,8604.7913,5346.7739,0.6214,1135.3730,1496407.1001,90.0000,score 90: strong 12-month trend (90),"market health fell to 32, cutting this sleeve to half, weakest first"
+BAJAJ-AUTO,0,2005-10-17,2006-12-11,284,12,855.8550,1323.6745,10282.4550,5561.5612,0.5409,1806.3871,1451385.9138,86.0000,score 86: strong 12-month trend (86),"score fell to 41, below 50: weak 12-month trend (41)"
+BAJAJ-AUTO,1,2005-10-24,2006-12-18,284,12,880.2794,1293.4802,10575.8961,4906.1644,0.4639,1739.4765,1421977.6302,87.2029,score 87: strong 12-month trend (87),"score fell to 40, below 50: weak 12-month trend (40)"
+BAJAJ-AUTO,2,2005-10-31,2006-06-12,148,22,838.0872,1238.7599,18459.8128,8741.0333,0.4735,3471.8539,1405983.9032,87.0070,score 87: strong 12-month trend (87),"market health fell to 16, cutting this sleeve to half, weakest first"
+BAJAJ-AUTO,3,2005-11-07,2006-12-04,267,7,863.3625,1373.6252,6050.7136,3531.0878,0.5836,1057.4591,1441599.8248,89.0184,score 89: strong 12-month trend (89),"score fell to 44, below 50: weak 12-month trend (44)"
+BAJAJHLDNG,0,2005-11-14,2006-12-11,267,11,1878.8770,2687.2866,20692.1879,8813.6991,0.4259,3669.1770,1471496.0588,89.0625,score 89: strong 12-month trend (89),"score fell to 41, below 50: weak 12-month trend (41)"
+ADOR,0,2005-11-14,2006-02-06,57,52,315.3150,363.5861,16415.8492,2447.4130,0.1491,3612.6528,1471496.0588,89.5000,score 90: strong 12-month trend (90),"not enough data, or no longer in the top 200"
+BAJAJHLDNG,1,2005-11-21,2006-12-18,268,3,2012.0100,2625.9857,6043.1972,1802.9872,0.2983,971.0517,1503749.0172,91.1875,score 91: strong 12-month trend (91),"score fell to 40, below 50: weak 12-month trend (40)"
+BAJAJHLDNG,2,2005-11-28,2006-11-27,248,11,2062.4603,2687.1845,22714.0021,6790.7628,0.2990,3492.8205,1514179.8806,90.3125,score 90: strong 12-month trend (90),"score fell to 43, below 50: weak 12-month trend (43)"
+ACC,2,2005-11-28,2006-06-12,132,49,517.0165,769.1296,25363.8900,12260.7633,0.4834,3710.4666,1514179.8806,83.1250,score 83: strong 12-month trend (83),"market health fell to 16, cutting this sleeve to half, weakest first"
+BAJAJFINSV,2,2005-11-28,2006-11-27,248,2,10312.3015,13236.2523,20649.0928,5772.3491,0.2795,3175.2909,1514179.8806,90.1875,score 90: strong 12-month trend (90),"score fell to 41, below 50: weak 12-month trend (41)"
+SIEMENS,2,2005-11-28,2006-12-26,268,12,1850.5743,3313.7935,22233.2603,17467.4085,0.7856,3536.7802,1514179.8806,89.5000,score 90: strong 12-month trend (90),"score fell to 49.6, below 50: weak 12-month trend (50)"
+M&M,2,2005-11-28,2007-05-14,359,57,467.4670,753.3014,26677.2582,16192.7783,0.6070,3750.1292,1514179.8806,90.0625,score 90: strong 12-month trend (90),"score fell to 48, below 50: weak 12-month trend (48)"
+HEROMOTOCO,2,2005-11-28,2006-06-12,132,22,862.1613,764.2350,18990.0705,-2217.9430,-0.1168,3763.6960,1514179.8806,85.8125,score 86: strong 12-month trend (86),"market health fell to 16, cutting this sleeve to half, weakest first"
+SIEMENS,3,2005-12-05,2007-01-02,267,9,2062.4286,3377.2167,18583.8975,11755.9211,0.6326,3457.8913,1519998.5861,91.1250,score 91: strong 12-month trend (91),"score fell to 43, below 50: weak 12-month trend (43)"
+M&M,3,2005-12-05,2007-01-02,267,49,470.2197,928.0172,23068.1265,22333.9416,0.9682,3738.3049,1519998.5861,84.5000,score 84: strong 12-month trend (84),"grew to 8.0% of our money, above the 8% limit for one stock"
+HCC,3,2005-12-05,2006-05-22,112,144,110.9102,133.6778,15990.0318,3216.0002,0.2011,3784.3184,1519998.5861,86.8750,score 87: strong 12-month trend (87),"market health fell to 32, cutting this sleeve to half, weakest first"
+CARBORUNIV,3,2005-12-05,2006-01-02,20,164,133.1330,133.0169,21859.7376,-91.2028,-0.0042,3792.6016,1519998.5861,83.6875,score 84: strong 12-month trend (84),"not enough data, or no longer in the top 200"
+EIDPARRY,3,2005-12-05,2006-06-13,128,107,199.1489,164.1472,21334.2397,-3812.3151,-0.1787,3779.7848,1519998.5861,86.0000,score 86: strong 12-month trend (86),stop hit
+BAJAJHLDNG,3,2005-12-05,2006-12-04,248,11,2036.9349,2788.6934,22432.8895,8187.3144,0.3650,3796.9382,1519998.5861,83.8125,score 84: strong 12-month trend (84),"score fell to 44, below 50: weak 12-month trend (44)"
+BAJAJFINSV,3,2005-12-05,2006-12-04,248,2,10184.6746,13736.2475,20393.5359,7026.8589,0.3446,3451.7628,1519998.5861,83.8125,score 84: strong 12-month trend (84),"score fell to 44, below 50: weak 12-month trend (44)"
+SIEMENS,0,2005-12-12,2007-01-08,266,9,2088.8699,3323.8925,18822.1524,11038.2462,0.5864,3665.9333,1542911.1634,89.3125,score 89: strong 12-month trend (89),"score fell to 43, below 50: weak 12-month trend (43)"
+BAJAJFINSV,0,2005-12-12,2006-12-11,248,2,10435.4250,13236.7533,20895.6322,5526.8106,0.2645,3101.9783,1542911.1634,87.3125,score 87: strong 12-month trend (87),"score fell to 40, below 50: weak 12-month trend (40)"
+HCC,0,2005-12-12,2006-05-29,112,158,112.3471,135.8633,17771.9178,3648.6174,0.2053,3840.0868,1542911.1634,87.0000,score 87: strong 12-month trend (87),"market health fell to 29, cutting this sleeve to half, weakest first"
+ACC,0,2005-12-12,2006-05-29,112,44,532.8823,811.5225,23474.6632,12171.6848,0.5185,3794.2314,1542911.1634,85.3125,score 85: strong 12-month trend (85),"market health fell to 29, cutting this sleeve to half, weakest first"
+INDHOTEL,0,2005-12-12,2006-05-29,112,25,873.9712,1070.5854,21875.2231,4838.0470,0.2212,3788.0541,1542911.1634,87.0000,score 87: strong 12-month trend (87),"market health fell to 29, cutting this sleeve to half, weakest first"
+M&M,0,2005-12-12,2007-04-30,341,51,487.9375,782.2943,24914.3589,14917.6624,0.5988,3818.4413,1542911.1634,88.1250,score 88: strong 12-month trend (88),"market health fell to 43, cutting this sleeve to half, weakest first"
+TITAN,0,2005-12-12,2006-05-19,106,47,397.9576,316.0612,18726.2148,-3910.3500,-0.2088,3840.4615,1542911.1634,83.2500,score 83: strong 12-month trend (83),stop hit
+EIDPARRY,0,2005-12-12,2006-06-08,120,110,211.7616,177.1592,23321.4300,-3877.7315,-0.1663,3836.7846,1542911.1634,92.2500,score 92: strong 12-month trend (92),stop hit
+CARBORUNIV,0,2005-12-12,2006-01-09,20,177,135.6355,140.8590,24035.9901,846.5815,0.0352,3855.3277,1542911.1634,87.5000,score 88: strong 12-month trend (88),"not enough data, or no longer in the top 200"
+SIEMENS,1,2005-12-19,2006-12-18,248,8,2098.4770,3357.9782,16807.7499,10004.6067,0.5952,3609.0688,1559335.4817,85.6250,score 86: strong 12-month trend (86),"score fell to 49.5, below 50: weak 12-month trend (50)"
+BAJAJFINSV,1,2005-12-19,2006-12-18,248,2,10705.6950,12934.8020,21436.8140,4382.3527,0.2044,3190.1495,1559335.4817,91.1875,score 91: strong 12-month trend (91),"score fell to 38, below 50: weak 12-month trend (38)"
+ACC,1,2005-12-19,2006-01-23,24,44,550.5000,452.0475,24250.7597,-4404.9028,-0.1816,3845.2921,1559335.4817,84.0625,score 84: strong 12-month trend (84),stop hit
+M&M,1,2005-12-19,2007-04-09,321,46,508.5080,738.9333,23419.1431,10512.9251,0.4489,3884.2146,1559335.4817,85.6875,score 86: strong 12-month trend (86),"market health fell to 35, cutting this sleeve to half, weakest first"
+EIDPARRY,1,2005-12-19,2006-06-08,115,91,223.7235,181.4294,20383.0127,-3913.6669,-0.1920,3858.5127,1559335.4817,88.0000,score 88: strong 12-month trend (88),stop hit
+INDHOTEL,1,2005-12-19,2007-07-02,379,25,892.0483,1393.2611,22327.6883,12444.1059,0.5573,3815.3356,1559335.4817,88.0000,score 88: strong 12-month trend (88),"score fell to 48, below 50: weak 12-month trend (48)"
+ASIANPAINT,3,2006-01-02,2006-01-30,18,52,584.4839,606.7426,30429.2515,1065.0348,0.0350,3240.1877,1547080.5709,89.5000,score 90: strong 12-month trend (90),"not enough data, or no longer in the top 200"
+INDHOTEL,3,2006-01-02,2006-05-22,92,29,902.0407,1067.9567,26190.2409,4724.7749,0.1804,3791.9577,1547080.5709,88.6250,score 89: strong 12-month trend (89),"market health fell to 32, cutting this sleeve to half, weakest first"
+RADICO,0,2006-01-09,2006-05-02,73,163,156.1560,172.5773,25483.6516,2593.6599,0.1018,3981.4408,1600458.9573,87.3125,score 87: strong 12-month trend (87),"score fell to 49, below 50: weak 12-month trend (49)"
+RADICO,1,2006-01-16,2006-02-16,21,131,171.8717,141.7990,22541.9270,-4009.1225,-0.1779,3980.4824,1599953.9941,92.8125,score 93: strong 12-month trend (93),stop hit
+HCC,2,2006-01-23,2006-06-02,87,143,138.6602,110.0763,19851.9514,-4150.9640,-0.2091,4090.3756,1640070.1888,95.7500,score 96: strong 12-month trend (96),stop hit
+GHCL,3,2006-01-30,2006-06-09,88,203,130.1300,108.6933,26447.7570,-4429.5116,-0.1675,4201.0037,1683724.1235,86.7500,score 87: strong 12-month trend (87),stop hit
+GLAXO,0,2006-02-06,2006-05-19,68,17,1355.3540,1124.0039,23068.3770,-4003.7337,-0.1736,3981.9974,1649209.4425,88.0000,score 88: strong 12-month trend (88),stop hit
+SUBEXLTD,1,2006-02-13,2006-06-05,75,60,413.1628,481.5180,24819.2005,4018.3084,0.1619,4225.2229,1699243.4413,88.2500,score 88: strong 12-month trend (88),"market health fell to 26, cutting this sleeve to half, weakest first"
+GLAXO,1,2006-02-13,2006-05-19,64,17,1429.4280,1187.9015,24329.1303,-4179.3552,-0.1718,4220.3031,1699243.4413,87.7500,score 88: strong 12-month trend (88),stop hit
+INDHOTEL,2,2006-02-20,2006-05-22,60,20,1118.7848,904.4827,22402.2656,-4354.9789,-0.1944,4111.6253,1704460.0117,91.3125,score 91: strong 12-month trend (91),stop hit
+UNITECH,0,2006-03-06,2006-05-02,36,11,1900.8990,6363.6298,20934.7173,48968.9922,2.3391,4394.2669,1837292.7024,91.1875,score 91: strong 12-month trend (91),"grew to 8.0% of our money, above the 8% limit for one stock"
+UNITECH,1,2006-03-13,2006-06-05,55,9,2324.3220,14081.9036,20943.7369,105638.3177,5.0439,4570.0970,1898174.6752,93.6250,score 94: strong 12-month trend (94),"grew to 11.8% of our money, above the 8% limit for one stock"
+UNITECH,2,2006-03-20,2006-07-10,76,9,2376.3740,20410.1663,21412.7613,162064.5727,7.5686,4735.4500,1902660.6315,91.5625,score 92: strong 12-month trend (92),"grew to 8.6% of our money, above the 8% limit for one stock"
+DALMIASUG,3,2006-03-27,2007-02-26,227,75,266.2660,386.2990,19993.6624,8925.1034,0.4464,4764.9975,1908303.2966,94.1250,score 94: strong 12-month trend (94),"market health fell to 42, cutting this sleeve to half, weakest first"
+CIPLA,0,2006-04-03,2006-04-13,6,52,651.7511,558.3172,33931.3000,-4952.5230,-0.1460,4752.9361,1932417.0625,95.2500,score 95: strong 12-month trend (95),stop hit
+DALMIASUG,2,2006-04-17,2006-06-13,40,63,324.3240,247.4513,20456.6736,-4907.0166,-0.2399,4890.3143,1956988.1757,96.8719,score 97: strong 12-month trend (97),stop hit
+RELIANCE,0,2006-05-02,2006-05-22,14,34,938.1282,789.7187,31934.2338,-5135.2539,-0.1608,5104.2398,2092923.4727,86.8024,score 87: strong 12-month trend (87),stop hit
+DALMIASUG,0,2006-05-02,2006-05-23,15,42,402.4020,290.7091,16920.9522,-4747.4372,-0.2806,5179.9493,2092923.4727,94.8719,score 95: strong 12-month trend (95),stop hit
+GHCL,0,2006-05-02,2006-06-02,23,129,182.6825,142.5023,23594.0250,-5253.8945,-0.2227,5218.6167,2092923.4727,84.9337,score 85: strong 12-month trend (85),stop hit
+DALMIASUG,1,2006-05-08,2006-06-13,26,40,389.8895,247.7520,15614.0983,-5737.8975,-0.3675,5424.4428,2189070.2766,92.5000,score 92: strong 12-month trend (92),stop hit
+GHCL,2,2006-05-15,2006-06-02,14,141,182.1820,142.5268,25718.1637,-5666.3303,-0.2203,5575.3057,2240040.1459,88.1875,score 88: strong 12-month trend (88),stop hit
+SUNPHARMA,3,2006-05-22,2007-08-13,307,25,763.1935,926.6528,19102.4920,4016.1943,0.2102,4618.3879,2053026.5258,84.5273,score 85: strong 12-month trend (85),"score fell to 48, below 50: weak 12-month trend (48)"
+RELIANCE,3,2006-05-22,2007-02-26,191,20,910.6708,1311.9512,18235.0429,7953.1610,0.4361,5111.9889,2053026.5258,85.8056,score 86: strong 12-month trend (86),"grew to 8.0% of our money, above the 8% limit for one stock"
+DALMIASUG,0,2006-05-29,2007-03-05,191,32,333.3330,374.9595,10679.3217,1283.3354,0.1202,5073.5769,2076117.7266,90.0000,score 90: strong 12-month trend (90),"market health fell to 35, cutting this sleeve to half, weakest first"
+GHCL,3,2006-08-14,2007-01-02,95,160,166.6665,162.8369,26698.3041,-695.0294,-0.0260,5103.7220,2051930.3197,93.0625,score 93: strong 12-month trend (93),"market health fell to 49.6, cutting this sleeve to half, weakest first"
+KESORAMIND,3,2006-08-14,2007-09-10,266,116,216.5726,335.5826,25152.2472,13711.3556,0.5451,5093.6767,2051930.3197,97.0625,score 97: strong 12-month trend (97),"market health fell to 39, cutting this sleeve to half, weakest first"
+RAMCOCEM,3,2006-08-14,2007-02-26,131,17,1381.3800,1505.5178,23511.3444,2032.3076,0.0864,4035.5731,2051930.3197,92.8125,score 93: strong 12-month trend (93),"market health fell to 42, cutting this sleeve to half, weakest first"
+GHCL,0,2006-08-21,2007-02-05,113,157,179.3792,173.7261,28195.9743,-972.8646,-0.0345,5171.9140,2079636.6098,92.5625,score 93: strong 12-month trend (93),"score fell to 49.8, below 50: weak 12-month trend (50)"
+RAMCOCEM,0,2006-08-21,2007-03-05,132,5,1406.4050,1392.1399,7040.3749,-110.4964,-0.0157,1149.4129,2079636.6098,91.8125,score 92: strong 12-month trend (92),"score fell to 47, below 50: weak 12-month trend (47)"
+KESORAMIND,0,2006-08-21,2007-08-20,247,119,218.4875,287.4248,26030.8809,8113.5842,0.3117,5192.1916,2079636.6098,96.3125,score 96: strong 12-month trend (96),"market health fell to 39, cutting this sleeve to half, weakest first"
+RELIANCE,1,2006-08-28,2007-05-07,168,39,1018.6699,1479.3635,39775.3009,17836.4205,0.4484,5136.1502,2093828.9831,82.0000,score 82: strong 12-month trend (82),"grew to 8.1% of our money, above the 8% limit for one stock"
+KESORAMIND,1,2006-08-28,2007-03-12,132,109,238.5783,209.9053,26035.9105,-3203.5639,-0.1230,5215.7087,2093828.9831,96.6875,score 97: strong 12-month trend (97),"market health fell to 26, cutting this sleeve to half, weakest first"
+OFSS,1,2006-08-28,2006-12-18,77,19,1426.4250,1997.9995,27134.2562,10764.7523,0.3967,5019.0227,2093828.9831,82.8125,score 83: strong 12-month trend (83),"market health fell to 47, cutting this sleeve to half, weakest first"
+RAMCOCEM,1,2006-08-28,2006-12-18,77,23,1448.0966,1591.7894,33345.7694,3203.8056,0.0961,5068.7277,2093828.9831,91.3125,score 91: strong 12-month trend (91),"market health fell to 47, cutting this sleeve to half, weakest first"
+GHCL,1,2006-08-28,2006-12-18,77,150,187.6875,169.8300,28186.5542,-2762.0781,-0.0980,5216.2102,2093828.9831,88.6875,score 89: strong 12-month trend (89),"market health fell to 47, cutting this sleeve to half, weakest first"
+BHEL,1,2006-08-28,2007-03-12,132,17,2253.3511,2111.0077,38352.4547,-2526.1533,-0.0659,5180.4750,2093828.9831,82.1250,score 82: strong 12-month trend (82),"score fell to 49, below 50: weak 12-month trend (49)"
+MAHSEAMLES,1,2006-08-28,2007-08-27,247,80,369.3690,595.3885,29584.6073,17973.4609,0.6075,5216.8995,2093828.9831,86.0625,score 86: strong 12-month trend (86),"market health fell to 31, cutting this sleeve to half, weakest first"
+KESORAMIND,2,2006-09-04,2007-02-19,112,104,248.5609,310.4092,25881.0273,6344.4381,0.2451,5234.2484,2108401.9040,96.4375,score 96: strong 12-month trend (96),"market health fell to 48, cutting this sleeve to half, weakest first"
+DALMIASUG,2,2006-09-04,2007-02-19,112,66,339.7394,409.5900,22449.4250,4531.8740,0.2019,5267.9368,2108401.9040,87.3750,score 87: strong 12-month trend (87),"market health fell to 48, cutting this sleeve to half, weakest first"
+RAMCOCEM,2,2006-09-04,2006-12-26,77,24,1406.4050,1566.7616,33793.7994,3745.8695,0.1108,5211.5691,2108401.9040,87.8125,score 88: strong 12-month trend (88),"market health fell to 48, cutting this sleeve to half, weakest first"
+OFSS,2,2006-09-04,2006-12-26,77,11,1426.4250,1835.1634,15709.3062,4432.9491,0.2822,2399.3516,2108401.9040,86.0000,score 86: strong 12-month trend (86),"market health fell to 48, cutting this sleeve to half, weakest first"
+GHCL,2,2006-09-04,2006-09-21,13,145,197.0969,162.0472,28612.9845,-5164.1213,-0.1805,5267.0481,2108401.9040,87.2500,score 87: strong 12-month trend (87),stop hit
+MAHSEAMLES,3,2006-09-11,2007-09-10,247,87,385.2849,620.7794,33559.5874,20368.5903,0.6069,5283.6058,2115300.8493,86.6250,score 87: strong 12-month trend (87),"market health fell to 39, cutting this sleeve to half, weakest first"
+ULTRACEMCO,3,2006-09-11,2007-04-04,138,48,805.6048,692.9941,38714.9457,-5509.3353,-0.1423,5274.4595,2115300.8493,82.7500,score 83: strong 12-month trend (83),stop hit
+OFSS,3,2006-09-11,2007-01-02,76,24,1450.4490,1968.0297,34852.1105,12308.0023,0.3531,5217.8090,2115300.8493,85.0000,score 85: strong 12-month trend (85),"market health fell to 49.6, cutting this sleeve to half, weakest first"
+BHEL,3,2006-09-11,2007-01-02,76,18,2332.3299,2316.6799,42031.7882,-398.4105,-0.0095,4400.3994,2115300.8493,82.5000,score 82: strong 12-month trend (82),"market health fell to 49.6, cutting this sleeve to half, weakest first"
+ULTRACEMCO,0,2006-09-18,2007-03-12,117,41,859.7589,732.4008,35291.9721,-5318.2919,-0.1507,5251.5404,2125364.7248,88.6875,score 89: strong 12-month trend (89),stop hit
+MAHSEAMLES,0,2006-09-18,2007-08-20,227,79,389.1888,582.3539,30782.4221,15152.2074,0.4922,5308.0555,2125364.7248,86.8750,score 87: strong 12-month trend (87),"market health fell to 39, cutting this sleeve to half, weakest first"
+RELIANCE,0,2006-09-18,2008-02-12,349,38,1047.9579,2102.4474,39869.6864,39916.8315,1.0012,5254.9255,2125364.7248,87.8750,score 88: strong 12-month trend (88),circuit breaker: portfolio fell 20% from its peak
+OFSS,0,2006-09-18,2007-03-05,112,29,1437.6862,1888.0603,41742.4077,12930.9404,0.3098,4368.7151,2125364.7248,88.3125,score 88: strong 12-month trend (88),"market health fell to 35, cutting this sleeve to half, weakest first"
+ACC,0,2006-09-18,2007-03-01,110,44,959.3584,853.6539,42261.8932,-4763.6868,-0.1127,4636.8838,2125364.7248,85.0000,score 85: strong 12-month trend (85),stop hit
+MAHSEAMLES,2,2006-10-03,2007-02-19,92,84,362.3620,505.2444,30474.5507,11898.3476,0.3904,5477.6074,2201097.4661,86.1250,score 86: strong 12-month trend (86),"market health fell to 48, cutting this sleeve to half, weakest first"
+CIPLA,2,2006-10-03,2006-12-26,57,157,262.7625,251.2485,41302.6974,-1921.2063,-0.0465,5502.4617,2201097.4661,83.1875,score 83: strong 12-month trend (83),"market health fell to 48, cutting this sleeve to half, weakest first"
+BHEL,2,2006-10-03,2006-12-26,57,18,2402.4000,2299.7971,43294.5472,-1964.7440,-0.0454,4824.9318,2201097.4661,81.8125,score 82: strong 12-month trend (82),"market health fell to 48, cutting this sleeve to half, weakest first"
+ACC,2,2006-10-03,2006-12-26,57,44,994.9940,1043.9553,43831.7203,2031.0613,0.0463,5164.2645,2201097.4661,87.5000,score 88: strong 12-month trend (88),"market health fell to 48, cutting this sleeve to half, weakest first"
+RELIANCE,2,2006-10-03,2007-10-29,266,41,1066.4916,2548.5599,43778.0752,60580.8792,1.3838,4616.1079,2201097.4661,82.3750,score 82: strong 12-month trend (82),"market health fell to 37, cutting this sleeve to half, weakest first"
+UNITECH,2,2006-10-03,2006-12-26,57,68,334.3340,457.5420,22761.7073,8295.2718,0.3644,5478.8606,2201097.4661,83.5000,score 84: strong 12-month trend (84),"market health fell to 48, cutting this sleeve to half, weakest first"
+ULTRACEMCO,2,2006-10-03,2007-02-19,92,36,900.2994,969.0301,32449.2640,2376.0279,0.0732,5377.1377,2201097.4661,83.1875,score 83: strong 12-month trend (83),"market health fell to 48, cutting this sleeve to half, weakest first"
+MANGLMCEM,0,2006-10-16,2006-12-12,39,146,218.6684,180.5377,31963.5019,-5655.9379,-0.1769,5579.4435,2232869.8369,88.7500,score 89: strong 12-month trend (89),stop hit
+INFY,2,2006-11-27,2007-02-19,55,20,2237.2350,2379.6186,44797.8301,2721.5696,0.0608,4883.7843,2322314.1776,86.3125,score 86: strong 12-month trend (86),"market health fell to 48, cutting this sleeve to half, weakest first"
+DIVISLAB,2,2006-11-27,2006-12-12,11,10,3085.0821,2535.7694,30887.4537,-5579.6660,-0.1806,5450.3120,2322314.1776,87.6250,score 88: strong 12-month trend (88),stop hit
+DSKULKARNI,3,2006-12-04,2007-01-17,30,67,421.4210,335.2104,28268.7337,-5856.5344,-0.2072,5807.6624,2348611.8687,89.9375,score 90: strong 12-month trend (90),stop hit
+MANGLMCEM,3,2006-12-04,2006-12-13,7,153,209.2090,171.0628,32046.9847,-5925.1320,-0.1849,5870.7590,2348611.8687,86.7500,score 87: strong 12-month trend (87),stop hit
+GRASIM,3,2006-12-04,2006-12-12,6,22,2131.5120,1904.6414,46948.9456,-5113.9047,-0.1089,4956.0451,2348611.8687,90.6250,score 91: strong 12-month trend (91),stop hit
+DSKULKARNI,0,2006-12-11,2007-01-17,25,59,437.4370,339.6595,25839.4285,-5843.9091,-0.2262,5840.7709,2366480.9960,91.8737,score 92: strong 12-month trend (92),stop hit
+ABREL,0,2006-12-11,2007-02-12,41,57,655.6550,550.0419,37416.7111,-6120.4500,-0.1636,5890.6797,2366480.9960,89.8258,score 90: strong 12-month trend (90),stop hit
+GRASIM,0,2006-12-11,2006-12-12,1,22,2124.5614,1897.4472,46795.8507,-5118.9181,-0.1094,4946.0170,2366480.9960,91.5436,score 92: strong 12-month trend (92),stop hit
+ABREL,2,2006-12-26,2007-03-05,45,13,659.6590,493.3900,8585.7497,-2201.9336,-0.2565,2162.3171,2298209.2789,89.7500,score 90: strong 12-month trend (90),stop hit
+ABREL,3,2007-01-02,2007-02-12,27,32,739.8391,558.2801,23702.9621,-5880.1307,-0.2481,5800.1501,2344786.1023,95.0000,score 95: strong 12-month trend (95),stop hit
+DIVISLAB,0,2007-01-08,2007-09-17,172,7,3095.0921,5733.3852,21691.3708,18377.0905,0.8472,5458.9906,2357771.9055,86.4375,score 86: strong 12-month trend (86),"market health fell to 45, cutting this sleeve to half, weakest first"
+MANGLMCEM,0,2007-01-08,2007-02-13,24,128,224.2240,177.5712,28734.7514,-6052.8114,-0.2106,5885.1251,2357771.9055,93.3750,score 93: strong 12-month trend (93),stop hit
+GRASIM,0,2007-01-08,2007-02-23,31,15,2185.5721,1800.0762,32822.5083,-5872.9770,-0.1789,5757.7070,2357771.9055,91.9375,score 92: strong 12-month trend (92),stop hit
+MANGLMCEM,1,2007-01-15,2007-02-12,18,146,238.7886,198.6772,34904.5254,-5951.3484,-0.1705,5901.0781,2374104.1690,93.5625,score 94: strong 12-month trend (94),stop hit
+ULTRACEMCO,1,2007-01-15,2007-02-28,29,23,1100.0990,855.0930,25332.3211,-5709.1844,-0.2254,5755.9320,2374104.1690,85.1875,score 85: strong 12-month trend (85),stop hit
+THERMAX,1,2007-01-15,2007-02-28,29,78,415.2148,340.1493,32425.2097,-5944.6875,-0.1833,5925.8073,2374104.1690,87.4375,score 87: strong 12-month trend (87),stop hit
+ABREL,1,2007-01-15,2007-02-12,18,40,754.5037,606.5341,30215.9861,-6003.3924,-0.1987,5871.5748,2374104.1690,93.4375,score 93: strong 12-month trend (93),stop hit
+KPIL,1,2007-01-15,2007-10-22,191,26,1090.0890,1605.4821,28375.9682,13299.6635,0.4687,5737.2475,2374104.1690,84.6250,score 85: strong 12-month trend (85),"market health fell to 36, cutting this sleeve to half, weakest first"
+EKC,1,2007-01-15,2008-02-12,269,30,779.7790,1537.5656,23421.1474,22634.3668,0.9664,5807.8334,2374104.1690,85.1875,score 85: strong 12-month trend (85),circuit breaker: portfolio fell 20% from its peak
+GRASIM,1,2007-01-15,2007-02-22,25,19,2185.5721,1882.2667,41575.1772,-5872.8115,-0.1413,5739.3222,2374104.1690,90.2500,score 90: strong 12-month trend (90),stop hit
+INDIACEM,2,2007-01-22,2007-02-09,12,152,249.6494,210.1016,37991.7660,-6113.0540,-0.1609,6022.7078,2416937.8955,82.3750,score 82: strong 12-month trend (82),stop hit
+BHARTIARTL,2,2007-01-22,2007-09-03,152,66,622.4894,791.9531,41133.0815,11058.0011,0.2688,5979.2735,2416937.8955,86.5000,score 86: strong 12-month trend (86),"market health fell to 37, cutting this sleeve to half, weakest first"
+KPIL,2,2007-01-22,2007-09-03,152,25,1150.1490,1516.1213,28787.8677,9052.2448,0.3144,5911.4127,2416937.8955,84.0625,score 84: strong 12-month trend (84),"market health fell to 37, cutting this sleeve to half, weakest first"
+ZEEL,2,2007-01-22,2007-09-03,152,136,233.2487,294.5613,31759.4943,8235.6770,0.2593,6020.1005,2416937.8955,82.3125,score 82: strong 12-month trend (82),"market health fell to 37, cutting this sleeve to half, weakest first"
+AMBUJACEM,2,2007-01-22,2007-02-19,17,218,149.6495,137.5623,32662.3284,-2728.4590,-0.0835,6017.6787,2416937.8955,86.3750,score 86: strong 12-month trend (86),"market health fell to 48, cutting this sleeve to half, weakest first"
+GRASIM,2,2007-01-22,2007-02-21,19,21,2232.6815,1964.2148,46941.9846,-5759.8662,-0.1227,5602.1080,2416937.8955,95.8125,score 96: strong 12-month trend (96),stop hit
+MANGLMCEM,2,2007-01-22,2007-02-09,12,132,249.0989,203.8323,32920.0922,-6065.7362,-0.1843,6000.0072,2416937.8955,89.9375,score 90: strong 12-month trend (90),stop hit
+EMBDL,3,2007-01-29,2007-03-28,39,80,300.0939,227.6269,24036.0180,-5868.3546,-0.2441,5850.1921,2359076.2626,82.2117,score 82: strong 12-month trend (82),stop hit
+LT,3,2007-01-29,2007-02-26,18,26,1611.6100,1616.3820,41951.6137,7.1202,0.0002,5682.8161,2359076.2626,84.3354,score 84: strong 12-month trend (84),"market health fell to 42, cutting this sleeve to half, weakest first"
+BHARTIARTL,3,2007-01-29,2007-09-10,153,59,648.5617,760.8009,38310.5785,6506.5087,0.1698,5879.5925,2359076.2626,87.8068,score 88: strong 12-month trend (88),"market health fell to 39, cutting this sleeve to half, weakest first"
+GRASIM,3,2007-01-29,2007-02-22,16,21,2170.8986,1883.9958,45643.0029,-6143.7340,-0.1346,5857.2539,2359076.2626,91.9300,score 92: strong 12-month trend (92),stop hit
+KPIL,3,2007-01-29,2007-09-10,153,21,1215.2140,1465.9183,25549.7963,5178.9525,0.2027,5863.6108,2359076.2626,83.5468,score 84: strong 12-month trend (84),"market health fell to 39, cutting this sleeve to half, weakest first"
+EKC,3,2007-01-29,2008-02-12,260,28,778.7780,1537.5659,21831.6763,21151.9053,0.9689,5807.6930,2359076.2626,85.4793,score 85: strong 12-month trend (85),circuit breaker: portfolio fell 20% from its peak
+JYOTISTRUC,3,2007-01-29,2007-11-05,192,144,182.1820,293.5649,26265.3587,15940.5391,0.6069,5880.4511,2359076.2626,86.1756,score 86: strong 12-month trend (86),"market health fell to 37, cutting this sleeve to half, weakest first"
+BHARTIARTL,0,2007-02-05,2007-03-26,34,51,700.9772,584.9182,35792.2864,-6016.0057,-0.1681,5943.9979,2385408.9397,86.9798,score 87: strong 12-month trend (87),stop hit
+EKC,0,2007-02-05,2007-08-20,134,30,785.7850,1027.7204,23601.5414,7174.4856,0.3040,5906.5595,2385408.9397,89.1010,score 89: strong 12-month trend (89),"market health fell to 39, cutting this sleeve to half, weakest first"
+JSWSTEEL,2,2007-02-19,2008-02-12,247,43,469.0686,1147.7830,20193.9000,29085.9677,1.4403,5315.7584,2298554.9288,91.4950,score 91: strong 12-month trend (91),circuit breaker: portfolio fell 20% from its peak
+PRAJIND,1,2007-03-12,2007-08-27,115,24,359.9196,361.2730,8648.3263,-10.3690,-0.0012,4012.5650,2122672.2728,91.2500,score 91: strong 12-month trend (91),"score fell to 48, below 50: weak 12-month trend (48)"
+EKC,2,2007-03-19,2007-09-03,115,18,850.8500,1043.7785,15333.4855,3411.4362,0.2225,5108.7500,2115923.3565,90.2176,score 90: strong 12-month trend (90),"market health fell to 37, cutting this sleeve to half, weakest first"
+PRAJIND,2,2007-03-19,2007-09-03,115,33,372.3720,383.4573,12302.8672,314.4973,0.0256,5196.9022,2115923.3565,92.8712,score 93: strong 12-month trend (93),"score fell to 49, below 50: weak 12-month trend (49)"
+EMBDL,2,2007-03-19,2007-03-28,6,31,342.0636,225.3852,10616.5614,-3660.4674,-0.3448,3627.0176,2115923.3565,86.8522,score 87: strong 12-month trend (87),stop hit
+JYOTISTRUC,2,2007-03-19,2007-10-29,154,91,166.1660,250.3818,15139.0609,7598.4480,0.5019,5244.5313,2115923.3565,87.8046,score 88: strong 12-month trend (88),"market health fell to 37, cutting this sleeve to half, weakest first"
+PRAJIND,0,2007-04-02,2007-08-20,96,45,374.3740,355.6441,16866.8340,-903.0539,-0.0535,5352.5883,2151102.3279,93.0000,score 93: strong 12-month trend (93),"score fell to 48, below 50: weak 12-month trend (48)"
+TATAELXSI,0,2007-04-02,2007-08-20,96,32,283.2830,320.9350,9075.8199,1159.8458,0.1278,2292.8202,2151102.3279,85.4375,score 85: strong 12-month trend (85),"market health fell to 39, cutting this sleeve to half, weakest first"
+JSWSTEEL,0,2007-04-02,2008-02-12,218,45,490.4900,1116.8822,22098.2585,28085.7003,1.2709,5372.6004,2151102.3279,86.0000,score 86: strong 12-month trend (86),circuit breaker: portfolio fell 20% from its peak
+JYOTISTRUC,0,2007-04-02,2007-08-20,96,115,163.1630,190.3664,18786.0252,3059.7959,0.1629,5347.6930,2151102.3279,87.7500,score 88: strong 12-month trend (88),"market health fell to 39, cutting this sleeve to half, weakest first"
+JYOTISTRUC,1,2007-04-09,2007-12-17,175,118,177.1770,282.5438,20931.7110,12350.2706,0.5900,5291.2482,2132473.2748,89.2299,score 89: strong 12-month trend (89),"not enough data, or no longer in the top 200"
+PRAJIND,3,2007-04-23,2007-08-02,71,49,494.3538,385.1382,24252.1014,-5423.5072,-0.2236,5553.4620,2244409.2324,92.4678,score 92: strong 12-month trend (92),stop hit
+RELIANCE,3,2007-04-23,2007-10-08,116,8,1412.2262,2288.1136,11311.2250,6951.0943,0.6145,1188.6350,2244409.2324,92.1800,score 92: strong 12-month trend (92),"grew to 8.1% of our money, above the 8% limit for one stock"
+TATAELXSI,3,2007-04-23,2007-09-10,97,51,333.3330,313.0824,17020.1689,-1093.1320,-0.0642,4113.4161,2244409.2324,88.4736,score 88: strong 12-month trend (88),"score fell to 44, below 50: weak 12-month trend (44)"
+KOTAKBANK,0,2007-04-30,2007-08-20,77,36,521.4209,650.0724,18793.4414,4561.2853,0.2427,4045.8496,2248673.3473,91.2867,score 91: strong 12-month trend (91),"market health fell to 39, cutting this sleeve to half, weakest first"
+DIVISLAB,1,2007-05-07,2007-10-22,118,10,3825.1213,6488.5039,38296.6332,26497.4932,0.6919,5458.8695,2266462.1569,87.8845,score 88: strong 12-month trend (88),"market health fell to 36, cutting this sleeve to half, weakest first"
+IFCI,1,2007-05-07,2007-10-22,118,445,47.5475,79.9200,21183.7614,14320.1449,0.6760,5660.4805,2266462.1569,84.4299,score 84: strong 12-month trend (84),"market health fell to 36, cutting this sleeve to half, weakest first"
+JSWSTEEL,1,2007-05-07,2008-02-12,196,44,617.6170,1116.8821,27207.4163,21860.8142,0.8035,5559.3705,2266462.1569,85.0846,score 85: strong 12-month trend (85),circuit breaker: portfolio fell 20% from its peak
+KOTAKBANK,1,2007-05-07,2007-08-27,79,51,548.5480,660.0735,28009.1664,5596.0586,0.1998,5585.7196,2266462.1569,88.9312,score 89: strong 12-month trend (89),"market health fell to 31, cutting this sleeve to half, weakest first"
+APTECHT,1,2007-05-07,2007-08-27,79,65,326.3760,287.7120,21239.6330,-2581.3538,-0.1215,5622.1398,2266462.1569,86.9085,score 87: strong 12-month trend (87),"market health fell to 31, cutting this sleeve to half, weakest first"
+OFSS,1,2007-05-07,2007-08-17,73,11,2387.3850,1912.7454,26292.4177,-5297.6461,-0.2015,5252.7463,2266462.1569,85.0246,score 85: strong 12-month trend (85),stop hit
+SOUTHBANK,1,2007-05-07,2007-09-24,99,374,99.4009,150.3453,37220.0892,18927.1137,0.5085,5656.8264,2266462.1569,85.9053,score 86: strong 12-month trend (86),"not enough data, or no longer in the top 200"
+APTECHT,2,2007-05-14,2007-09-03,79,62,329.3290,304.1455,20442.6429,-1628.7830,-0.0797,5607.7609,2258189.1468,88.7671,score 89: strong 12-month trend (89),"market health fell to 37, cutting this sleeve to half, weakest first"
+KOTAKBANK,2,2007-05-14,2007-09-03,79,52,535.5350,719.5802,27880.8867,9474.8650,0.3398,5560.2659,2258189.1468,84.0184,score 84: strong 12-month trend (84),"market health fell to 37, cutting this sleeve to half, weakest first"
+JINDALSTEL,2,2007-05-14,2008-02-12,191,9,3053.0499,10270.6187,27510.0762,64805.9985,2.3557,5394.9279,2258189.1468,87.9168,score 88: strong 12-month trend (88),circuit breaker: portfolio fell 20% from its peak
+JISLJALEQS,2,2007-05-14,2007-10-01,99,59,449.4490,549.7410,26548.9786,5828.4903,0.2195,5564.6811,2258189.1468,86.9780,score 87: strong 12-month trend (87),"not enough data, or no longer in the top 200"
+OFSS,2,2007-05-14,2007-08-06,60,11,2368.3660,2127.8705,26082.9603,-2724.2669,-0.1044,5413.3599,2258189.1468,85.3801,score 85: strong 12-month trend (85),"score fell to 46, below 50: weak 12-month trend (46)"
+IFCI,2,2007-05-14,2008-01-21,175,423,47.8478,84.9150,20263.6517,15594.5372,0.7696,5640.6380,2258189.1468,83.7860,score 84: strong 12-month trend (84),"market health fell to 44, cutting this sleeve to half, weakest first"
+SOUTHBANK,2,2007-05-14,2007-10-29,118,381,96.1389,156.8019,36672.4152,22983.5165,0.6267,5637.2251,2258189.1468,85.1497,score 85: strong 12-month trend (85),"market health fell to 37, cutting this sleeve to half, weakest first"
+JINDALSTEL,3,2007-05-21,2007-11-05,118,9,3203.2501,12624.3452,28863.4829,84614.1549,2.9315,5335.0922,2304210.3266,85.8436,score 86: strong 12-month trend (86),"grew to 11.4% of our money, above the 8% limit for one stock"
+TITAN,3,2007-05-21,2007-12-31,155,57,563.0625,778.3477,32132.6718,12163.5213,0.3785,5673.2398,2304210.3266,84.1460,score 84: strong 12-month trend (84),"score fell to 49, below 50: weak 12-month trend (49)"
+WELCORP,3,2007-05-21,2007-11-05,118,220,152.7526,321.0614,33645.4768,36891.1649,1.0965,5758.6590,2304210.3266,84.1118,score 84: strong 12-month trend (84),"market health fell to 37, cutting this sleeve to half, weakest first"
+JSWSTEEL,3,2007-05-21,2007-11-05,118,44,613.0124,926.0731,27004.5737,13676.7693,0.5065,5757.9679,2304210.3266,84.6105,score 85: strong 12-month trend (85),"market health fell to 37, cutting this sleeve to half, weakest first"
+KOTAKBANK,3,2007-05-21,2007-09-10,79,55,565.2147,703.7282,31123.7185,7517.5815,0.2415,5741.5910,2304210.3266,84.9458,score 85: strong 12-month trend (85),"market health fell to 39, cutting this sleeve to half, weakest first"
+JINDALSTEL,0,2007-05-28,2007-12-10,137,9,3207.7045,15410.9388,28903.6199,109627.3426,3.7929,5461.8901,2311038.6288,86.6913,score 87: strong 12-month trend (87),"grew to 9.0% of our money, above the 8% limit for one stock"
+SAIL,0,2007-05-28,2008-02-12,181,236,144.1440,217.9580,34058.3772,17302.7502,0.5080,5772.0350,2311038.6288,87.0366,score 87: strong 12-month trend (87),circuit breaker: portfolio fell 20% from its peak
+JSL,0,2007-05-28,2008-01-21,165,168,167.1670,133.5583,28117.4032,-5726.4843,-0.2037,5746.4153,2311038.6288,86.7790,score 87: strong 12-month trend (87),stop hit
+ASIANPAINT,0,2007-05-28,2007-10-15,98,50,896.8960,970.1505,44898.0482,3535.5550,0.0787,5748.5798,2311038.6288,86.4179,score 86: strong 12-month trend (86),"not enough data, or no longer in the top 200"
+KPIL,0,2007-05-28,2007-11-12,117,20,1333.3320,1706.8915,26698.3035,7380.5119,0.2764,5739.6600,2311038.6288,85.1679,score 85: strong 12-month trend (85),"score fell to 49.9, below 50: weak 12-month trend (50)"
+ABB,1,2007-07-02,2008-02-12,156,39,1003.2783,1151.7366,39174.3134,5673.2165,0.1448,6008.8348,2449496.9876,94.7500,score 95: strong 12-month trend (95),circuit breaker: portfolio fell 20% from its peak
+JINDALSAW,2,2007-08-06,2007-10-17,50,41,683.6830,528.6538,28064.2884,-6435.5665,-0.2293,6240.3322,2513389.0226,95.9375,score 96: strong 12-month trend (96),stop hit
+RAJESHEXPO,3,2007-08-13,2008-01-22,111,94,291.2910,226.9388,27413.8668,-6127.3495,-0.2235,6130.6937,2463820.3115,91.2500,score 91: strong 12-month trend (91),stop hit
+ADANIENT,3,2007-08-13,2008-02-12,126,509,53.6999,110.2783,27365.7134,28684.1248,1.0482,6158.9062,2463820.3115,92.0000,score 92: strong 12-month trend (92),circuit breaker: portfolio fell 20% from its peak
+RAJESHEXPO,2,2007-09-03,2008-01-21,96,71,290.2400,420.0191,20631.5057,9135.3139,0.4428,5261.9363,2487956.8140,91.5594,score 92: strong 12-month trend (92),"market health fell to 44, cutting this sleeve to half, weakest first"
+APTECHT,3,2007-09-10,2007-11-05,39,64,361.6613,373.6260,23173.8085,689.8491,0.0298,6324.1925,2540654.1763,91.9375,score 92: strong 12-month trend (92),"market health fell to 37, cutting this sleeve to half, weakest first"
+RAJESHEXPO,0,2007-09-17,2008-01-22,87,81,367.8675,289.2859,29832.6490,-6448.4022,-0.2162,6401.5622,2579845.7814,94.8087,score 95: strong 12-month trend (95),stop hit
+ADANIENT,1,2007-09-24,2008-02-12,97,416,73.9525,110.2783,30800.7516,15003.8305,0.4871,6684.9390,2679167.4041,94.5472,score 95: strong 12-month trend (95),circuit breaker: portfolio fell 20% from its peak
+RAJESHEXPO,1,2007-09-24,2008-01-22,82,74,410.4100,314.6729,30406.4031,-7168.3687,-0.2358,6664.7613,2679167.4041,93.0497,score 93: strong 12-month trend (93),stop hit
+RELIANCE,1,2007-09-24,2008-02-12,97,14,2105.0683,2083.5076,29505.9502,-390.7042,-0.0132,3401.0944,2679167.4041,88.4260,score 88: strong 12-month trend (88),circuit breaker: portfolio fell 20% from its peak
+APTECHT,1,2007-09-24,2007-10-22,19,65,392.3420,308.6910,25532.5090,-5512.0089,-0.2159,6695.1970,2679167.4041,85.5740,score 86: strong 12-month trend (86),"market health fell to 36, cutting this sleeve to half, weakest first"
+RELINFRA,1,2007-09-24,2007-10-22,19,38,1021.0200,1248.7496,38844.8299,8534.8290,0.2197,6635.2395,2679167.4041,85.0778,score 85: strong 12-month trend (85),"market health fell to 36, cutting this sleeve to half, weakest first"
+NIITLTD,1,2007-09-24,2007-10-12,13,169,159.1089,120.7256,26921.3407,-6563.4818,-0.2438,6674.3845,2679167.4041,84.6071,score 85: strong 12-month trend (85),stop hit
+THERMAX,1,2007-09-24,2007-11-19,38,52,695.6950,899.0998,36219.0958,10461.9928,0.2889,6680.0366,2679167.4041,92.8495,score 93: strong 12-month trend (93),"market health fell to 49, cutting this sleeve to half, weakest first"
+THERMAX,2,2007-10-01,2008-01-21,76,50,788.7880,724.2750,39486.2306,-3333.6484,-0.0844,6905.8436,2762701.2707,92.2310,score 92: strong 12-month trend (92),"market health fell to 44, cutting this sleeve to half, weakest first"
+RELINFRA,2,2007-10-01,2007-10-29,19,26,1250.1489,1738.2600,32542.4673,12581.8076,0.3866,6859.7206,2762701.2707,86.6037,score 87: strong 12-month trend (87),"market health fell to 37, cutting this sleeve to half, weakest first"
+VEDL,2,2007-10-01,2008-01-21,76,31,1276.2750,1598.4004,39611.5042,9863.9048,0.2490,6768.8607,2762701.2707,87.2649,score 87: strong 12-month trend (87),"market health fell to 44, cutting this sleeve to half, weakest first"
+GVKPIL,2,2007-10-01,2008-01-21,76,48,659.6590,709.2900,31701.2303,2285.7702,0.0721,6885.3885,2762701.2707,86.6799,score 87: strong 12-month trend (87),"market health fell to 44, cutting this sleeve to half, weakest first"
+NIITLTD,2,2007-10-01,2007-10-17,11,151,163.1630,118.2696,24666.8678,-6850.2838,-0.2777,6871.0626,2762701.2707,87.6723,score 88: strong 12-month trend (88),stop hit
+ADANIENT,2,2007-10-01,2008-02-12,92,320,87.0552,110.2783,27890.7544,7338.1022,0.2631,6903.0830,2762701.2707,90.7329,score 91: strong 12-month trend (91),circuit breaker: portfolio fell 20% from its peak
+SAIL,2,2007-10-01,2007-10-29,19,189,207.3571,265.7339,39237.0352,10910.9757,0.2781,6905.3961,2762701.2707,90.7839,score 91: strong 12-month trend (91),"market health fell to 37, cutting this sleeve to half, weakest first"
+RELINFRA,3,2007-10-08,2008-02-12,88,19,1470.4189,1623.2749,27971.1328,2815.4939,0.1007,7125.8167,2851449.9383,84.5625,score 85: strong 12-month trend (85),circuit breaker: portfolio fell 20% from its peak
+SAIL,3,2007-10-08,2007-11-05,20,173,206.9067,256.7429,35837.3616,8509.4895,0.2374,7108.7301,2851449.9383,82.6875,score 83: strong 12-month trend (83),"market health fell to 37, cutting this sleeve to half, weakest first"
+THERMAX,3,2007-10-08,2008-02-12,88,45,715.7150,594.4051,32245.4180,-5548.5386,-0.1721,6994.8753,2851449.9383,82.1250,score 82: strong 12-month trend (82),circuit breaker: portfolio fell 20% from its peak
+VEDL,3,2007-10-08,2008-01-21,72,25,1435.9345,1157.6944,35940.9877,-7052.2537,-0.1962,7067.4739,2851449.9383,86.5000,score 86: strong 12-month trend (86),stop hit
+WALCHANNAG,3,2007-10-08,2008-01-28,77,7,2402.4000,3076.1903,16836.7684,4650.6247,0.2762,6262.0200,2851449.9383,83.3750,score 83: strong 12-month trend (83),"score fell to 43, below 50: weak 12-month trend (43)"
+DIVISLAB,3,2007-10-08,2008-02-12,88,20,1391.3900,1343.3553,27860.8429,-1045.2080,-0.0375,6840.9653,2851449.9383,88.6250,score 89: strong 12-month trend (89),circuit breaker: portfolio fell 20% from its peak
+WELCORP,0,2007-10-15,2008-02-12,83,54,340.3400,389.6100,18400.1826,2593.3325,0.1409,4436.8450,2929452.6091,93.8750,score 94: strong 12-month trend (94),circuit breaker: portfolio fell 20% from its peak
+WALCHANNAG,1,2007-10-22,2008-02-11,77,5,3140.6375,3351.2961,15721.8336,993.6635,0.0632,5838.2006,2793632.6171,91.4994,score 91: strong 12-month trend (91),"score fell to 38, below 50: weak 12-month trend (38)"
+ABAN,1,2007-10-22,2008-01-22,63,5,3903.7998,2725.5967,19542.1760,-5951.9303,-0.3046,5890.7282,2793632.6171,83.6181,score 84: strong 12-month trend (84),stop hit
+JINDALSTEL,1,2007-10-22,2008-02-12,78,2,6367.3612,10239.7484,12749.8437,7684.8075,0.6027,6027.8525,2793632.6171,82.5550,score 83: strong 12-month trend (83),circuit breaker: portfolio fell 20% from its peak
+ABAN,3,2007-11-05,2008-01-21,52,4,5255.2500,3702.5315,21045.9605,-6274.7986,-0.2981,6237.8910,3228525.3277,90.8125,score 91: strong 12-month trend (91),stop hit
+ADANIENT,0,2007-11-12,2008-02-12,64,201,118.4467,110.2783,23836.0511,-1716.7026,-0.0720,7759.1101,3167517.9039,93.2500,score 93: strong 12-month trend (93),circuit breaker: portfolio fell 20% from its peak
+KOTAKBANK,1,2007-11-19,2008-02-12,59,23,1111.0099,804.2948,25583.5693,-7127.5806,-0.2786,7864.4906,3213967.3304,87.6756,score 88: strong 12-month trend (88),circuit breaker: portfolio fell 20% from its peak
+KOTAKBANK,2,2007-11-26,2008-01-22,39,11,1151.1500,808.4282,12677.6857,-3817.8005,-0.3011,3848.2902,3208896.1030,90.9619,score 91: strong 12-month trend (91),stop hit
+KOTAKBANK,3,2007-12-03,2008-01-21,33,15,1249.2480,881.1661,18760.9709,-5580.7910,-0.2975,5578.3201,3270733.7878,92.8485,score 93: strong 12-month trend (93),stop hit
+KOTAKBANK,0,2007-12-10,2008-01-21,28,23,1337.1358,983.3141,30790.6415,-8221.4783,-0.2670,8383.5165,3368369.3489,92.4249,score 92: strong 12-month trend (92),stop hit
+ABB,0,2007-12-10,2008-01-17,26,28,1472.1109,1181.0381,41268.0490,-8256.8891,-0.2001,8186.9651,3368369.3489,88.9237,score 89: strong 12-month trend (89),stop hit
+GNFC,1,2007-12-17,2008-02-12,39,149,198.1980,177.8220,29566.5679,-3122.1757,-0.1056,8542.2175,3433958.3587,84.8390,score 85: strong 12-month trend (85),circuit breaker: portfolio fell 20% from its peak
+WELCORP,1,2007-12-17,2008-02-12,39,59,465.4650,389.6100,27495.0441,-4555.5022,-0.1657,8573.3563,3433958.3587,86.6212,score 87: strong 12-month trend (87),circuit breaker: portfolio fell 20% from its peak
+JPPOWER,1,2007-12-17,2008-01-21,23,183,133.8837,88.0331,24529.8186,-8460.0696,-0.3449,8542.5871,3433958.3587,89.8497,score 90: strong 12-month trend (90),stop hit
+VEDL,1,2007-12-17,2008-01-18,22,21,1963.9620,1575.6786,41292.1738,-8260.8502,-0.2001,8197.4702,3433958.3587,85.2961,score 85: strong 12-month trend (85),stop hit
+ASHAPURMIN,1,2007-12-17,2008-01-21,23,61,412.3119,274.3872,25180.8900,-8484.2325,-0.3369,8478.1156,3433958.3587,90.1136,score 90: strong 12-month trend (90),stop hit
+IIFL,2,2007-12-24,2008-01-21,19,32,863.5189,783.1050,27665.4161,-2655.6529,-0.0960,8052.1983,3302925.6502,87.8687,score 88: strong 12-month trend (88),"market health fell to 44, cutting this sleeve to half, weakest first"
+WELCORP,2,2007-12-24,2008-02-12,35,63,438.9885,389.6100,27689.1171,-3192.7516,-0.1153,8150.8025,3302925.6502,81.7469,score 82: strong 12-month trend (82),circuit breaker: portfolio fell 20% from its peak
+GNFC,2,2007-12-24,2008-02-12,35,161,198.1980,177.8220,31947.7680,-3371.7261,-0.1055,8211.9219,3302925.6502,86.8317,score 87: strong 12-month trend (87),circuit breaker: portfolio fell 20% from its peak
+RELINFRA,2,2007-12-24,2008-02-12,35,21,1858.3565,1623.2752,39071.8256,-5042.0101,-0.1290,8153.7375,3302925.6502,89.0537,score 89: strong 12-month trend (89),circuit breaker: portfolio fell 20% from its peak
+NLCINDIA,2,2007-12-24,2008-01-21,19,86,247.1469,153.9428,21279.8708,-8078.1269,-0.3796,8186.0254,3302925.6502,82.3631,score 82: strong 12-month trend (82),stop hit
+JPPOWER,2,2007-12-24,2008-01-21,19,193,125.4753,82.7175,24245.4974,-8321.1722,-0.3432,8244.5114,3302925.6502,88.3043,score 88: strong 12-month trend (88),stop hit
+WELCORP,3,2007-12-31,2008-02-12,31,70,455.0546,389.6099,31891.6458,-4670.8452,-0.1465,8596.7139,3454205.4274,82.2500,score 82: strong 12-month trend (82),circuit breaker: portfolio fell 20% from its peak
+IIFL,3,2007-12-31,2008-01-18,14,33,974.0766,723.2920,32182.6960,-8362.4206,-0.2598,8396.6949,3454205.4274,89.0000,score 89: strong 12-month trend (89),stop hit
+PRAKASH,3,2007-12-31,2008-01-25,19,117,281.4642,204.9287,32970.4103,-9042.2284,-0.2743,8574.8495,3454205.4274,82.3750,score 82: strong 12-month trend (82),stop hit
+JPPOWER,3,2007-12-31,2008-01-21,15,214,137.6876,97.8896,29500.1234,-8597.0899,-0.2914,8598.0601,3454205.4274,90.6875,score 91: strong 12-month trend (91),stop hit
+JSWSTEEL,3,2007-12-31,2008-01-21,15,24,1331.3300,983.9327,31989.8599,-8423.5730,-0.2633,8386.5300,3454205.4274,87.4375,score 87: strong 12-month trend (87),stop hit
+JINDALSTEL,0,2008-01-07,2008-01-21,10,2,16316.2994,11867.2955,32671.3469,-8984.9783,-0.2750,8780.3185,3567850.9066,91.3731,score 91: strong 12-month trend (91),stop hit
+CESC,0,2008-01-07,2008-01-21,10,74,613.0081,488.9554,45416.4605,-9294.8973,-0.2047,8913.0569,3567850.9066,86.1486,score 86: strong 12-month trend (86),stop hit
+JPPOWER,0,2008-01-07,2008-01-21,10,232,136.2361,97.6134,31644.3067,-9045.0917,-0.2858,8881.4810,3567850.9066,84.5575,score 85: strong 12-month trend (85),stop hit
+NLCINDIA,0,2008-01-07,2008-01-21,10,120,260.1099,185.1495,31250.2455,-9078.9553,-0.2905,8867.6501,3567850.9066,83.4331,score 83: strong 12-month trend (83),stop hit
+MRPL,0,2008-01-07,2008-01-21,10,207,142.0419,98.8055,29437.5849,-9029.6645,-0.3067,8910.1340,3567850.9066,83.2387,score 83: strong 12-month trend (83),stop hit
+ASHAPURMIN,0,2008-01-07,2008-01-22,11,65,389.4390,239.0622,25343.5949,-9844.2710,-0.3884,8831.2104,3567850.9066,87.8643,score 88: strong 12-month trend (88),stop hit
+TATAPOWER,2,2008-01-21,2008-02-12,16,11,1389.7103,1152.0424,15304.9651,-2669.2448,-0.1744,4466.2570,3230847.4398,81.6875,score 82: strong 12-month trend (82),circuit breaker: portfolio fell 20% from its peak
+JINDALSTEL,0,2008-05-26,2008-06-24,21,14,2352.3499,1835.6998,32972.0039,-7322.4671,-0.2221,7101.2641,2859455.1419,79.0625,score 79: strong 12-month trend (79),stop hit
+CHAMBLFERT,0,2008-05-26,2008-10-06,92,261,74.6246,46.8527,19500.1355,-7307.8774,-0.3748,7133.4211,2859455.1419,80.9375,score 81: strong 12-month trend (81),stop hit
+VEDL,0,2008-05-26,2008-07-01,26,15,2022.0200,1547.6642,30366.3144,-7199.0351,-0.2371,7051.7128,2859455.1419,84.4375,score 84: strong 12-month trend (84),stop hit
+TATACHEM,0,2008-05-26,2008-07-01,26,163,168.3484,124.3932,27473.3803,-7241.9201,-0.2636,7105.9092,2859455.1419,90.8125,score 91: strong 12-month trend (91),stop hit
+HUBTOWN,0,2008-05-26,2008-06-27,24,25,970.9700,680.8260,24303.0734,-7323.6814,-0.3013,7031.4069,2859455.1419,83.8750,score 84: strong 12-month trend (84),stop hit
+GLENMARK,0,2008-05-26,2008-09-30,89,41,635.4848,465.4065,26085.8156,-7047.5461,-0.2702,7052.7168,2859455.1419,84.9375,score 85: strong 12-month trend (85),stop hit
+ABAN,0,2008-05-26,2008-06-24,21,7,4129.1250,3125.8584,28938.1956,-7103.4861,-0.2455,7042.1071,2859455.1419,82.1875,score 82: strong 12-month trend (82),stop hit
+RELIANCE,0,2008-05-26,2008-06-23,20,6,2324.7274,1881.7086,13964.9270,-2709.9877,-0.1941,2632.6669,2859455.1419,76.6875,score 77: strong 12-month trend (77),stop hit
+NAVA,0,2008-05-26,2008-09-26,87,88,280.2800,196.3585,24693.9269,-7455.9080,-0.3019,7115.9432,2859455.1419,84.9375,score 85: strong 12-month trend (85),stop hit
+TATAPOWER,0,2008-05-26,2008-06-04,7,26,1381.3545,1113.2080,35957.8627,-7068.0795,-0.1966,6899.3594,2859455.1419,87.3750,score 87: strong 12-month trend (87),stop hit
+NATIONALUM,0,2008-05-26,2008-06-23,20,128,264.7145,208.2622,33923.6846,-7317.3740,-0.2157,7131.5657,2859455.1419,83.2500,score 83: strong 12-month trend (83),stop hit
+TATASTEEL,0,2008-05-26,2008-06-24,21,39,853.5520,669.4562,33328.0542,-7269.9489,-0.2181,7143.9924,2859455.1419,84.8125,score 85: strong 12-month trend (85),stop hit
+BOMDYEING,0,2008-05-26,2008-06-10,11,22,961.0601,630.9160,21168.4284,-7326.2765,-0.3461,7080.2745,2859455.1419,86.1250,score 86: strong 12-month trend (86),stop hit
+NATIONALUM,1,2008-06-02,2008-06-23,15,123,268.2680,209.8517,33036.1448,-7274.7636,-0.2202,7129.9446,2861245.8581,80.5000,score 80: strong 12-month trend (80),stop hit
+NAVA,1,2008-06-02,2008-09-26,82,90,277.2770,196.9798,24984.5616,-7298.3673,-0.2921,7137.6174,2861245.8581,83.2500,score 83: strong 12-month trend (83),stop hit
+CHENNPETRO,1,2008-06-02,2008-09-16,74,66,333.6333,223.6870,22045.9434,-7321.5149,-0.3321,7138.6115,2861245.8581,80.5000,score 80: strong 12-month trend (80),stop hit
+EKC,1,2008-06-02,2008-07-02,22,83,315.2650,229.3479,26198.0627,-7205.5357,-0.2750,7124.8305,2861245.8581,79.8750,score 80: strong 12-month trend (80),stop hit
+CHAMBLFERT,1,2008-06-02,2008-07-02,22,228,85.0349,54.0933,19410.9893,-7114.1095,-0.3665,7146.1294,2861245.8581,80.0000,score 80: strong 12-month trend (80),stop hit
+GLENMARK,1,2008-06-02,2008-09-18,76,41,660.7601,487.8592,27123.3313,-7165.4533,-0.2642,7085.1049,2861245.8581,86.1250,score 86: strong 12-month trend (86),stop hit
+TATACHEM,1,2008-06-02,2008-06-24,16,147,180.5073,132.4767,26566.0815,-7135.8068,-0.2686,7119.4135,2861245.8581,87.2500,score 87: strong 12-month trend (87),stop hit
+JINDALSTEL,1,2008-06-02,2008-06-30,20,10,2352.3499,1742.5681,23551.4313,-6167.4282,-0.2619,6114.0341,2861245.8581,78.5000,score 78: strong 12-month trend (78),stop hit
+HUBTOWN,1,2008-06-02,2008-06-30,20,23,963.9630,663.2241,22197.4752,-6982.7449,-0.3146,6883.9641,2861245.8581,83.0625,score 83: strong 12-month trend (83),stop hit
+TATASTEEL,1,2008-06-02,2008-06-24,16,40,864.0426,689.3233,34602.7419,-7082.0150,-0.2047,6992.8306,2861245.8581,84.3750,score 84: strong 12-month trend (84),stop hit
+TATAPOWER,1,2008-06-02,2008-06-25,17,25,1315.6677,1039.7901,32930.7479,-6986.5618,-0.2122,6913.5757,2861245.8581,81.9375,score 82: strong 12-month trend (82),stop hit
+VEDL,1,2008-06-02,2008-06-04,2,18,2152.1500,1759.3136,38784.6986,-7173.5055,-0.1850,7059.4491,2861245.8581,89.6250,score 90: strong 12-month trend (90),stop hit
+BOMDYEING,1,2008-06-02,2008-06-25,17,23,899.6988,597.0510,20717.6428,-7023.3149,-0.3390,7022.0699,2861245.8581,88.0000,score 88: strong 12-month trend (88),stop hit
+NAVA,2,2008-06-09,2008-09-26,77,95,268.2680,193.7865,25515.7216,-7148.7005,-0.2802,7002.9636,2801376.4544,84.9375,score 85: strong 12-month trend (85),stop hit
+BOMDYEING,2,2008-06-09,2008-09-29,78,22,700.7000,366.6829,15433.7043,-7398.6499,-0.4794,6953.7632,2801376.4544,85.5625,score 86: strong 12-month trend (86),stop hit
+DIVISLAB,2,2008-06-09,2008-10-10,85,19,1380.3790,998.0924,26258.3433,-7337.8602,-0.2794,6700.0118,2801376.4544,79.1875,score 79: strong 12-month trend (79),stop hit
+TATACHEM,2,2008-06-09,2008-10-06,82,65,148.7530,95.6834,9680.4283,-3491.0566,-0.3606,3279.3903,2801376.4544,78.5000,score 78: strong 12-month trend (78),stop hit
+CHENNPETRO,2,2008-06-09,2008-10-07,83,62,321.5712,207.1552,19961.0913,-7154.3910,-0.3584,6917.8976,2801376.4544,83.8125,score 84: strong 12-month trend (84),stop hit
+HUBTOWN,2,2008-06-09,2009-05-11,218,22,850.8500,759.9608,18740.9267,-2062.7326,-0.1101,6769.7661,2801376.4544,84.8125,score 85: strong 12-month trend (85),"score fell to 50.0, below 50: weak 12-month trend (50)"
+EKC,2,2008-06-09,2008-10-08,84,74,311.8115,218.6052,23101.4493,-6965.0463,-0.3015,6915.7072,2801376.4544,80.5625,score 81: strong 12-month trend (81),stop hit
+SCI,2,2008-06-09,2008-09-29,78,89,240.5904,160.8918,21437.9671,-7157.0484,-0.3338,6957.1043,2801376.4544,79.6250,score 80: strong 12-month trend (80),stop hit
+TATAPOWER,2,2008-06-09,2008-09-30,79,21,1197.8179,736.8763,25184.0434,-9749.2939,-0.3871,6734.2411,2801376.4544,79.5000,score 80: strong 12-month trend (80),stop hit
+EXIDEIND,2,2008-06-09,2008-07-02,17,508,73.6736,59.8262,37470.6281,-7134.0327,-0.1904,6996.7875,2801376.4544,79.3750,score 79: strong 12-month trend (79),stop hit
+JINDALSTEL,2,2008-06-09,2008-09-16,69,10,2077.0751,1413.2602,20795.4139,-6701.0733,-0.3222,6381.9595,2801376.4544,79.0000,score 79: strong 12-month trend (79),stop hit
+GLENMARK,2,2008-06-09,2008-09-18,71,39,670.6700,494.7123,26187.1879,-6937.0232,-0.2649,6835.5964,2801376.4544,87.8125,score 88: strong 12-month trend (88),stop hit
+ASMS,2,2008-06-09,2008-09-01,59,93,194.9948,159.8900,18156.0497,-3325.3080,-0.1832,6971.0286,2801376.4544,79.2500,score 79: strong 12-month trend (79),"score fell to 49.8, below 50: weak 12-month trend (50)"
+VEDL,2,2008-06-09,2008-07-18,29,14,1826.3245,1344.8028,25598.9028,-6814.7947,-0.2662,6656.7541,2801376.4544,85.0000,score 85: strong 12-month trend (85),stop hit
+TATASTEEL,2,2008-06-09,2008-07-16,27,37,781.4531,592.0756,28948.0953,-7087.6245,-0.2448,6951.7233,2801376.4544,82.3125,score 82: strong 12-month trend (82),stop hit
+GLENMARK,3,2008-06-16,2008-09-18,66,36,715.7150,525.6889,25796.3344,-6914.7682,-0.2681,6875.9413,2818660.8463,86.6875,score 87: strong 12-month trend (87),stop hit
+CHENNPETRO,3,2008-06-16,2008-07-01,11,68,345.3450,243.6420,23511.3444,-6984.4786,-0.2971,7042.8979,2818660.8463,82.5000,score 82: strong 12-month trend (82),stop hit
+DIVISLAB,3,2008-06-16,2008-10-07,78,17,1531.5300,1134.9564,26066.9253,-6816.2823,-0.2615,6785.2585,2818660.8463,78.5625,score 79: strong 12-month trend (79),stop hit
+EKC,3,2008-06-16,2008-07-02,12,78,320.2700,231.1886,25010.7197,-7020.3186,-0.2807,6986.3608,2818660.8463,83.4375,score 83: strong 12-month trend (83),stop hit
+NAVA,3,2008-06-16,2008-10-06,77,100,252.2520,176.8060,25255.1526,-7616.4940,-0.3016,7013.0625,2818660.8463,84.3125,score 84: strong 12-month trend (84),stop hit
+TATASTEEL,3,2008-06-16,2008-07-03,13,39,810.4453,635.6249,31644.8957,-6904.8407,-0.2182,6871.1261,2818660.8463,81.0000,score 81: strong 12-month trend (81),stop hit
+GNFC,3,2008-06-16,2008-07-15,21,153,148.7986,103.3078,22793.2252,-7027.1353,-0.3083,7046.0285,2818660.8463,80.0000,score 80: strong 12-month trend (80),stop hit
+TATAPOWER,3,2008-06-16,2008-09-30,74,18,1225.8314,736.8761,22091.1651,-8864.7552,-0.4013,6752.3461,2818660.8463,88.0625,score 88: strong 12-month trend (88),stop hit
+VEDL,3,2008-06-16,2008-07-16,22,14,1864.9130,1388.4232,26139.7834,-6745.6239,-0.2581,6611.3872,2818660.8463,85.8750,score 86: strong 12-month trend (86),stop hit
+HUBTOWN,3,2008-06-16,2008-10-27,91,21,877.9270,555.1838,18458.3594,-6835.1955,-0.3703,6854.7688,2818660.8463,82.1875,score 82: strong 12-month trend (82),stop hit
+TATACHEM,3,2008-06-16,2008-09-29,73,136,162.8538,111.3943,22174.4145,-7064.1094,-0.3186,7015.9790,2818660.8463,83.8750,score 84: strong 12-month trend (84),stop hit
+BOMDYEING,3,2008-06-16,2008-09-26,72,21,738.4377,412.0626,15525.6043,-6904.8663,-0.4447,6942.8792,2818660.8463,83.3125,score 83: strong 12-month trend (83),stop hit
+JINDALSTEL,3,2008-06-16,2008-09-16,64,10,2107.0050,1433.6822,21095.0686,-6796.7197,-0.3222,6758.5068,2818660.8463,79.6250,score 80: strong 12-month trend (80),stop hit
+SCI,3,2008-06-16,2008-09-18,66,84,246.9467,164.7942,20768.1529,-6963.3971,-0.3353,6967.2648,2818660.8463,82.7500,score 83: strong 12-month trend (83),stop hit
+CHAMBLFERT,3,2008-06-16,2008-07-01,11,196,92.1921,56.5855,18091.1073,-7035.4595,-0.3889,7043.5935,2818660.8463,85.3750,score 85: strong 12-month trend (85),stop hit
+TATAPOWER,0,2008-06-23,2008-09-30,69,19,1192.9880,736.8762,22693.6864,-8731.1623,-0.3847,6686.2653,2738595.4700,88.8750,score 89: strong 12-month trend (89),stop hit
+SCI,0,2008-06-23,2008-10-06,72,90,220.7205,143.3145,19888.4326,-7027.1054,-0.3533,6798.7045,2738595.4700,86.7500,score 87: strong 12-month trend (87),stop hit
+BOMDYEING,0,2008-06-23,2008-10-06,72,21,650.6500,328.7459,13679.8743,-6806.9719,-0.4976,6651.8639,2738595.4700,84.0000,score 84: strong 12-month trend (84),stop hit
+EKC,0,2008-06-23,2008-10-08,74,75,304.3040,221.0327,22849.8999,-6313.2432,-0.2763,6280.4300,2738595.4700,82.3750,score 82: strong 12-month trend (82),stop hit
+ONGC,3,2008-09-08,2008-10-15,25,57,540.5400,428.5745,30847.3649,-6467.5632,-0.2097,6496.5793,2613075.0141,87.9375,score 88: strong 12-month trend (88),stop hit
+SHRIRAMFIN,3,2008-09-08,2008-10-06,19,85,330.6360,255.1604,28137.4290,-6494.8913,-0.2308,6479.4230,2613075.0141,92.1875,score 92: strong 12-month trend (92),stop hit
+LICHSGFIN,3,2008-09-08,2008-09-29,15,125,333.3330,281.5762,41716.0992,-6579.1924,-0.1577,6521.0947,2613075.0141,87.1875,score 87: strong 12-month trend (87),stop hit
+HEROMOTOCO,3,2008-09-08,2008-09-12,4,50,865.8650,755.9298,43344.6567,-5610.9772,-0.1295,5432.7286,2613075.0141,85.1250,score 85: strong 12-month trend (85),stop hit
+HINDUNILVR,2,2009-02-16,2009-03-09,14,152,252.5022,211.4156,38425.9150,-6347.6795,-0.1652,6051.2914,2427198.1014,88.9994,score 89: strong 12-month trend (89),stop hit
+HINDPETRO,2,2009-02-16,2009-03-13,16,115,300.3000,248.1641,34575.5052,-6089.8442,-0.1761,6016.1468,2427198.1014,96.3725,score 96: strong 12-month trend (96),stop hit
+IOC,2,2009-02-16,2009-08-03,111,74,450.4500,550.5490,33372.8802,7301.8827,0.2188,6019.7957,2427198.1014,88.8687,score 89: strong 12-month trend (89),"market health fell to 48, cutting this sleeve to half, weakest first"
+BPCL,2,2009-02-16,2009-03-19,20,81,409.4090,334.1995,33201.5047,-6183.0251,-0.1862,6065.0016,2427198.1014,93.8094,score 94: strong 12-month trend (94),stop hit
+COLPAL,2,2009-02-16,2009-04-01,29,110,437.8875,378.6211,48224.8154,-6643.3052,-0.1378,5881.4143,2427198.1014,86.9962,score 87: strong 12-month trend (87),stop hit
+GLAXO,2,2009-02-16,2009-05-21,59,41,1165.6645,1051.6130,47848.9933,-4801.1876,-0.1003,4488.8856,2427198.1014,99.2500,score 99: strong 12-month trend (99),stop hit
+HEROMOTOCO,2,2009-02-16,2010-08-02,356,45,930.9300,1917.3814,41941.5926,44227.4621,1.0545,6013.1190,2427198.1014,98.4987,score 98: strong 12-month trend (98),"score fell to 43, below 50: weak 12-month trend (43)"
+HEROMOTOCO,3,2009-02-24,2010-04-19,276,44,915.9150,2011.5342,40348.1128,48043.9724,1.1907,5968.1501,2427263.8526,98.4987,score 98: strong 12-month trend (98),"score fell to 47, below 50: weak 12-month trend (47)"
+GLAXO,3,2009-02-24,2009-08-10,111,41,1161.1600,1430.4799,47664.0895,10901.1410,0.2287,4568.3775,2427263.8526,99.2500,score 99: strong 12-month trend (99),"not enough data, or no longer in the top 200"
+DABUR,3,2009-02-24,2010-07-12,336,400,90.0900,216.1090,36078.7894,50251.5424,1.3928,6062.7961,2427263.8526,91.3062,score 91: strong 12-month trend (91),"grew to 8.2% of our money, above the 8% limit for one stock"
+BPCL,3,2009-02-24,2009-06-15,71,81,401.4010,414.6849,32552.0852,978.9428,0.0301,6037.4238,2427263.8526,93.0581,score 93: strong 12-month trend (93),"market health fell to 49, cutting this sleeve to half, weakest first"
+COLPAL,3,2009-02-24,2009-04-01,24,99,455.3549,378.6212,45133.6629,-7712.6503,-0.1709,6046.7688,2427263.8526,90.9981,score 91: strong 12-month trend (91),stop hit
+ITC,3,2009-02-24,2009-03-09,9,109,172.5342,151.5594,18828.5569,-2349.3184,-0.1248,2256.8523,2427263.8526,86.9281,score 87: strong 12-month trend (87),stop hit
+HINDPETRO,3,2009-02-24,2009-03-13,11,119,297.2970,246.4753,35420.3515,-6143.8211,-0.1735,6038.6748,2427263.8526,96.1219,score 96: strong 12-month trend (96),stop hit
+IOC,3,2009-02-24,2009-03-18,14,99,454.4540,393.4601,45044.3670,-6155.8269,-0.1367,6016.6668,2427263.8526,89.3037,score 89: strong 12-month trend (89),stop hit
+COLPAL,0,2009-03-02,2009-04-01,20,88,460.4600,378.6210,40568.5943,-7308.1099,-0.1801,6033.8863,2420718.2079,94.3731,score 94: strong 12-month trend (94),stop hit
+HINDPETRO,0,2009-03-02,2009-05-25,52,125,283.7835,323.2763,35515.0583,4828.9572,0.1360,6048.9692,2420718.2079,93.4337,score 93: strong 12-month trend (93),"market health fell to 46, cutting this sleeve to half, weakest first"
+ITC,0,2009-03-02,2009-03-09,5,268,174.5583,152.4753,46837.1821,-6039.7902,-0.1290,5820.5512,2420718.2079,86.9925,score 87: strong 12-month trend (87),stop hit
+TATACOMM,0,2009-03-02,2009-07-20,92,94,251.3119,307.0380,23651.3660,5156.6657,0.2180,6040.9302,2420718.2079,89.3068,score 89: strong 12-month trend (89),"score fell to 47, below 50: weak 12-month trend (47)"
+BPCL,0,2009-03-02,2009-07-20,92,86,370.8705,455.5441,31932.7352,7179.8128,0.2248,5986.0071,2420718.2079,88.6781,score 89: strong 12-month trend (89),"market health fell to 47, cutting this sleeve to half, weakest first"
+DABUR,0,2009-03-02,2011-01-31,472,389,90.0900,184.0802,35086.6227,36422.6876,1.0381,6047.2092,2420718.2079,93.2393,score 93: strong 12-month trend (93),"market health fell to 48, cutting this sleeve to half, weakest first"
+GLAXO,0,2009-03-02,2009-03-24,14,40,1203.2020,1086.0898,48185.2276,-4810.3025,-0.0998,4652.4130,2420718.2079,97.8750,score 98: strong 12-month trend (98),stop hit
+HEROMOTOCO,0,2009-03-02,2009-07-20,92,43,932.9320,1648.3500,40163.7101,30618.2111,0.7623,6045.7852,2420718.2079,98.4987,score 98: strong 12-month trend (98),"market health fell to 47, cutting this sleeve to half, weakest first"
+BPCL,1,2009-03-09,2009-04-06,17,87,377.3270,376.0236,32866.4246,-209.9121,-0.0064,5978.2651,2397313.9537,89.6806,score 90: strong 12-month trend (90),"market health fell to 34, cutting this sleeve to half, weakest first"
+DABUR,1,2009-03-09,2010-02-08,222,415,87.5374,171.1664,36371.1766,34565.6029,0.9504,5991.6748,2397313.9537,91.6812,score 92: strong 12-month trend (92),"grew to 8.0% of our money, above the 8% limit for one stock"
+COLPAL,1,2009-03-09,2010-03-08,240,78,420.3199,737.6855,32823.8808,24632.2932,0.7504,5950.9364,2397313.9537,91.9981,score 92: strong 12-month trend (92),"score fell to 42, below 50: weak 12-month trend (42)"
+MPHASIS,1,2009-03-09,2010-04-05,258,142,186.1860,645.0306,26469.8051,65005.9217,2.4559,5978.9995,2397313.9537,87.2286,score 87: strong 12-month trend (87),"score fell to 43, below 50: weak 12-month trend (43)"
+RENUKA,1,2009-03-09,2009-07-27,92,225,76.6766,149.6502,17272.7201,16340.0430,0.9460,5986.8646,2397313.9537,87.9287,score 88: strong 12-month trend (88),"market health fell to 45, cutting this sleeve to half, weakest first"
+POWERGRID,1,2009-03-09,2009-07-27,92,244,93.0930,115.7841,22741.6685,5456.7448,0.2399,5979.3321,2397313.9537,86.5531,score 87: strong 12-month trend (87),"market health fell to 45, cutting this sleeve to half, weakest first"
+HINDPETRO,1,2009-03-09,2009-07-27,92,132,273.2730,330.5690,36114.8666,7451.3731,0.2063,5987.1994,2397313.9537,94.9337,score 95: strong 12-month trend (95),"market health fell to 45, cutting this sleeve to half, weakest first"
+IOC,1,2009-03-09,2009-07-27,92,26,431.6812,523.3261,11237.0396,2331.7225,0.2075,1470.9311,2397313.9537,85.6718,score 86: strong 12-month trend (86),"market health fell to 45, cutting this sleeve to half, weakest first"
+GLAXO,1,2009-03-09,2009-05-21,45,37,1206.2050,1051.6132,44682.5784,-5836.8544,-0.1306,5090.3536,2397313.9537,99.2500,score 99: strong 12-month trend (99),stop hit
+HEROMOTOCO,1,2009-03-09,2009-05-04,32,40,923.9230,1198.5501,37000.8029,10867.8651,0.2937,5869.9253,2397313.9537,98.4987,score 98: strong 12-month trend (98),"grew to 8.2% of our money, above the 8% limit for one stock"
+HINDPETRO,2,2009-03-16,2009-08-03,94,112,245.3451,345.6539,27511.2798,11138.1972,0.4049,5913.6424,2375535.8682,91.6219,score 92: strong 12-month trend (92),"market health fell to 48, cutting this sleeve to half, weakest first"
+DABUR,2,2009-03-16,2010-12-20,435,392,90.1901,206.3993,35396.4988,45404.4917,1.2827,5934.1665,2375535.8682,95.1168,score 95: strong 12-month trend (95),"market health fell to 48, cutting this sleeve to half, weakest first"
+TATACOMM,2,2009-03-16,2009-07-06,74,39,285.3712,295.2527,11142.6923,336.6188,0.0302,2551.1974,2375535.8682,87.8068,score 88: strong 12-month trend (88),"score fell to 49, below 50: weak 12-month trend (49)"
+TATACOMM,3,2009-03-23,2009-08-10,94,96,291.4932,310.3738,28016.5717,1724.7983,0.0616,5701.8257,2389951.1045,85.8560,score 86: strong 12-month trend (86),"score fell to 41, below 50: weak 12-month trend (41)"
+HINDPETRO,3,2009-03-23,2009-05-18,34,100,238.5383,279.7199,23882.1539,4037.2164,0.1690,5927.1359,2389951.1045,91.7405,score 92: strong 12-month trend (92),"market health fell to 49, cutting this sleeve to half, weakest first"
+POWERGRID,3,2009-03-23,2009-10-05,131,250,96.0460,109.5065,24040.0053,3284.6265,0.1366,5968.6950,2389951.1045,90.1609,score 90: strong 12-month trend (90),"score fell to 45, below 50: weak 12-month trend (45)"
+MPHASIS,3,2009-03-23,2010-04-19,259,121,186.1860,652.5095,22555.2565,56292.8858,2.4958,5939.0335,2389951.1045,86.4410,score 86: strong 12-month trend (86),"score fell to 45, below 50: weak 12-month trend (45)"
+GLAXO,0,2009-03-30,2009-09-14,114,41,1069.0179,1410.9877,43881.7776,13885.1053,0.3164,6101.7365,2444016.1306,96.3125,score 96: strong 12-month trend (96),"not enough data, or no longer in the top 200"
+POWERGRID,0,2009-03-30,2009-07-20,74,273,96.7967,111.9380,26456.8839,4046.8767,0.1530,6096.3074,2444016.1306,90.1812,score 90: strong 12-month trend (90),"market health fell to 47, cutting this sleeve to half, weakest first"
+RENUKA,0,2009-03-30,2009-07-20,74,184,88.0880,147.3525,16227.4377,10833.7008,0.6676,5188.7378,2444016.1306,87.0550,score 87: strong 12-month trend (87),"market health fell to 47, cutting this sleeve to half, weakest first"
+TATACOMM,1,2009-04-06,2009-06-29,55,66,333.7566,294.8495,22054.0904,-2637.8095,-0.1196,4349.7061,2420533.7757,91.3125,score 91: strong 12-month trend (91),"score fell to 47, below 50: weak 12-month trend (47)"
+TTML,2,2009-04-13,2009-11-23,151,613,25.8609,24.6144,15871.5747,-822.2077,-0.0518,6086.3240,2436178.2371,85.3125,score 85: strong 12-month trend (85),"score fell to 48, below 50: weak 12-month trend (48)"
+RECLTD,2,2009-04-13,2010-12-20,418,70,96.8968,325.6982,6790.8298,15960.7945,2.3503,1479.3923,2436178.2371,84.8125,score 85: strong 12-month trend (85),"score fell to 42, below 50: weak 12-month trend (42)"
+MPHASIS,2,2009-04-13,2009-08-31,97,102,214.2140,573.7756,21875.7726,36565.0194,1.6715,6057.2108,2436178.2371,89.7500,score 90: strong 12-month trend (90),"grew to 8.1% of our money, above the 8% limit for one stock"
+POWERGRID,2,2009-04-13,2009-08-03,77,239,96.5965,118.4814,23113.9815,5150.0961,0.2228,6084.4298,2436178.2371,85.0000,score 85: strong 12-month trend (85),"market health fell to 48, cutting this sleeve to half, weakest first"
+RECLTD,3,2009-04-20,2010-02-22,207,244,111.6115,219.8343,27265.5429,26294.7721,0.9644,5985.3153,2451422.9435,88.0000,score 88: strong 12-month trend (88),"score fell to 47, below 50: weak 12-month trend (47)"
+RECLTD,0,2009-04-27,2010-12-06,400,232,110.0099,347.3631,25552.6031,54928.4319,2.1496,5751.9170,2478344.3992,91.0625,score 91: strong 12-month trend (91),"score fell to 47, below 50: weak 12-month trend (47)"
+RECLTD,1,2009-05-04,2010-12-13,402,229,105.9058,323.6818,24281.2252,49741.4024,2.0486,6163.0797,2469406.1580,90.6175,score 91: strong 12-month trend (91),"score fell to 42, below 50: weak 12-month trend (42)"
+MARUTI,1,2009-05-04,2010-03-08,208,13,822.1713,1476.2768,10700.9185,8447.1709,0.7894,2784.9795,2469406.1580,90.5575,score 91: strong 12-month trend (91),"score fell to 49, below 50: weak 12-month trend (49)"
+TVSMOTOR,2,2009-05-11,2009-08-03,60,385,42.9930,60.4801,16571.9403,6665.1607,0.4022,6224.1674,2493686.2252,88.0961,score 88: strong 12-month trend (88),"market health fell to 48, cutting this sleeve to half, weakest first"
+PFC,3,2009-05-18,2010-02-22,189,94,189.1890,241.0112,17804.8822,4803.0694,0.2698,5944.9318,2500621.1660,88.1875,score 88: strong 12-month trend (88),"score fell to 41, below 50: weak 12-month trend (41)"
+MPHASIS,0,2009-05-25,2010-03-29,207,63,317.3170,657.2276,20014.7084,21324.0739,1.0654,6456.2077,2619826.3268,89.6875,score 90: strong 12-month trend (90),"score fell to 49.7, below 50: weak 12-month trend (50)"
+BAJAJ-AUTO,1,2009-06-01,2011-02-07,420,12,1029.5285,2554.7156,12369.0116,18232.1721,1.4740,3584.3134,2645572.1761,86.3750,score 86: strong 12-month trend (86),"market health fell to 45, cutting this sleeve to half, weakest first"
+PFC,2,2009-06-08,2010-03-15,188,89,204.2040,268.4683,18195.7358,5649.5563,0.3105,6691.3161,2701256.1657,80.1250,score 80: strong 12-month trend (80),"score fell to 44, below 50: weak 12-month trend (44)"
+GLAXO,2,2009-06-08,2009-08-31,60,35,1221.8707,1423.8247,42816.2536,6942.3113,0.1621,6748.4211,2701256.1657,86.6250,score 87: strong 12-month trend (87),"not enough data, or no longer in the top 200"
+BAJAJ-AUTO,2,2009-06-08,2011-02-14,420,19,1125.9748,2627.4099,21418.9245,28426.4757,1.3272,6604.0758,2701256.1657,88.1875,score 88: strong 12-month trend (88),"market health fell to 37, cutting this sleeve to half, weakest first"
+SRF,2,2009-06-08,2009-08-03,40,142,124.4744,142.7571,17696.3461,2530.5303,0.1430,6726.4769,2701256.1657,80.1250,score 80: strong 12-month trend (80),"market health fell to 48, cutting this sleeve to half, weakest first"
+MARUTI,2,2009-06-08,2010-03-15,188,26,1076.1251,1466.5597,28012.4753,10054.9195,0.3589,6609.3943,2701256.1657,81.6250,score 82: strong 12-month trend (82),"score fell to 45, below 50: weak 12-month trend (45)"
+BAJAJ-AUTO,3,2009-06-15,2011-02-21,420,11,1002.1512,2762.4154,11036.7525,19294.6935,1.7482,4283.0558,2696590.7955,89.4375,score 89: strong 12-month trend (89),"market health fell to 34, cutting this sleeve to half, weakest first"
+BAJAJ-AUTO,0,2009-06-22,2011-01-31,400,18,971.1202,2596.2548,17500.9192,29159.5865,1.6662,6420.7521,2670984.8522,90.1875,score 90: strong 12-month trend (90),"market health fell to 48, cutting this sleeve to half, weakest first"
+UCOBANK,0,2009-06-22,2009-07-20,20,583,40.5405,40.1598,23663.1760,-297.9057,-0.0126,6676.9139,2670984.8522,82.8125,score 83: strong 12-month trend (83),"market health fell to 47, cutting this sleeve to half, weakest first"
+PNB,0,2009-06-22,2010-01-04,131,39,647.4968,899.1000,25282.3610,9722.5611,0.3846,6583.1718,2670984.8522,85.7500,score 86: strong 12-month trend (86),"score fell to 45, below 50: weak 12-month trend (45)"
+MARUTI,0,2009-06-22,2010-03-29,187,28,1061.0600,1412.2655,29744.9575,9733.8541,0.3272,6549.1356,2670984.8522,85.5000,score 86: strong 12-month trend (86),"score fell to 37, below 50: weak 12-month trend (37)"
+LICHSGFIN,0,2009-06-22,2010-03-02,169,32,589.5890,775.0955,18889.2511,5864.4754,0.3105,6628.1898,2670984.8522,83.3750,score 83: strong 12-month trend (83),"score fell to 48, below 50: weak 12-month trend (48)"
+GTL,0,2009-06-22,2009-12-07,114,116,306.4061,360.2261,35585.3124,6133.9701,0.1724,6671.9858,2670984.8522,82.9375,score 83: strong 12-month trend (83),"not enough data, or no longer in the top 200"
+LICHSGFIN,1,2009-06-29,2009-07-27,20,31,645.5449,580.5188,20035.6535,-2081.8391,-0.1039,6670.7622,2708388.3542,86.5000,score 86: strong 12-month trend (86),"market health fell to 45, cutting this sleeve to half, weakest first"
+TORNTPOWER,1,2009-06-29,2010-04-05,186,98,170.2701,303.4962,16706.2840,12981.8885,0.7771,6726.7925,2708388.3542,89.2500,score 89: strong 12-month trend (89),"score fell to 44, below 50: weak 12-month trend (44)"
+PFC,1,2009-06-29,2010-03-08,168,109,202.7025,263.3836,22120.8077,6534.6191,0.2954,6748.8330,2708388.3542,87.7500,score 88: strong 12-month trend (88),"score fell to 49, below 50: weak 12-month trend (49)"
+PNB,1,2009-06-29,2010-01-11,131,41,656.2056,914.1851,26936.3742,10482.7297,0.3892,6673.7442,2708388.3542,84.7500,score 85: strong 12-month trend (85),"score fell to 38, below 50: weak 12-month trend (38)"
+GLAXO,1,2009-06-29,2009-09-22,60,31,1244.2430,1465.1837,38617.3331,6732.6411,0.1743,6654.0065,2708388.3542,89.7500,score 90: strong 12-month trend (90),"not enough data, or no longer in the top 200"
+LICHSGFIN,2,2009-07-06,2010-02-15,149,31,660.6600,754.1452,20504.7786,2825.8689,0.1378,6759.3277,2735309.9953,88.1250,score 88: strong 12-month trend (88),"score fell to 48, below 50: weak 12-month trend (48)"
+TORNTPOWER,3,2009-07-13,2010-04-19,185,98,177.6775,290.9089,17433.0706,11022.8240,0.6323,6741.4954,2698565.2381,87.6250,score 88: strong 12-month trend (88),"score fell to 43, below 50: weak 12-month trend (43)"
+MARICO,3,2009-07-13,2009-09-07,40,353,77.3596,88.0435,27340.3781,3683.1448,0.1347,6743.0706,2698565.2381,85.0000,score 85: strong 12-month trend (85),"not enough data, or no longer in the top 200"
+CGPOWER,3,2009-07-13,2011-02-21,400,231,94.3291,163.0913,21815.8884,15795.5105,0.7240,6728.2761,2698565.2381,89.1250,score 89: strong 12-month trend (89),"market health fell to 34, cutting this sleeve to half, weakest first"
+GTL,3,2009-07-13,2009-09-16,47,162,301.3010,259.2279,48868.7202,-6940.9622,-0.1420,6721.3998,2698565.2381,84.1875,score 84: strong 12-month trend (84),stop hit
+COLPAL,3,2009-07-13,2010-02-22,149,47,670.6700,718.9891,31558.9188,2174.9134,0.0689,6633.9434,2698565.2381,95.6250,score 96: strong 12-month trend (96),"score fell to 50.0, below 50: weak 12-month trend (50)"
+MARUTI,3,2009-07-13,2010-02-22,149,30,1091.0900,1382.4130,32771.5670,8634.2000,0.2635,6593.7774,2698565.2381,88.0000,score 88: strong 12-month trend (88),"score fell to 46, below 50: weak 12-month trend (46)"
+COLPAL,0,2009-07-20,2010-03-02,149,28,660.5599,706.7163,18517.6398,1226.2888,0.0662,3681.7644,2816704.5665,89.5000,score 90: strong 12-month trend (90),"score fell to 49, below 50: weak 12-month trend (49)"
+PFC,0,2009-07-20,2010-02-01,130,115,220.2200,244.1913,25355.3714,2673.8901,0.1055,6995.8774,2816704.5665,90.1250,score 90: strong 12-month trend (90),"score fell to 49, below 50: weak 12-month trend (49)"
+AUROPHARMA,2,2009-08-03,2011-02-14,380,17,610.6100,1213.6024,10392.6957,10193.5424,0.9808,2813.1827,2948820.6067,89.4375,score 89: strong 12-month trend (89),"market health fell to 37, cutting this sleeve to half, weakest first"
+AUROPHARMA,3,2009-08-10,2011-02-21,380,38,610.7101,1148.2153,23234.5393,20328.7791,0.8749,7186.9669,2879112.9431,88.1250,score 88: strong 12-month trend (88),"market health fell to 34, cutting this sleeve to half, weakest first"
+BALRAMCHIN,3,2009-08-10,2010-01-25,111,224,125.1250,127.5634,28061.2806,459.6763,0.0164,7186.9638,2879112.9431,87.2500,score 87: strong 12-month trend (87),"score fell to 46, below 50: weak 12-month trend (46)"
+DRREDDY,0,2009-08-17,2011-01-31,360,46,793.0923,1601.9204,36525.5666,37062.7250,1.0147,7167.9807,2915808.6030,87.5000,score 88: strong 12-month trend (88),"market health fell to 48, cutting this sleeve to half, weakest first"
+AUROPHARMA,0,2009-08-17,2011-01-31,360,39,670.6700,1197.6751,26187.1879,20450.0863,0.7809,7213.8221,2915808.6030,91.4375,score 91: strong 12-month trend (91),"market health fell to 48, cutting this sleeve to half, weakest first"
+CENTRALBK,0,2009-08-17,2010-07-19,225,356,85.2317,126.2433,30378.5166,14493.8662,0.4771,7282.2827,2915808.6030,84.2500,score 84: strong 12-month trend (84),"score fell to 31, below 50: weak 12-month trend (31)"
+TORNTPOWER,0,2009-08-17,2010-04-26,165,113,243.1429,312.1874,27507.7712,7709.2133,0.2803,7261.2048,2915808.6030,86.3125,score 86: strong 12-month trend (86),"score fell to 40, below 50: weak 12-month trend (40)"
+DRREDDY,1,2009-08-24,2010-05-31,185,58,806.8060,1363.6350,46850.3115,32134.8681,0.6859,7181.7959,2908827.6361,91.1875,score 91: strong 12-month trend (91),"grew to 8.2% of our money, above the 8% limit for one stock"
+CENTRALBK,1,2009-08-24,2010-07-26,225,330,84.2951,139.2183,27850.4119,18020.3694,0.6470,7254.2253,2908827.6361,83.6250,score 84: strong 12-month trend (84),"score fell to 43, below 50: weak 12-month trend (43)"
+MAHABANK,1,2009-08-24,2009-11-16,54,1089,41.3413,46.1538,45074.1327,5111.6215,0.1134,7265.8189,2908827.6361,81.5000,score 82: strong 12-month trend (82),"not enough data, or no longer in the top 200"
+AUROPHARMA,1,2009-08-24,2011-03-07,379,39,700.7000,936.2804,27359.7486,9093.7053,0.3324,7252.6535,2908827.6361,92.6250,score 93: strong 12-month trend (93),"score fell to 41, below 50: weak 12-month trend (41)"
+CONCOR,1,2009-08-24,2009-09-22,20,23,1476.4750,1456.4068,33999.2486,-560.2427,-0.0165,7230.1298,2908827.6361,83.5000,score 84: strong 12-month trend (84),"not enough data, or no longer in the top 200"
+COLPAL,2,2009-08-31,2010-03-15,128,62,600.6000,746.8371,37281.4157,8950.8487,0.2401,7316.4108,2971257.5214,84.7500,score 85: strong 12-month trend (85),"score fell to 49, below 50: weak 12-month trend (49)"
+CENTRALBK,2,2009-08-31,2010-07-05,205,376,85.2317,120.4087,32085.1749,13117.9434,0.4088,7422.9665,2971257.5214,86.5000,score 86: strong 12-month trend (86),"score fell to 46, below 50: weak 12-month trend (46)"
+TECHM,2,2009-08-31,2010-04-12,146,73,457.9575,425.0744,33470.5935,-2495.9535,-0.0746,7391.4823,2971257.5214,79.4375,score 79: strong 12-month trend (79),"score fell to 46, below 50: weak 12-month trend (46)"
+LUPIN,2,2009-08-31,2011-08-29,495,48,903.9531,2324.9962,43441.2678,68019.1758,1.5658,7348.7697,2971257.5214,84.8125,score 85: strong 12-month trend (85),"market health fell to 44, cutting this sleeve to half, weakest first"
+TORNTPOWER,2,2009-08-31,2010-03-15,128,128,233.2330,295.7040,29889.2726,7897.9684,0.2642,7380.3128,2971257.5214,81.0000,score 81: strong 12-month trend (81),"score fell to 48, below 50: weak 12-month trend (48)"
+DRREDDY,2,2009-08-31,2011-02-14,360,64,810.8600,1509.2883,51956.6619,44513.9839,0.8568,7349.5224,2971257.5214,94.4375,score 94: strong 12-month trend (94),"market health fell to 37, cutting this sleeve to half, weakest first"
+CENTRALBK,3,2009-09-07,2010-07-12,205,422,86.8495,125.6223,36694.0032,16240.0056,0.4426,7561.5154,3031112.2187,90.0625,score 90: strong 12-month trend (90),"score fell to 40, below 50: weak 12-month trend (40)"
+SOUTHBANK,0,2009-09-14,2010-02-01,90,355,109.4135,123.8899,38887.9147,5023.7625,0.1292,7563.2938,3033478.9342,86.1250,score 86: strong 12-month trend (86),"not enough data, or no longer in the top 200"
+BALRAMCHIN,1,2009-09-22,2010-02-08,90,353,125.1250,120.4198,44221.5717,-1781.0715,-0.0403,7825.6548,3131405.4543,83.1250,score 83: strong 12-month trend (83),"score fell to 46, below 50: weak 12-month trend (46)"
+LUPIN,1,2009-09-22,2011-08-22,475,34,1081.0800,2211.8471,36800.3651,38300.8197,1.0408,7789.9010,3131405.4543,83.6875,score 84: strong 12-month trend (84),"market health fell to 49, cutting this sleeve to half, weakest first"
+DRREDDY,3,2009-10-05,2011-09-05,476,44,948.9480,1530.4510,41803.2920,25443.0931,0.6086,7929.6703,3243444.5672,82.2500,score 82: strong 12-month trend (82),"market health fell to 38, cutting this sleeve to half, weakest first"
+GTL,3,2009-10-05,2009-11-03,18,171,313.2129,331.6680,53623.0016,3009.7889,0.0561,8074.0125,3243444.5672,87.1250,score 87: strong 12-month trend (87),"not enough data, or no longer in the top 200"
+RAJESHEXPO,3,2009-11-03,2011-04-18,362,368,75.0750,102.1283,27660.4052,9860.2185,0.3565,8104.5798,3246366.2597,93.1250,score 93: strong 12-month trend (93),"score fell to 45, below 50: weak 12-month trend (45)"
+DHAMPURSUG,1,2009-11-16,2010-02-24,67,216,141.5414,101.3521,30609.2436,-8763.5033,-0.2863,8540.0064,3422700.5659,90.0000,score 90: strong 12-month trend (90),stop hit
+DHAMPURSUG,2,2009-11-23,2010-02-24,62,204,142.1420,101.0284,29031.3992,-8466.5917,-0.2916,8546.4465,3431769.1805,91.0625,score 91: strong 12-month trend (91),stop hit
+VEDL,0,2009-12-07,2010-05-25,112,115,388.3880,313.3993,44717.6550,-8737.7243,-0.1954,8658.6976,3484610.9759,95.0000,score 95: strong 12-month trend (95),stop hit
+BEL,0,2010-01-04,2010-05-24,94,33,1951.9498,1772.7725,64490.8307,-6073.6269,-0.0942,8594.9989,3514755.0604,94.0000,score 94: strong 12-month trend (94),"score fell to 42, below 50: weak 12-month trend (42)"
+BEL,1,2010-01-11,2010-05-25,90,36,1934.9329,1697.5586,69740.2958,-8715.1844,-0.1250,8500.4819,3509292.6685,94.0000,score 94: strong 12-month trend (94),stop hit
+GTL,3,2010-01-25,2010-07-12,114,169,409.6592,468.8080,69314.6202,9808.1372,0.1415,8028.6842,3473933.4109,92.6250,score 93: strong 12-month trend (93),"not enough data, or no longer in the top 200"
+RAJESHEXPO,0,2010-02-01,2011-04-25,306,411,95.2952,101.4724,39212.8323,2425.4433,0.0619,8488.7503,3399291.9270,92.6875,score 93: strong 12-month trend (93),"score fell to 42, below 50: weak 12-month trend (42)"
+GTL,0,2010-02-01,2010-07-19,115,156,408.4080,466.5457,63787.2996,8894.7183,0.1394,8473.0003,3399291.9270,91.3750,score 91: strong 12-month trend (91),"not enough data, or no longer in the top 200"
+GTL,1,2010-02-08,2010-06-28,95,167,410.6602,430.5191,68661.6944,3136.8073,0.0457,8549.2693,3435344.9229,91.2500,score 91: strong 12-month trend (91),"not enough data, or no longer in the top 200"
+RAJESHEXPO,1,2010-02-08,2010-06-08,81,330,106.0059,80.4753,35023.4853,-8517.7720,-0.2432,8576.9795,3435344.9229,91.3125,score 91: strong 12-month trend (91),stop hit
+RAJESHEXPO,2,2010-02-15,2010-06-09,78,311,105.1050,77.1902,32726.4685,-8768.8120,-0.2679,8674.3832,3476999.8842,89.8750,score 90: strong 12-month trend (90),stop hit
+HAVELLS,3,2010-02-22,2011-02-21,251,49,550.5500,661.0087,27008.9826,5323.2428,0.1971,8605.8570,3460214.1550,81.2312,score 81: strong 12-month trend (81),"market health fell to 34, cutting this sleeve to half, weakest first"
+BEL,3,2010-02-22,2010-05-05,48,26,2075.0728,1755.1864,54015.9560,-8452.0518,-0.1565,8356.6333,3460214.1550,84.5779,score 85: strong 12-month trend (85),stop hit
+ASIANPAINT,3,2010-02-22,2011-09-05,384,25,1876.8750,3302.1491,46977.5903,35466.8951,0.7550,8509.3460,3460214.1550,82.7861,score 83: strong 12-month trend (83),"market health fell to 38, cutting this sleeve to half, weakest first"
+STAR,3,2010-02-22,2011-02-21,251,91,279.7724,348.4397,25489.5201,6161.9962,0.2417,8582.7047,3460214.1550,88.1636,score 88: strong 12-month trend (88),"market health fell to 34, cutting this sleeve to half, weakest first"
+ASIANPAINT,0,2010-03-02,2011-09-12,384,24,1757.7561,3235.9044,42236.2375,35321.3004,0.8363,8390.2691,3446104.4405,83.9375,score 84: strong 12-month trend (84),"market health fell to 39, cutting this sleeve to half, weakest first"
+STAR,0,2010-03-02,2011-01-31,231,111,276.0857,378.8565,30681.8963,11303.9483,0.3684,8575.5006,3446104.4405,90.7500,score 91: strong 12-month trend (91),"market health fell to 48, cutting this sleeve to half, weakest first"
+ULTRACEMCO,1,2010-03-08,2010-05-04,38,53,1102.7016,936.6515,58512.5793,-8945.1481,-0.1529,8790.4317,3525374.2660,84.1875,score 84: strong 12-month trend (84),stop hit
+ASIANPAINT,1,2010-03-08,2010-12-13,194,23,1981.9800,2687.0550,45639.6685,16074.8819,0.3522,8747.7555,3525374.2660,89.0000,score 89: strong 12-month trend (89),"market health fell to 48, cutting this sleeve to half, weakest first"
+JINDALSAW,1,2010-03-08,2010-05-21,51,231,215.2150,177.5498,49773.6965,-8825.8452,-0.1773,8788.8607,3525374.2660,87.6250,score 88: strong 12-month trend (88),stop hit
+STAR,1,2010-03-08,2010-12-13,194,109,299.6061,389.2453,32695.8454,9664.2767,0.2956,8737.8247,3525374.2660,89.6875,score 90: strong 12-month trend (90),"market health fell to 48, cutting this sleeve to half, weakest first"
+JINDALSAW,2,2010-03-15,2010-05-19,44,266,218.0178,185.0826,58061.5965,-8904.3105,-0.1534,8801.0239,3524592.3345,89.7500,score 90: strong 12-month trend (90),stop hit
+INDUSINDBK,2,2010-03-15,2010-12-20,193,283,160.2601,254.0033,45407.4632,26377.3038,0.5809,8792.3328,3524592.3345,86.5000,score 86: strong 12-month trend (86),"market health fell to 48, cutting this sleeve to half, weakest first"
+STAR,2,2010-03-15,2010-12-20,193,130,303.3862,404.3134,39487.0392,12995.5699,0.3291,8773.9566,3524592.3345,89.5625,score 90: strong 12-month trend (90),"market health fell to 48, cutting this sleeve to half, weakest first"
+ASIANPAINT,2,2010-03-15,2010-12-20,193,24,1921.9200,2727.3598,46180.8504,19184.2809,0.4154,8605.8792,3524592.3345,88.8125,score 89: strong 12-month trend (89),"market health fell to 48, cutting this sleeve to half, weakest first"
+GTL,2,2010-03-15,2010-07-05,77,174,404.4040,424.5750,70449.8494,3325.9622,0.0472,4000.6294,3524592.3345,87.7500,score 88: strong 12-month trend (88),"not enough data, or no longer in the top 200"
+JINDALSAW,0,2010-03-29,2010-05-07,27,294,219.8196,189.2676,64703.7026,-9140.3425,-0.1413,8947.7295,3590551.0263,91.0000,score 91: strong 12-month trend (91),stop hit
+INDUSINDBK,0,2010-03-29,2011-01-31,213,249,181.1309,211.8963,45155.1597,7528.6779,0.1667,8960.2282,3590551.0263,92.1250,score 92: strong 12-month trend (92),"market health fell to 48, cutting this sleeve to half, weakest first"
+USHAMART,1,2010-04-05,2010-05-03,19,451,103.6035,94.9549,46780.6603,-4024.0054,-0.0860,8997.4462,3605916.6056,89.4375,score 89: strong 12-month trend (89),"not enough data, or no longer in the top 200"
+CUMMINSIND,1,2010-04-05,2010-05-03,19,134,506.6061,575.2742,67965.8247,9017.3496,0.1327,8982.1688,3605916.6056,89.2500,score 89: strong 12-month trend (89),"grew to 8.4% of our money, above the 8% limit for one stock"
+CUMMINSIND,2,2010-04-12,2010-08-02,79,133,528.5280,649.0504,70377.6910,15832.8614,0.2250,9065.7874,3648932.1458,90.8125,score 91: strong 12-month trend (91),"grew to 8.0% of our money, above the 8% limit for one stock"
+ATLANTAA,3,2010-04-19,2010-11-01,139,175,248.0978,449.6626,43468.6772,35117.0439,0.8079,8967.7116,3604746.7772,89.1250,score 89: strong 12-month trend (89),"not enough data, or no longer in the top 200"
+JSWSTEEL,3,2010-04-19,2010-05-05,12,54,1276.2750,1107.1916,69000.6847,-9297.9626,-0.1348,8981.8074,3604746.7772,89.0625,score 89: strong 12-month trend (89),stop hit
+CUMMINSIND,3,2010-04-19,2011-02-21,215,132,526.5260,680.2683,69583.9600,20094.7055,0.2888,8994.2173,3604746.7772,91.2500,score 91: strong 12-month trend (91),"market health fell to 34, cutting this sleeve to half, weakest first"
+CUMMINSIND,0,2010-04-26,2011-09-12,348,136,530.5300,629.5678,72237.7563,13271.0463,0.1837,8848.8525,3629083.9376,91.4375,score 91: strong 12-month trend (91),"score fell to 49, below 50: weak 12-month trend (49)"
+INDUSINDBK,1,2010-05-03,2010-12-13,157,303,191.7416,264.0383,58166.6761,21730.3338,0.3736,9116.1519,3652051.9765,90.2500,score 90: strong 12-month trend (90),"market health fell to 48, cutting this sleeve to half, weakest first"
+STLTECH,1,2010-05-03,2010-10-18,119,356,103.2031,100.3422,36783.9287,-1122.7602,-0.0305,9104.5880,3652051.9765,86.3125,score 86: strong 12-month trend (86),"score fell to 49, below 50: weak 12-month trend (49)"
+ESCORTS,3,2010-05-17,2011-01-24,176,219,183.7836,148.8510,40296.4012,-7755.4518,-0.1925,8993.9118,3606838.6263,89.7399,score 90: strong 12-month trend (90),"score fell to 43, below 50: weak 12-month trend (43)"
+TITAN,3,2010-05-17,2011-12-21,399,57,1132.1310,1596.8809,64608.0912,26296.0903,0.4070,9011.1232,3606838.6263,87.5462,score 88: strong 12-month trend (88),circuit breaker: portfolio fell 20% from its peak
+THERMAX,0,2010-05-24,2010-08-16,60,70,684.6840,754.1458,47984.7899,4727.0478,0.0985,8898.2471,3568933.7501,88.1875,score 88: strong 12-month trend (88),"not enough data, or no longer in the top 200"
+STLTECH,0,2010-05-24,2010-10-11,99,298,101.5014,101.3456,30283.3336,-137.2630,-0.0045,8900.7361,3568933.7501,90.1875,score 90: strong 12-month trend (90),"score fell to 44, below 50: weak 12-month trend (44)"
+CUMMINSIND,1,2010-05-31,2011-02-07,175,88,555.5550,655.4168,48946.8893,8646.3583,0.1766,8803.0825,3555317.6406,92.9375,score 93: strong 12-month trend (93),"market health fell to 45, cutting this sleeve to half, weakest first"
+THERMAX,1,2010-05-31,2010-08-23,60,72,703.7030,776.2705,50726.7778,5083.1145,0.1002,8817.9254,3555317.6406,88.3750,score 88: strong 12-month trend (88),"not enough data, or no longer in the top 200"
+ESCORTS,1,2010-05-31,2010-12-13,137,189,185.1850,167.3824,35041.5242,-3462.6627,-0.0988,8845.4321,3555317.6406,90.7500,score 91: strong 12-month trend (91),"market health fell to 48, cutting this sleeve to half, weakest first"
+DABUR,1,2010-05-31,2010-12-13,137,276,186.6865,196.4284,51586.6557,2547.7381,0.0494,8885.2494,3555317.6406,90.6250,score 91: strong 12-month trend (91),"market health fell to 48, cutting this sleeve to half, weakest first"
+ESCORTS,2,2010-06-07,2010-12-20,136,204,184.7846,163.6862,37740.8202,-4407.0843,-0.1168,8933.8309,3587070.4788,90.0625,score 90: strong 12-month trend (90),"market health fell to 48, cutting this sleeve to half, weakest first"
+ESCORTS,0,2010-06-21,2010-12-09,120,234,199.1990,159.9389,46667.9140,-9304.6352,-0.1994,9183.9300,3680290.7388,93.8750,score 94: strong 12-month trend (94),stop hit
+ATLANTAA,1,2010-06-28,2010-11-15,98,135,314.9146,436.0456,42563.9505,16217.5419,0.3810,9311.5327,3740200.6576,89.6875,score 90: strong 12-month trend (90),"not enough data, or no longer in the top 200"
+SRF,1,2010-06-28,2011-06-27,251,213,228.3281,284.4410,48691.6323,11807.8485,0.2425,9340.9296,3740200.6576,85.3125,score 85: strong 12-month trend (85),"not enough data, or no longer in the top 200"
+ATLANTAA,2,2010-07-05,2010-10-25,79,154,311.7114,454.3685,48060.5544,21816.0076,0.4539,9379.9822,3758638.4858,88.4375,score 88: strong 12-month trend (88),"not enough data, or no longer in the top 200"
+IGL,2,2010-07-05,2010-12-20,116,166,284.2840,342.9563,47247.1784,9600.9017,0.2032,9383.3314,3758638.4858,88.0625,score 88: strong 12-month trend (88),"market health fell to 48, cutting this sleeve to half, weakest first"
+STLTECH,2,2010-07-05,2010-09-27,59,403,113.5634,100.8990,45820.4120,-5223.8889,-0.1140,9379.1222,3758638.4858,88.8750,score 89: strong 12-month trend (89),"score fell to 45, below 50: weak 12-month trend (45)"
+ASHOKLEY,3,2010-07-12,2010-12-27,116,994,70.2702,64.0325,69931.5144,-6372.8555,-0.0911,9578.4506,3833980.4258,87.1875,score 87: strong 12-month trend (87),"score fell to 45, below 50: weak 12-month trend (45)"
+VIPIND,3,2010-07-12,2011-09-05,288,89,363.3630,893.7436,32377.7062,47059.3562,1.4534,9538.5496,3833980.4258,89.4375,score 89: strong 12-month trend (89),"market health fell to 38, cutting this sleeve to half, weakest first"
+STLTECH,3,2010-07-12,2010-09-02,38,424,116.0159,93.5323,49249.1516,-9656.2067,-0.1961,9573.0599,3833980.4258,88.0625,score 88: strong 12-month trend (88),stop hit
+VIPIND,0,2010-07-19,2011-11-08,325,94,351.6012,799.0499,33089.7619,41919.4051,1.2668,9680.4927,3872476.3816,90.0625,score 90: strong 12-month trend (90),"market health fell to 43, cutting this sleeve to half, weakest first"
+SRF,0,2010-07-19,2011-06-20,231,217,244.2440,306.2412,53063.8808,13297.9200,0.2506,9641.5806,3872476.3816,88.9375,score 89: strong 12-month trend (89),"not enough data, or no longer in the top 200"
+VIPIND,1,2010-07-26,2011-02-07,135,113,390.3900,574.4062,44166.4513,20650.5100,0.4676,9599.2611,3871087.3938,94.1875,score 94: strong 12-month trend (94),"market health fell to 45, cutting this sleeve to half, weakest first"
+CASTROLIND,2,2010-08-02,2010-08-30,20,165,467.4670,480.6190,77223.6421,1972.6187,0.0255,9188.1403,3866332.8798,95.5000,score 96: strong 12-month trend (96),"not enough data, or no longer in the top 200"
+VIPIND,2,2010-08-02,2011-02-14,135,122,421.4710,517.1662,51480.5233,11524.7030,0.2239,9662.6648,3866332.8798,94.7500,score 95: strong 12-month trend (95),"market health fell to 37, cutting this sleeve to half, weakest first"
+TITAN,0,2010-08-16,2011-04-25,171,52,1502.0005,2010.4879,78196.7688,26216.5469,0.3353,8357.5348,3965157.5733,94.6250,score 95: strong 12-month trend (95),"grew to 8.1% of our money, above the 8% limit for one stock"
+CANBK,1,2010-08-23,2011-05-17,182,157,515.6818,452.2619,81058.1703,-10150.3140,-0.1252,9919.1376,4059713.8345,93.2999,score 93: strong 12-month trend (93),stop hit
+TITAN,2,2010-08-30,2011-02-14,115,46,1506.5050,1569.5791,69381.5163,2720.6218,0.0392,10003.2929,4031256.8738,91.5606,score 92: strong 12-month trend (92),"market health fell to 37, cutting this sleeve to half, weakest first"
+IGL,3,2010-09-06,2010-09-15,6,204,358.3580,308.7994,73191.8358,-10285.7158,-0.1405,10245.8376,4101069.8481,93.0550,score 93: strong 12-month trend (93),stop hit
+HDFCBANK,2,2010-09-27,2010-10-27,22,33,2502.5000,2254.4931,82680.5590,-8383.0674,-0.1014,8133.3188,4244009.1159,92.1250,score 92: strong 12-month trend (92),stop hit
+CANBK,3,2010-10-04,2011-05-17,153,143,574.4402,498.5118,82242.4846,-11052.8563,-0.1344,10861.6222,4357212.1903,91.1099,score 91: strong 12-month trend (91),stop hit
+BANKBARODA,0,2010-10-11,2011-01-06,60,93,945.9450,833.7730,88077.3445,-10640.5008,-0.1208,10395.5380,4427055.8944,95.4293,score 95: strong 12-month trend (95),stop hit
+BANKBARODA,1,2010-10-18,2010-11-26,27,89,964.7638,842.1833,85965.9312,-11112.9769,-0.1293,10884.4319,4390191.9190,95.0625,score 95: strong 12-month trend (95),stop hit
+BANKBARODA,2,2010-10-25,2010-11-26,22,80,986.6857,847.2377,79028.5835,-11343.4853,-0.1435,11054.2268,4467174.4527,94.2500,score 94: strong 12-month trend (94),stop hit
+BANKBARODA,3,2010-11-01,2010-11-26,17,68,1023.0220,858.2379,69648.0964,-11372.0644,-0.1633,11244.4156,4507705.7208,95.1250,score 95: strong 12-month trend (95),stop hit
+AMBUJACEM,1,2010-11-15,2011-01-10,38,406,155.8557,126.8662,63352.5489,-11921.9109,-0.1882,11522.6804,4618759.2904,89.7500,score 90: strong 12-month trend (90),stop hit
+TVSMOTOR,2,2010-11-22,2011-01-11,35,598,78.9789,60.4059,47285.4636,-11223.7835,-0.2374,11281.7279,4517751.9112,87.3750,score 87: strong 12-month trend (87),stop hit
+TVSMOTOR,3,2010-11-29,2011-01-11,30,467,82.5825,59.2857,38611.8210,-10977.7413,-0.2843,10955.7238,4391315.7356,90.0000,score 90: strong 12-month trend (90),stop hit
+LUPIN,0,2010-12-06,2011-01-31,38,101,500.6001,390.3469,50620.6467,-11260.1136,-0.2224,11199.0243,4509122.8628,86.3125,score 86: strong 12-month trend (86),stop hit
+NESTLEIND,1,2010-12-13,2011-12-21,252,3,3843.8400,4171.5688,11545.2126,932.9111,0.0808,2106.9114,4259913.3360,88.5000,score 88: strong 12-month trend (88),circuit breaker: portfolio fell 20% from its peak
+TMPV,2,2010-12-20,2011-02-24,47,29,1319.1824,1031.1781,38301.7153,-8452.1738,-0.2207,8237.7448,4319428.2992,88.0625,score 88: strong 12-month trend (88),stop hit
+CUB,3,2010-12-27,2011-02-03,27,1013,43.1406,32.4851,43753.2963,-10903.5855,-0.2492,10771.7771,4310998.5862,86.2387,score 86: strong 12-month trend (86),stop hit
+TCS,0,2011-01-03,2011-01-31,19,75,1168.1670,1169.7995,87716.5566,-96.2142,-0.0011,9580.3388,4407473.3204,86.8984,score 87: strong 12-month trend (87),"grew to 8.0% of our money, above the 8% limit for one stock"
+TCS,1,2011-01-10,2011-08-08,145,74,1148.6475,1008.8874,85100.8444,-10544.2304,-0.1239,10321.4125,4254944.2664,89.7343,score 90: strong 12-month trend (90),stop hit
+RAJESHEXPO,1,2011-01-10,2011-03-24,51,349,135.1350,104.1183,47218.1156,-10942.1341,-0.2317,10629.9580,4254944.2664,83.8816,score 84: strong 12-month trend (84),stop hit
+OMAXE,1,2011-01-10,2011-02-07,19,417,146.4964,133.8660,61161.5262,-5420.9154,-0.0886,10634.9273,4254944.2664,82.5430,score 83: strong 12-month trend (83),"not enough data, or no longer in the top 200"
+GLENMARK,1,2011-01-10,2011-01-31,14,166,362.3620,298.5756,60223.5170,-10734.9824,-0.1783,10615.4438,4254944.2664,85.9080,score 86: strong 12-month trend (86),stop hit
+INFY,1,2011-01-10,2011-01-31,14,25,3378.3750,3089.9441,84559.6626,-7414.7976,-0.0877,7149.5829,4254944.2664,87.2786,score 87: strong 12-month trend (87),stop hit
+TTKPRESTIG,1,2011-01-10,2011-12-21,233,34,1611.4097,2643.6612,54852.9862,34914.6470,0.6365,10474.5986,4254944.2664,86.6244,score 87: strong 12-month trend (87),circuit breaker: portfolio fell 20% from its peak
+TTKPRESTIG,2,2011-01-17,2011-12-21,228,31,1604.2026,2643.6611,49789.3318,32055.5439,0.6438,10147.3659,4157038.1172,87.8125,score 88: strong 12-month trend (88),circuit breaker: portfolio fell 20% from its peak
+IGL,2,2011-01-17,2011-12-21,228,202,335.3350,374.3303,67818.1021,7694.5653,0.1135,10387.0139,4157038.1172,86.5625,score 87: strong 12-month trend (87),circuit breaker: portfolio fell 20% from its peak
+INFY,2,2011-01-17,2011-05-04,72,25,3203.2000,2854.5549,80175.0875,-8908.8481,-0.1111,8641.7228,4157038.1172,82.8750,score 83: strong 12-month trend (83),stop hit
+GLENMARK,2,2011-01-17,2011-02-14,19,144,332.9826,287.2125,48006.4362,-6714.3405,-0.1399,8875.2660,4157038.1172,82.4375,score 82: strong 12-month trend (82),"market health fell to 37, cutting this sleeve to half, weakest first"
+NESTLEIND,2,2011-01-17,2011-02-01,10,22,3742.7389,3291.0943,82438.0280,-10132.6669,-0.1229,9909.3499,4157038.1172,85.5000,score 86: strong 12-month trend (86),stop hit
+TCS,2,2011-01-17,2011-08-09,141,69,1122.3212,971.0489,77532.1123,-10622.8463,-0.1370,10390.8164,4157038.1172,88.3125,score 88: strong 12-month trend (88),stop hit
+DABUR,2,2011-01-17,2011-01-28,8,810,101.1010,88.1877,81989.0488,-10654.6904,-0.1300,10388.3439,4157038.1172,85.3750,score 85: strong 12-month trend (85),stop hit
+HCLTECH,2,2011-01-17,2011-08-18,147,157,466.5661,399.6785,73337.8572,-10677.0326,-0.1456,10349.0656,4157038.1172,83.5625,score 84: strong 12-month trend (84),stop hit
+TCS,3,2011-01-24,2011-08-05,134,59,1201.2000,1046.1901,70954.9524,-9317.3731,-0.1313,9005.4546,4201497.5839,91.4375,score 91: strong 12-month trend (91),stop hit
+LUPIN,3,2011-01-24,2011-01-31,4,155,460.3099,392.2298,71432.7468,-10723.8049,-0.1501,10502.0524,4201497.5839,90.5625,score 91: strong 12-month trend (91),stop hit
+HCLTECH,0,2011-01-31,2011-08-18,138,65,485.0846,399.3635,31567.9389,-5659.8436,-0.1793,5453.5296,4076633.8140,89.5625,score 90: strong 12-month trend (90),stop hit
+INFY,1,2011-02-07,2011-08-05,125,8,3077.9748,2599.6476,24653.0369,-3901.0315,-0.1582,3843.3529,3988738.2599,89.9812,score 90: strong 12-month trend (90),stop hit
+KARURVYSYA,2,2011-02-14,2011-04-05,35,36,400.1683,289.4565,14423.1651,-4037.1418,-0.2799,2415.3027,3873731.1812,90.5000,score 90: strong 12-month trend (90),stop hit
+INFY,3,2011-02-21,2011-06-20,81,6,3103.1000,2740.6188,18640.7078,-2237.6540,-0.1200,2160.3761,3938656.2722,90.9768,score 91: strong 12-month trend (91),stop hit
+SHRIRAMFIN,0,2011-02-28,2011-05-05,44,17,733.6900,605.9548,12487.5408,-2220.5954,-0.1778,2163.3485,3883770.1443,86.7500,score 87: strong 12-month trend (87),stop hit
+JUBLFOOD,0,2011-02-28,2011-12-21,199,71,532.3819,731.6674,37843.9952,14026.8981,0.3707,9644.9050,3883770.1443,88.5000,score 88: strong 12-month trend (88),circuit breaker: portfolio fell 20% from its peak
+HCLTECH,1,2011-03-07,2011-08-22,116,74,457.9575,391.3681,33929.0948,-5021.5033,-0.1480,6911.7595,3952392.7040,91.0000,score 91: strong 12-month trend (91),"market health fell to 49, cutting this sleeve to half, weakest first"
+JUBLFOOD,2,2011-03-14,2011-12-21,190,72,548.6481,731.6675,39549.5699,13052.2409,0.3300,8525.3868,3933508.9867,87.1875,score 87: strong 12-month trend (87),circuit breaker: portfolio fell 20% from its peak
+TITAN,1,2011-04-04,2011-12-15,171,31,1930.9289,1612.7835,59929.8738,-10009.0528,-0.1670,9821.5136,4045135.6499,85.0000,score 85: strong 12-month trend (85),stop hit
+DISHTV,1,2011-04-04,2011-12-21,175,869,67.6176,60.4894,58829.4252,-6342.2269,-0.1078,10106.8304,4045135.6499,85.5625,score 86: strong 12-month trend (86),circuit breaker: portfolio fell 20% from its peak
+DABUR,1,2011-04-04,2011-12-21,175,823,96.9969,99.8169,79923.2387,2117.2809,0.0265,10112.4333,4045135.6499,85.3750,score 85: strong 12-month trend (85),circuit breaker: portfolio fell 20% from its peak
+WIPRO,1,2011-04-04,2011-06-15,49,168,480.4801,425.0172,80816.5087,-9511.2992,-0.1177,9332.3464,4045135.6499,83.1250,score 83: strong 12-month trend (83),stop hit
+SHRIRAMFIN,1,2011-04-04,2011-05-04,19,83,790.0152,671.1057,65649.1233,-10028.7380,-0.1528,10070.9690,4045135.6499,88.1875,score 88: strong 12-month trend (88),stop hit
+IOB,1,2011-04-04,2011-08-16,92,450,148.1480,125.9220,66745.7603,-10163.2657,-0.1523,10101.6917,4045135.6499,84.6250,score 85: strong 12-month trend (85),stop hit
+OSWALGREEN,1,2011-04-04,2011-08-22,96,417,63.9138,67.9320,26683.7216,1590.9347,0.0596,10111.9269,4045135.6499,90.6875,score 91: strong 12-month trend (91),"market health fell to 49, cutting this sleeve to half, weakest first"
+DABUR,2,2011-04-11,2011-05-09,17,807,101.1010,102.7472,81685.3857,1121.9527,0.0137,8605.6604,4080325.0156,83.5625,score 84: strong 12-month trend (84),"grew to 8.1% of our money, above the 8% limit for one stock"
+OSWALGREEN,2,2011-04-11,2011-08-29,96,440,70.3202,61.7382,30977.6494,-3864.6233,-0.1248,10189.6207,4080325.0156,91.8125,score 92: strong 12-month trend (92),"market health fell to 44, cutting this sleeve to half, weakest first"
+AMBUJACEM,2,2011-04-11,2011-06-21,48,434,148.1981,124.4235,64394.3266,-10474.1399,-0.1627,10184.9272,4080325.0156,82.7500,score 83: strong 12-month trend (83),stop hit
+TITAN,2,2011-04-11,2011-12-15,166,26,1958.2062,1613.1103,50973.8173,-9100.0604,-0.1785,8939.2130,4080325.0156,86.1875,score 86: strong 12-month trend (86),stop hit
+DISHTV,2,2011-04-11,2011-08-29,96,858,68.9689,72.4275,59245.5826,2809.1420,0.0474,10197.0521,4080325.0156,84.6875,score 85: strong 12-month trend (85),"market health fell to 44, cutting this sleeve to half, weakest first"
+M&M,2,2011-04-11,2011-06-20,47,96,725.9752,619.2304,69776.3786,-10415.5306,-0.1493,10141.5579,4080325.0156,82.7500,score 83: strong 12-month trend (83),stop hit
+IOB,2,2011-04-11,2011-08-08,82,481,150.5504,129.1394,72500.7252,-10472.7286,-0.1444,10188.1972,4080325.0156,87.1875,score 87: strong 12-month trend (87),stop hit
+SHRIRAMFIN,2,2011-04-11,2011-05-04,14,79,799.2808,670.6891,63218.1632,-10312.2887,-0.1631,10130.6498,4080325.0156,88.3750,score 88: strong 12-month trend (88),stop hit
+ARVIND,3,2011-04-18,2011-09-05,96,1582,27.7264,29.8293,43915.2491,3202.2163,0.0729,10210.7972,4085272.9515,87.6250,score 88: strong 12-month trend (88),"market health fell to 38, cutting this sleeve to half, weakest first"
+SHRIRAMFIN,3,2011-04-18,2011-05-04,11,84,804.2063,683.0803,67633.5395,-10337.9176,-0.1529,10122.9679,4085272.9515,85.6875,score 86: strong 12-month trend (86),stop hit
+COROMANDEL,3,2011-04-18,2011-09-05,96,163,340.4401,302.1774,55557.6285,-6377.4042,-0.1148,10203.5243,4085272.9515,89.8125,score 90: strong 12-month trend (90),"market health fell to 38, cutting this sleeve to half, weakest first"
+OSWALGREEN,3,2011-04-18,2011-09-05,96,515,68.4684,63.7362,35303.0962,-2536.6054,-0.0719,10202.4212,4085272.9515,92.3750,score 92: strong 12-month trend (92),"market health fell to 38, cutting this sleeve to half, weakest first"
+JUBLFOOD,3,2011-04-18,2011-12-21,167,89,631.6310,731.6674,56281.9079,8745.3393,0.1554,10171.9296,4085272.9515,90.5625,score 91: strong 12-month trend (91),circuit breaker: portfolio fell 20% from its peak
+DISHTV,3,2011-04-18,2011-12-21,167,882,68.0680,60.4894,60107.2631,-6834.5167,-0.1137,10207.8696,4085272.9515,85.2500,score 85: strong 12-month trend (85),circuit breaker: portfolio fell 20% from its peak
+IOB,3,2011-04-18,2011-08-05,78,467,155.1550,133.2092,72543.4213,-10422.8812,-0.1437,10193.3364,4085272.9515,88.1250,score 88: strong 12-month trend (88),stop hit
+DABUR,3,2011-04-18,2011-09-05,96,788,103.6035,112.5305,81736.4973,6821.9159,0.0835,8375.5673,4085272.9515,83.3750,score 83: strong 12-month trend (83),"market health fell to 38, cutting this sleeve to half, weakest first"
+ARVIND,0,2011-04-25,2011-12-21,163,1558,28.7246,26.1952,44805.9888,-4059.7870,-0.0906,10286.8626,4115891.8447,85.7500,score 86: strong 12-month trend (86),circuit breaker: portfolio fell 20% from its peak
+BATAINDIA,0,2011-04-25,2011-12-21,163,130,419.8194,547.4477,54641.3257,16429.4417,0.3007,10288.9272,4115891.8447,82.4375,score 82: strong 12-month trend (82),circuit breaker: portfolio fell 20% from its peak
+AMBUJACEM,0,2011-04-25,2011-05-23,20,447,151.6515,128.4230,67868.7126,-10546.7957,-0.1554,10274.9767,4115891.8447,84.0625,score 84: strong 12-month trend (84),stop hit
+IOB,0,2011-04-25,2011-08-05,74,434,153.9538,130.1985,66895.2882,-10471.3690,-0.1565,10286.9113,4115891.8447,86.8750,score 87: strong 12-month trend (87),stop hit
+DABUR,0,2011-04-25,2011-09-12,97,776,102.9028,109.8177,79947.3926,5159.1425,0.0645,8225.2379,4115891.8447,84.8750,score 85: strong 12-month trend (85),"market health fell to 39, cutting this sleeve to half, weakest first"
+M&M,0,2011-04-25,2011-05-31,26,90,767.4667,653.0131,69154.0206,-10467.4147,-0.1514,10279.7280,4115891.8447,83.8125,score 84: strong 12-month trend (84),stop hit
+COROMANDEL,0,2011-04-25,2011-09-12,97,143,320.3200,301.7742,45860.1500,-2774.8035,-0.0605,10281.9658,4115891.8447,89.1250,score 89: strong 12-month trend (89),"market health fell to 39, cutting this sleeve to half, weakest first"
+OSWALGREEN,0,2011-04-25,2011-09-12,97,519,69.2192,72.9270,35967.3969,1818.8490,0.0506,10282.8060,4115891.8447,92.2500,score 92: strong 12-month trend (92),"market health fell to 39, cutting this sleeve to half, weakest first"
+ITC,2,2011-05-09,2011-12-21,153,452,177.3054,198.3416,80237.1939,9296.5961,0.1159,9968.6493,4011484.6075,84.8750,score 85: strong 12-month trend (85),circuit breaker: portfolio fell 20% from its peak
+ORCHPHARMA,2,2011-05-09,2011-06-20,30,176,311.5612,254.6813,54899.8911,-10146.0814,-0.1848,10019.4256,4011484.6075,86.6875,score 87: strong 12-month trend (87),stop hit
+COROMANDEL,2,2011-05-09,2011-08-29,79,131,320.3200,312.3558,42011.7458,-1159.1817,-0.0276,10005.3694,4011484.6075,92.1875,score 92: strong 12-month trend (92),"market health fell to 44, cutting this sleeve to half, weakest first"
+ORCHPHARMA,3,2011-05-16,2011-06-20,25,188,310.3100,256.3784,58407.5512,-10282.0215,-0.1760,10070.1303,4041881.8464,86.6875,score 87: strong 12-month trend (87),stop hit
+NESTLEIND,0,2011-05-23,2011-12-21,143,15,4079.1251,4147.6492,61259.5301,867.0658,0.0142,9926.7560,4025485.7062,91.2500,score 91: strong 12-month trend (91),circuit breaker: portfolio fell 20% from its peak
+ARVIND,1,2011-05-30,2011-08-19,58,1544,29.9260,23.2274,46260.6517,-10458.3673,-0.2261,10349.0665,4140376.7553,88.5625,score 89: strong 12-month trend (89),stop hit
+JUBLFOOD,1,2011-05-30,2011-12-21,138,43,832.1313,731.6675,35824.1321,-4418.6688,-0.1233,10214.2353,4140376.7553,96.7500,score 97: strong 12-month trend (97),circuit breaker: portfolio fell 20% from its peak
+BATAINDIA,3,2011-06-13,2011-12-21,128,138,520.1196,543.2062,71861.7293,2999.3534,0.0417,10455.7899,4208491.8577,93.7500,score 94: strong 12-month trend (94),circuit breaker: portfolio fell 20% from its peak
+TITAN,0,2011-06-20,2011-08-19,43,30,2287.2600,1944.0766,68699.2757,-10461.0810,-0.1523,10270.5063,4174592.9696,90.0000,score 90: strong 12-month trend (90),stop hit
+IGL,0,2011-06-20,2011-12-21,123,200,370.2199,374.3303,74131.8915,632.9070,0.0085,10419.3121,4174592.9696,91.2500,score 91: strong 12-month trend (91),circuit breaker: portfolio fell 20% from its peak
+DISHTV,0,2011-06-20,2011-09-12,57,704,82.0820,75.9240,57854.3431,-4482.8995,-0.0775,10427.6336,4174592.9696,90.8750,score 91: strong 12-month trend (91),"market health fell to 39, cutting this sleeve to half, weakest first"
+BATAINDIA,1,2011-06-27,2011-12-21,118,107,530.0295,543.2063,56780.4980,1258.6757,0.0222,10354.3758,4149189.8176,92.3075,score 92: strong 12-month trend (92),circuit breaker: portfolio fell 20% from its peak
+IGL,1,2011-06-27,2011-12-21,118,185,371.3710,374.3302,68785.2113,370.4326,0.0054,10324.0781,4149189.8176,91.5474,score 92: strong 12-month trend (92),circuit breaker: portfolio fell 20% from its peak
+ASIANPAINT,2,2011-07-04,2011-08-29,39,15,3344.4911,3262.5344,50226.9348,-1363.2881,-0.0271,6230.8677,4301273.2547,91.0000,score 91: strong 12-month trend (91),"market health fell to 44, cutting this sleeve to half, weakest first"
+BATAINDIA,2,2011-07-04,2011-08-29,39,96,615.6150,729.1701,59169.2146,10734.8951,0.1814,10706.5042,4301273.2547,95.7500,score 96: strong 12-month trend (96),"grew to 8.3% of our money, above the 8% limit for one stock"
+NESTLEIND,2,2011-07-04,2011-12-21,113,19,4314.3100,4147.6477,82069.2239,-3369.2715,-0.0411,9844.9890,4301273.2547,94.8125,score 95: strong 12-month trend (95),circuit breaker: portfolio fell 20% from its peak
+IGL,3,2011-07-11,2011-08-08,20,207,391.3410,419.8061,81103.7681,5682.3393,0.0701,10705.6166,4296071.8157,91.6875,score 92: strong 12-month trend (92),"grew to 8.2% of our money, above the 8% limit for one stock"
+NESTLEIND,3,2011-07-11,2011-12-21,108,5,4264.2600,4147.6492,21346.6170,-653.4850,-0.0306,2930.0542,4296071.8157,88.1250,score 88: strong 12-month trend (88),circuit breaker: portfolio fell 20% from its peak
+SUNPHARMA,3,2011-08-08,2011-10-31,54,148,490.4900,512.1372,72678.7168,3015.3540,0.0415,10245.1630,4106605.3621,92.3750,score 92: strong 12-month trend (92),"market health fell to 41, cutting this sleeve to half, weakest first"
+TTKPRESTIG,3,2011-08-08,2011-12-21,88,17,2570.6180,2632.3646,43752.3969,927.7774,0.0212,9746.5425,4106605.3621,87.7500,score 88: strong 12-month trend (88),circuit breaker: portfolio fell 20% from its peak
+INDUSINDBK,3,2011-08-08,2011-09-05,17,255,255.3551,245.1047,65192.8707,-2779.6098,-0.0426,10254.8314,4106605.3621,86.5000,score 86: strong 12-month trend (86),"market health fell to 38, cutting this sleeve to half, weakest first"
+TTKPRESTIG,0,2011-08-16,2011-10-05,34,13,3103.1001,2359.2636,40388.2019,-9773.1924,-0.2420,9898.0215,4155448.9050,92.9375,score 93: strong 12-month trend (93),stop hit
+SUNPHARMA,2,2011-08-29,2011-12-21,74,104,465.4650,509.6721,48465.8404,4461.4700,0.0921,8112.7068,4043193.3745,90.2500,score 90: strong 12-month trend (90),circuit breaker: portfolio fell 20% from its peak
+GFLLIMITED,0,2011-09-12,2011-11-23,47,618,50.1570,38.3021,31033.8453,-7411.2882,-0.2388,7203.2546,4198518.4464,90.0625,score 90: strong 12-month trend (90),stop hit
+IGL,3,2011-10-03,2011-12-12,44,57,428.3279,361.6784,24443.6810,-3872.9965,-0.1584,3804.8367,4062401.7621,96.2462,score 96: strong 12-month trend (96),stop hit
+M&M,0,2011-10-10,2011-12-13,41,14,792.7920,675.4282,11112.2671,-1689.6817,-0.1521,1626.4302,4027341.0246,89.6250,score 90: strong 12-month trend (90),stop hit
+PETRONET,0,2011-10-10,2011-12-21,47,266,153.1029,162.5373,40773.7415,2392.7242,0.0587,10036.4590,4027341.0246,91.6875,score 92: strong 12-month trend (92),circuit breaker: portfolio fell 20% from its peak
+ACC,3,2011-10-31,2011-12-20,33,13,1217.4162,1084.1309,15845.2023,-1789.7220,-0.1130,1709.3567,4121376.1207,93.2500,score 93: strong 12-month trend (93),stop hit
+GFLLIMITED,3,2011-10-31,2011-11-23,15,878,50.1523,38.1947,44085.9968,-10609.4424,-0.2407,10296.9252,4121376.1207,94.8125,score 95: strong 12-month trend (95),stop hit
+ACC,0,2011-11-08,2011-12-21,29,49,1225.2240,1110.8883,60107.2631,-5753.8071,-0.0957,7184.3268,4125877.1960,94.1781,score 94: strong 12-month trend (94),circuit breaker: portfolio fell 20% from its peak
+ULTRACEMCO,3,2011-11-28,2011-12-21,16,60,1154.2531,1118.8802,69337.4186,-2297.8535,-0.0331,9743.9877,3930868.7843,89.6875,score 90: strong 12-month trend (90),circuit breaker: portfolio fell 20% from its peak
+GRASIM,0,2011-12-05,2011-12-21,11,26,1893.1457,1827.1258,49280.2339,-1847.8445,-0.0375,7520.7589,4001326.3900,93.0000,score 93: strong 12-month trend (93),circuit breaker: portfolio fell 20% from its peak
+HINDUNILVR,1,2011-12-12,2011-12-21,7,69,386.5361,401.5981,26702.6632,955.2569,0.0358,2992.4498,3918506.2462,92.8125,score 93: strong 12-month trend (93),circuit breaker: portfolio fell 20% from its peak
+HINDUNILVR,2,2011-12-19,2011-12-21,2,125,393.8935,401.5980,49295.1514,828.9212,0.0168,5803.6128,3845241.5661,93.0606,score 93: strong 12-month trend (93),circuit breaker: portfolio fell 20% from its peak
+JUBLFOOD,1,2012-04-02,2013-04-01,245,37,1081.0800,1244.7039,40047.4562,5935.2122,0.1482,9351.6888,3830763.7102,83.3731,score 83: strong 12-month trend (83),"market health fell to 45, cutting this sleeve to half, weakest first"
+BOSCHLTD,1,2012-04-02,2013-04-01,245,34,2027.2752,2276.3584,69009.2012,8283.0941,0.1200,9547.0873,3830763.7102,85.6850,score 86: strong 12-month trend (86),"market health fell to 45, cutting this sleeve to half, weakest first"
+TITAN,1,2012-04-02,2013-04-01,245,169,235.5353,254.2342,39852.7315,3044.6694,0.0764,9557.3161,3830763.7102,84.2286,score 84: strong 12-month trend (84),"market health fell to 45, cutting this sleeve to half, weakest first"
+GODREJCP,1,2012-04-02,2013-06-24,302,92,479.2287,806.7332,44141.3952,29977.4626,0.6791,9485.3667,3830763.7102,92.6149,score 93: strong 12-month trend (93),"market health fell to 48, cutting this sleeve to half, weakest first"
+WOCKPHARMA,1,2012-04-02,2012-08-21,96,77,558.1745,1206.3940,43030.4705,49741.8980,1.1560,9520.7716,3830763.7102,86.1080,score 86: strong 12-month trend (86),"grew to 8.3% of our money, above the 8% limit for one stock"
+ULTRACEMCO,1,2012-04-02,2012-05-28,37,44,1487.4860,1382.3662,65527.0990,-4789.6859,-0.0731,9572.3839,3830763.7102,95.9950,score 96: strong 12-month trend (96),"market health fell to 49, cutting this sleeve to half, weakest first"
+ITC,1,2012-04-02,2012-04-30,18,349,219.1859,238.5641,76586.7085,6562.1953,0.0857,9144.7719,3830763.7102,89.9862,score 90: strong 12-month trend (90),"grew to 8.0% of our money, above the 8% limit for one stock"
+INDUSINDBK,1,2012-04-02,2013-06-24,302,141,322.5222,467.8565,45529.6300,20346.0952,0.4469,9539.7754,3830763.7102,85.2874,score 85: strong 12-month trend (85),"market health fell to 48, cutting this sleeve to half, weakest first"
+STAR,1,2012-04-02,2013-04-01,245,94,471.2964,817.6015,44354.4618,32396.7504,0.7304,9574.1372,3830763.7102,94.0568,score 94: strong 12-month trend (94),"market health fell to 45, cutting this sleeve to half, weakest first"
+WOCKPHARMA,2,2012-04-09,2013-07-01,304,78,598.8680,930.1206,46767.1685,25683.3717,0.5492,9555.3236,3852795.5409,92.6875,score 93: strong 12-month trend (93),"score fell to 41, below 50: weak 12-month trend (41)"
+ITC,2,2012-04-09,2013-05-06,264,354,217.4509,323.7699,77069.0247,37403.0222,0.4853,8581.2701,3852795.5409,90.3750,score 90: strong 12-month trend (90),"grew to 8.1% of our money, above the 8% limit for one stock"
+ASIANPAINT,2,2012-04-09,2013-07-01,304,19,3323.2699,4686.4139,63217.1035,25708.7887,0.4067,9317.8987,3852795.5409,83.1250,score 83: strong 12-month trend (83),"market health fell to 40, cutting this sleeve to half, weakest first"
+GODREJCP,2,2012-04-09,2013-04-08,247,89,494.1937,794.1411,44035.4650,26546.1688,0.6028,9531.4129,3852795.5409,91.8125,score 92: strong 12-month trend (92),"market health fell to 43, cutting this sleeve to half, weakest first"
+MRF,2,2012-04-09,2013-04-08,247,4,10611.6010,11813.2350,42496.8051,4683.5143,0.1102,8175.7976,3852795.5409,88.6875,score 89: strong 12-month trend (89),"market health fell to 43, cutting this sleeve to half, weakest first"
+ULTRACEMCO,2,2012-04-09,2013-04-08,247,44,1511.4599,1776.5877,66583.2032,11481.9620,0.1724,9500.8420,3852795.5409,95.5625,score 96: strong 12-month trend (96),"market health fell to 43, cutting this sleeve to half, weakest first"
+TITAN,2,2012-04-09,2013-04-08,247,161,245.9957,247.1357,39652.3433,71.6280,0.0018,9613.3260,3852795.5409,87.1875,score 87: strong 12-month trend (87),"market health fell to 43, cutting this sleeve to half, weakest first"
+STAR,2,2012-04-09,2013-04-08,247,69,561.9249,793.0733,38818.8564,15822.8322,0.4076,9593.5763,3852795.5409,95.3125,score 95: strong 12-month trend (95),"market health fell to 43, cutting this sleeve to half, weakest first"
+INDUSINDBK,2,2012-04-09,2013-04-08,247,156,329.7294,402.7615,51498.8630,11243.1478,0.2183,9616.1753,3852795.5409,86.4375,score 86: strong 12-month trend (86),"market health fell to 43, cutting this sleeve to half, weakest first"
+WOCKPHARMA,3,2012-04-16,2012-10-29,133,73,573.6768,1378.5122,41928.1332,58575.2642,1.3970,9516.9776,3852620.0008,90.0625,score 90: strong 12-month trend (90),"grew to 8.1% of our money, above the 8% limit for one stock"
+KOTAKBANK,3,2012-04-16,2013-07-08,304,99,579.6290,697.6981,57451.4120,11525.4473,0.2006,9578.2711,3852620.0008,89.5000,score 90: strong 12-month trend (90),"market health fell to 37, cutting this sleeve to half, weakest first"
+TITAN,3,2012-04-16,2013-03-18,229,143,239.2390,242.5544,34251.7996,373.9033,0.0109,8734.2719,3852620.0008,87.0625,score 87: strong 12-month trend (87),"market health fell to 49, cutting this sleeve to half, weakest first"
+MRF,3,2012-04-16,2013-07-08,304,4,10671.6610,12237.6744,42737.3304,6138.9855,0.1436,8932.3789,3852620.0008,87.5625,score 88: strong 12-month trend (88),"market health fell to 37, cutting this sleeve to half, weakest first"
+STAR,3,2012-04-16,2013-03-18,229,69,585.2120,823.2076,40427.5755,16291.2250,0.4030,9613.6552,3852620.0008,96.8750,score 97: strong 12-month trend (97),"market health fell to 49, cutting this sleeve to half, weakest first"
+ULTRACEMCO,3,2012-04-16,2012-10-01,116,47,1484.5831,1985.1993,69858.2563,23325.7171,0.3339,9601.3041,3852620.0008,89.5625,score 90: strong 12-month trend (90),"grew to 8.3% of our money, above the 8% limit for one stock"
+GODREJCP,3,2012-04-16,2013-03-18,229,95,490.5401,774.9659,46656.6412,26865.1433,0.5758,9567.5537,3852620.0008,90.2500,score 90: strong 12-month trend (90),"market health fell to 49, cutting this sleeve to half, weakest first"
+ITC,3,2012-04-16,2013-07-08,304,339,227.2343,339.9904,77123.8890,37989.6912,0.4926,9048.2428,3852620.0008,92.2500,score 92: strong 12-month trend (92),"market health fell to 37, cutting this sleeve to half, weakest first"
+LUPIN,3,2012-04-16,2014-06-09,529,118,563.5130,967.3083,66573.4855,47426.8772,0.7124,9605.0964,3852620.0008,90.5625,score 91: strong 12-month trend (91),"score fell to 42, below 50: weak 12-month trend (42)"
+WOCKPHARMA,0,2012-04-23,2013-07-15,304,70,646.8512,884.0748,45333.3508,16464.0885,0.3632,9704.3858,3902545.0284,94.3750,score 94: strong 12-month trend (94),"score fell to 41, below 50: weak 12-month trend (41)"
+LUPIN,0,2012-04-23,2013-05-20,264,120,553.3027,812.7021,66475.1694,30924.3146,0.4652,9736.4688,3902545.0284,90.3750,score 90: strong 12-month trend (90),"grew to 8.2% of our money, above the 8% limit for one stock"
+ITC,0,2012-04-23,2014-05-19,509,279,236.6321,358.7237,66098.7430,33857.7438,0.5122,7047.6419,3902545.0284,95.3750,score 95: strong 12-month trend (95),"score fell to 45, below 50: weak 12-month trend (45)"
+BOSCHLTD,0,2012-04-23,2013-03-25,229,29,2182.1800,2222.3808,63358.3629,1000.2201,0.0158,9504.3741,3902545.0284,88.8125,score 89: strong 12-month trend (89),"market health fell to 45, cutting this sleeve to half, weakest first"
+KOTAKBANK,0,2012-04-23,2014-07-14,549,43,596.5460,863.6386,25681.9351,11392.4004,0.4436,3990.5791,3902545.0284,88.0000,score 88: strong 12-month trend (88),"score fell to 37, below 50: weak 12-month trend (37)"
+GODREJCP,0,2012-04-23,2013-07-15,304,85,537.5370,862.5811,45744.8983,27474.8357,0.6006,9667.9267,3902545.0284,92.6250,score 93: strong 12-month trend (93),"market health fell to 39, cutting this sleeve to half, weakest first"
+STAR,0,2012-04-23,2013-03-25,229,74,614.5193,804.3327,45528.4249,13906.8473,0.3055,9699.9768,3902545.0284,95.4375,score 95: strong 12-month trend (95),"market health fell to 45, cutting this sleeve to half, weakest first"
+ULTRACEMCO,0,2012-04-23,2013-07-15,304,49,1454.4530,1945.0029,71352.8213,23829.8495,0.3340,9607.5749,3902545.0284,88.6875,score 89: strong 12-month trend (89),"market health fell to 39, cutting this sleeve to half, weakest first"
+MRF,0,2012-04-23,2013-03-25,229,4,11221.5101,11762.2300,44939.3384,2037.1729,0.0453,8074.8531,3902545.0284,92.5625,score 93: strong 12-month trend (93),"market health fell to 45, cutting this sleeve to half, weakest first"
+ASIANPAINT,1,2012-04-30,2013-06-24,284,18,3529.5261,4598.9150,63606.9067,19064.0866,0.2997,7496.2759,3887146.1309,90.0625,score 90: strong 12-month trend (90),"market health fell to 48, cutting this sleeve to half, weakest first"
+HINDUNILVR,3,2012-05-14,2013-03-18,210,24,434.3840,469.4377,10437.5941,793.6232,0.0760,950.4051,3852913.5340,94.9369,score 95: strong 12-month trend (95),"market health fell to 49, cutting this sleeve to half, weakest first"
+HINDUNILVR,0,2012-05-21,2013-03-25,210,41,431.6312,477.8462,17717.8931,1829.8781,0.1033,1617.9284,3878162.5292,94.0625,score 94: strong 12-month trend (94),"market health fell to 45, cutting this sleeve to half, weakest first"
+ITC,1,2012-05-28,2013-06-24,265,226,224.5836,319.2143,50816.1625,21227.8286,0.4177,7889.2227,3892677.3423,93.6250,score 94: strong 12-month trend (94),"market health fell to 48, cutting this sleeve to half, weakest first"
+KOTAKBANK,2,2012-06-04,2013-07-01,265,96,538.9384,722.9995,51799.5207,17512.8230,0.3381,9716.6727,3913011.3223,90.0625,score 90: strong 12-month trend (90),"market health fell to 40, cutting this sleeve to half, weakest first"
+LUPIN,2,2012-06-04,2013-04-08,208,112,528.7782,621.9868,59293.4859,10273.1653,0.1733,9738.5201,3913011.3223,88.1250,score 88: strong 12-month trend (88),"market health fell to 43, cutting this sleeve to half, weakest first"
+BOSCHLTD,2,2012-06-04,2013-04-08,208,35,2179.6775,2191.8314,76379.2982,231.6162,0.0030,7857.4546,3913011.3223,93.2500,score 93: strong 12-month trend (93),"market health fell to 43, cutting this sleeve to half, weakest first"
+BATAINDIA,2,2012-06-04,2012-11-19,112,70,850.8500,868.1812,59630.2213,1055.8147,0.0177,9773.2977,3913011.3223,88.5625,score 89: strong 12-month trend (89),"score fell to 42, below 50: weak 12-month trend (42)"
+APOLLOHOSP,2,2012-06-04,2012-12-17,131,83,638.9883,817.3194,53099.0063,14644.5329,0.2758,9701.0054,3913011.3223,90.3125,score 90: strong 12-month trend (90),"score fell to 44, below 50: weak 12-month trend (44)"
+HINDUNILVR,2,2012-06-04,2013-04-08,208,187,417.8174,485.9454,78224.6269,12529.2941,0.1602,7568.7287,3913011.3223,95.5625,score 96: strong 12-month trend (96),"market health fell to 43, cutting this sleeve to half, weakest first"
+GRAVITA,3,2012-06-11,2012-09-04,59,227,183.5334,140.3579,41711.5416,-9906.9602,-0.2375,9872.9463,3960131.5453,89.8125,score 90: strong 12-month trend (90),stop hit
+COLPAL,3,2012-06-11,2013-03-18,190,59,1151.1500,1327.5551,67998.4961,10222.3985,0.1503,9872.6031,3960131.5453,86.8750,score 87: strong 12-month trend (87),"market health fell to 49, cutting this sleeve to half, weakest first"
+GLENMARK,3,2012-06-11,2014-06-09,490,124,369.1187,567.3224,45825.0734,24426.3248,0.5330,9835.4598,3960131.5453,87.1875,score 87: strong 12-month trend (87),"score fell to 39, below 50: weak 12-month trend (39)"
+BOSCHLTD,3,2012-06-11,2013-03-18,190,35,2224.7225,2176.0717,77957.7452,-1897.8456,-0.0243,6513.8581,3960131.5453,95.1250,score 95: strong 12-month trend (95),"market health fell to 49, cutting this sleeve to half, weakest first"
+APOLLOHOSP,3,2012-06-11,2012-12-24,131,76,667.6670,802.8405,50802.9442,10126.0330,0.1993,9844.0626,3960131.5453,93.0000,score 93: strong 12-month trend (93),"score fell to 48, below 50: weak 12-month trend (48)"
+BPCL,0,2012-06-18,2012-10-08,76,93,750.4997,727.2672,69879.3507,-2337.2673,-0.0334,9816.6710,3958193.8549,90.8750,score 91: strong 12-month trend (91),"score fell to 49.8, below 50: weak 12-month trend (50)"
+APOLLOHOSP,0,2012-06-18,2012-12-31,130,80,640.6900,794.5449,51316.0638,12157.9848,0.2369,9855.6022,3958193.8549,90.1250,score 90: strong 12-month trend (90),"score fell to 49.5, below 50: weak 12-month trend (50)"
+COLPAL,0,2012-06-18,2013-03-25,190,61,1156.2051,1342.1597,70612.2570,11150.9526,0.1579,9866.8127,3958193.8549,89.5000,score 90: strong 12-month trend (90),"market health fell to 45, cutting this sleeve to half, weakest first"
+GRAVITA,0,2012-06-18,2012-10-08,76,210,174.1740,170.6441,36619.9712,-845.4903,-0.0231,9866.5023,3958193.8549,87.9375,score 88: strong 12-month trend (88),"score fell to 45, below 50: weak 12-month trend (45)"
+DIVISLAB,0,2012-06-18,2013-03-25,190,80,934.7838,1015.7903,74871.5035,6283.8136,0.0839,9809.6130,3958193.8549,90.6875,score 91: strong 12-month trend (91),"market health fell to 45, cutting this sleeve to half, weakest first"
+HDFCBANK,1,2012-06-25,2013-04-01,188,146,545.9454,628.9516,79802.6778,11905.3934,0.1492,9962.5865,3985630.1501,87.3125,score 87: strong 12-month trend (87),"market health fell to 45, cutting this sleeve to half, weakest first"
+GRAVITA,1,2012-06-25,2012-10-15,76,234,172.1720,170.0418,40336.0865,-611.1724,-0.0152,9959.8841,3985630.1501,87.6875,score 88: strong 12-month trend (88),"score fell to 45, below 50: weak 12-month trend (45)"
+HINDUNILVR,1,2012-06-25,2013-04-01,188,173,460.4600,480.7868,79754.1683,3312.0666,0.0415,8711.4142,3985630.1501,95.7500,score 96: strong 12-month trend (96),"market health fell to 45, cutting this sleeve to half, weakest first"
+KOTAKBANK,1,2012-06-25,2013-06-24,245,125,588.2877,724.9994,73623.2801,16884.0327,0.2293,9957.9349,3985630.1501,91.1250,score 91: strong 12-month trend (91),"market health fell to 48, cutting this sleeve to half, weakest first"
+BPCL,1,2012-06-25,2012-09-17,58,104,760.7600,719.5670,79212.9848,-4479.2485,-0.0565,9882.7507,3985630.1501,91.0625,score 91: strong 12-month trend (91),"score fell to 49.7, below 50: weak 12-month trend (50)"
+DIVISLAB,1,2012-06-25,2013-04-01,188,76,964.5636,999.8174,73393.8767,2489.8198,0.0339,9917.5553,3985630.1501,90.1875,score 90: strong 12-month trend (90),"market health fell to 45, cutting this sleeve to half, weakest first"
+ULTRACEMCO,1,2012-08-21,2013-04-01,149,49,1746.0943,1858.1899,85660.2148,5273.0317,0.0616,7229.9306,4288586.9749,98.6250,score 99: strong 12-month trend (99),"market health fell to 45, cutting this sleeve to half, weakest first"
+GRASIM,1,2012-09-17,2012-10-05,12,36,2409.5353,2217.9669,86846.2693,-7105.8938,-0.0818,6843.0904,4385945.1152,91.9375,score 92: strong 12-month trend (92),stop hit
+IPCALAB,3,2012-10-01,2014-06-09,413,121,485.2347,822.2274,58783.1214,40579.5799,0.6903,11224.3582,4491579.8216,92.6250,score 93: strong 12-month trend (93),"score fell to 46, below 50: weak 12-month trend (46)"
+ZEEL,3,2012-10-01,2013-07-08,188,334,195.5454,236.0137,65389.7010,13333.5051,0.2039,11196.0073,4491579.8216,87.1250,score 87: strong 12-month trend (87),"market health fell to 37, cutting this sleeve to half, weakest first"
+ZEEL,0,2012-10-08,2013-03-25,114,301,202.0018,208.7411,60874.7400,1867.5401,0.0307,11192.8882,4489429.1700,86.9375,score 87: strong 12-month trend (87),"market health fell to 45, cutting this sleeve to half, weakest first"
+SOBHA,0,2012-10-08,2013-01-28,74,191,390.0897,420.6289,74595.6053,5637.5758,0.0756,11195.7521,4489429.1700,88.4375,score 88: strong 12-month trend (88),"not enough data, or no longer in the top 200"
+WOCKPHARMA,1,2012-10-15,2013-05-24,148,45,1314.9259,1063.7448,59241.9271,-11446.6715,-0.1932,11320.5127,4542625.3108,95.9369,score 96: strong 12-month trend (96),stop hit
+TATACONSUM,1,2012-10-15,2013-02-25,89,418,162.0619,134.9019,67822.3088,-11515.4288,-0.1698,11353.3275,4542625.3108,91.7362,score 92: strong 12-month trend (92),stop hit
+ULTRACEMCO,3,2012-10-29,2013-02-01,65,36,2042.0400,1721.9290,73600.7303,-11699.1938,-0.1590,11456.2764,4593161.3312,97.7500,score 98: strong 12-month trend (98),stop hit
+ONELIFECAP,2,2012-11-19,2013-02-26,69,63,791.6909,609.7431,49935.7519,-11585.3895,-0.2320,11427.0188,4612302.7766,91.8750,score 92: strong 12-month trend (92),stop hit
+HCLTECH,2,2012-12-17,2013-07-01,134,151,628.1275,783.4630,94959.8747,23196.7069,0.2443,11290.2603,4770996.1196,89.6250,score 90: strong 12-month trend (90),"market health fell to 40, cutting this sleeve to half, weakest first"
+M&M,3,2012-12-24,2013-03-18,59,101,946.9460,918.9802,95755.1113,-3057.9991,-0.0319,10159.1510,4802280.6316,91.0000,score 91: strong 12-month trend (91),"market health fell to 49, cutting this sleeve to half, weakest first"
+HCLTECH,0,2012-12-31,2013-07-15,135,153,626.5259,864.4310,95972.2894,36124.8545,0.3764,11195.9938,4799877.0589,90.1250,score 90: strong 12-month trend (90),"market health fell to 39, cutting this sleeve to half, weakest first"
+DEN,0,2013-01-28,2013-02-28,23,280,233.9337,191.3172,65579.2119,-12089.5684,-0.1844,11947.1088,4780420.4293,92.5625,score 93: strong 12-month trend (93),stop hit
+PIDILITIND,3,2013-02-18,2013-09-30,152,260,261.2110,254.2050,67995.4927,-1994.3499,-0.0293,11808.8343,4738136.3838,94.6250,score 95: strong 12-month trend (95),"market health fell to 39, cutting this sleeve to half, weakest first"
+TECHM,1,2013-03-04,2013-04-18,31,138,555.0545,471.2702,76688.4734,-11744.2536,-0.1531,11571.2326,4658723.2908,97.2500,score 97: strong 12-month trend (97),stop hit
+TECHM,2,2013-03-11,2013-04-12,22,124,560.0345,476.5762,69526.7304,-10516.1919,-0.1513,10379.2738,4789901.2223,98.1187,score 98: strong 12-month trend (98),stop hit
+RAMCOCEM,3,2013-03-18,2013-06-03,50,164,261.2610,217.9179,42897.6806,-7219.8219,-0.1683,7008.4103,4758815.6568,95.3750,score 95: strong 12-month trend (95),stop hit
+HCLTECH,1,2013-04-01,2013-04-26,17,86,795.8450,710.2714,68523.9425,-7527.5719,-0.1099,7305.9463,4755988.2406,95.6250,score 96: strong 12-month trend (96),stop hit
+BERGEPAINT,2,2013-04-08,2013-07-01,57,60,195.6455,228.7710,11752.6657,1935.7549,0.1647,2386.4858,4665607.3539,96.2500,score 96: strong 12-month trend (96),"market health fell to 40, cutting this sleeve to half, weakest first"
+LUPIN,1,2013-04-29,2014-05-26,264,136,692.6920,930.4833,94317.9729,32072.8795,0.3401,11371.8922,4726989.4379,88.0000,score 88: strong 12-month trend (88),"score fell to 41, below 50: weak 12-month trend (41)"
+BERGEPAINT,1,2013-04-29,2014-03-03,210,465,192.1920,211.8546,89475.3968,8911.1971,0.0996,11804.6989,4726989.4379,91.7500,score 92: strong 12-month trend (92),"not enough data, or no longer in the top 200"
+PIDILITIND,1,2013-04-29,2013-09-16,96,300,251.9517,242.3522,75675.2598,-3068.6342,-0.0406,11790.3972,4726989.4379,89.9375,score 90: strong 12-month trend (90),"market health fell to 28, cutting this sleeve to half, weakest first"
+DABUR,1,2013-04-29,2013-07-22,59,580,145.1450,166.0165,84284.0607,11882.0044,0.1410,11815.9420,4726989.4379,86.8125,score 87: strong 12-month trend (87),"market health fell to 39, cutting this sleeve to half, weakest first"
+EICHERMOT,1,2013-04-29,2014-05-26,264,24,2884.0311,7382.8871,69298.9336,107682.9400,1.5539,11718.4808,4726989.4379,85.0625,score 85: strong 12-month trend (85),"grew to 8.1% of our money, above the 8% limit for one stock"
+CONCOR,1,2013-04-29,2013-06-24,39,47,1431.8054,1314.6842,67374.7608,-5672.3041,-0.0842,11680.1477,4726989.4379,85.5625,score 86: strong 12-month trend (86),"market health fell to 48, cutting this sleeve to half, weakest first"
+SUNPHARMA,1,2013-04-29,2013-06-24,39,97,964.9640,947.0522,93712.6510,-1967.4895,-0.0210,11580.2572,4726989.4379,87.6250,score 88: strong 12-month trend (88),"market health fell to 48, cutting this sleeve to half, weakest first"
+PVRINOX,1,2013-04-29,2013-06-24,39,177,324.9531,318.8595,57584.9903,-1229.0073,-0.0213,11817.3672,4726989.4379,91.3125,score 91: strong 12-month trend (91),"not enough data, or no longer in the top 200"
+UNITDSPR,1,2013-04-29,2014-03-31,229,30,2048.0461,2677.8604,61514.3377,18714.5342,0.3042,11691.9646,4726989.4379,93.3125,score 93: strong 12-month trend (93),"score fell to 49, below 50: weak 12-month trend (49)"
+PIDILITIND,2,2013-05-06,2013-09-23,97,377,249.2490,252.0362,94078.4498,817.0166,0.0087,12022.8686,4812463.2972,87.7500,score 88: strong 12-month trend (88),"market health fell to 33, cutting this sleeve to half, weakest first"
+PVRINOX,2,2013-05-06,2013-07-01,40,190,334.1925,318.5652,63571.9773,-3130.9792,-0.0493,12029.3883,4812463.2972,88.2500,score 88: strong 12-month trend (88),"not enough data, or no longer in the top 200"
+LUPIN,2,2013-05-06,2014-06-30,285,136,702.7020,1057.3669,95680.9494,47948.1729,0.5011,11290.7297,4812463.2972,89.1250,score 89: strong 12-month trend (89),"score fell to 47, below 50: weak 12-month trend (47)"
+UNITDSPR,2,2013-05-06,2013-07-01,40,27,2274.2720,2197.7997,61478.2562,-2222.8254,-0.0362,11756.4106,4812463.2972,96.3750,score 96: strong 12-month trend (96),"market health fell to 40, cutting this sleeve to half, weakest first"
+CASTROLIND,2,2013-05-06,2013-10-21,115,293,327.6774,312.5108,96123.4676,-4676.3983,-0.0486,10313.9860,4812463.2972,88.3750,score 88: strong 12-month trend (88),"score fell to 42, below 50: weak 12-month trend (42)"
+SUNPHARMA,2,2013-05-06,2013-07-01,40,94,993.2923,1010.5386,93480.3425,1388.1405,0.0148,11935.4909,4812463.2972,86.1250,score 86: strong 12-month trend (86),"market health fell to 40, cutting this sleeve to half, weakest first"
+IPCALAB,2,2013-05-06,2014-06-02,265,162,550.5500,794.0055,89295.0037,39176.8479,0.4387,11975.1104,4812463.2972,85.5000,score 86: strong 12-month trend (86),"score fell to 44, below 50: weak 12-month trend (44)"
+M&MFIN,2,2013-05-06,2014-02-10,192,376,141.9879,160.5450,53450.8545,6827.8335,0.1277,12025.9575,4812463.2972,86.7500,score 87: strong 12-month trend (87),"score fell to 45, below 50: weak 12-month trend (45)"
+EICHERMOT,2,2013-05-06,2014-10-20,358,15,3123.1200,11700.7754,46902.4262,128403.5284,2.7377,6879.4148,4812463.2972,84.2500,score 84: strong 12-month trend (84),"market health fell to 44, cutting this sleeve to half, weakest first"
+DABUR,2,2013-05-06,2013-07-01,40,523,158.5084,156.9748,82998.3060,-1009.2780,-0.0122,12019.3192,4812463.2972,90.9375,score 91: strong 12-month trend (91),"market health fell to 40, cutting this sleeve to half, weakest first"
+DABUR,3,2013-05-13,2013-07-08,40,533,161.2611,156.7738,86054.2297,-2604.0706,-0.0303,12245.5072,4899834.7963,88.7962,score 89: strong 12-month trend (89),"market health fell to 37, cutting this sleeve to half, weakest first"
+BERGEPAINT,3,2013-05-13,2013-07-08,40,412,230.3802,234.2655,95029.3274,1364.3267,0.0144,12239.3091,4899834.7963,95.6806,score 96: strong 12-month trend (96),"market health fell to 37, cutting this sleeve to half, weakest first"
+M&MFIN,3,2013-05-13,2014-02-17,192,327,156.2386,151.4715,51150.6875,-1694.4831,-0.0331,12222.8223,4899834.7963,89.9256,score 90: strong 12-month trend (90),"score fell to 44, below 50: weak 12-month trend (44)"
+AJANTPHARM,3,2013-05-13,2014-12-22,394,52,922.9220,3579.2322,48048.9318,137854.4581,2.8690,12039.1612,4899834.7963,91.7494,score 92: strong 12-month trend (92),"market health fell to 43, cutting this sleeve to half, weakest first"
+PVRINOX,3,2013-05-13,2013-06-10,20,201,355.8168,321.7533,71604.0921,-7022.3707,-0.0981,12217.5709,4899834.7963,90.1225,score 90: strong 12-month trend (90),"not enough data, or no longer in the top 200"
+UNITDSPR,3,2013-05-13,2014-03-18,211,28,2347.3450,2478.3626,65803.7030,3494.8611,0.0531,11851.5650,4899834.7963,93.2462,score 93: strong 12-month trend (93),"score fell to 46, below 50: weak 12-month trend (46)"
+YESBANK,0,2013-05-20,2013-06-11,16,179,543.5430,473.7438,97409.7233,-12721.1614,-0.1306,12427.3067,4981734.5363,87.1250,score 87: strong 12-month trend (87),stop hit
+IPCALAB,0,2013-05-20,2014-05-19,245,136,585.5850,790.4858,79734.1245,27636.8179,0.3466,12434.7539,4981734.5363,90.2500,score 90: strong 12-month trend (90),"score fell to 46, below 50: weak 12-month trend (46)"
+ICICIBANK,0,2013-05-20,2013-06-20,23,71,1230.1789,1053.8240,87446.4149,-12726.1305,-0.1455,12443.5611,4981734.5363,84.7500,score 85: strong 12-month trend (85),stop hit
+BERGEPAINT,0,2013-05-20,2013-07-15,40,305,234.9347,236.4133,71740.1653,267.4955,0.0037,12445.2431,4981734.5363,86.0625,score 86: strong 12-month trend (86),"market health fell to 39, cutting this sleeve to half, weakest first"
+EICHERMOT,0,2013-05-20,2014-10-07,340,23,3444.4411,11953.2511,79316.2133,195299.7523,2.4623,12383.1686,4981734.5363,87.2500,score 87: strong 12-month trend (87),"market health fell to 44, cutting this sleeve to half, weakest first"
+UNITDSPR,0,2013-05-20,2013-08-28,70,29,2422.5701,2000.2553,70337.9548,-12414.3295,-0.1765,12240.1982,4981734.5363,96.3125,score 96: strong 12-month trend (96),stop hit
+PIDILITIND,0,2013-05-20,2013-08-19,63,327,283.9336,245.8126,92956.5478,-12682.8195,-0.1364,12430.3757,4981734.5363,85.4375,score 85: strong 12-month trend (85),stop hit
+AJANTPHARM,0,2013-05-20,2013-07-15,40,54,959.8589,1033.8150,51893.9279,3850.5672,0.0742,12263.6854,4981734.5363,91.3750,score 91: strong 12-month trend (91),"market health fell to 39, cutting this sleeve to half, weakest first"
+CONCOR,0,2013-05-20,2013-07-15,40,53,1462.7113,1417.0188,77615.7503,-2615.2678,-0.0337,12379.3916,4981734.5363,88.0625,score 88: strong 12-month trend (88),"market health fell to 39, cutting this sleeve to half, weakest first"
+AJANTPHARM,1,2013-05-27,2014-10-13,339,37,940.9400,2534.7607,34856.1200,58809.1333,1.6872,9632.8095,4859311.6165,90.0000,score 90: strong 12-month trend (90),"market health fell to 42, cutting this sleeve to half, weakest first"
+SHREECEM,3,2013-06-10,2013-08-07,42,16,4687.2827,3923.9427,75085.5745,-12391.2223,-0.1650,12077.6292,4836292.9380,88.5625,score 89: strong 12-month trend (89),stop hit
+CASTROLIND,3,2013-06-10,2013-07-08,20,288,335.3350,323.1764,96691.1555,-3736.5088,-0.0386,12053.6317,4836292.9380,88.5625,score 89: strong 12-month trend (89),"market health fell to 37, cutting this sleeve to half, weakest first"
+BYKE,0,2013-06-17,2014-08-11,284,370,256.0558,319.3215,94853.1427,23149.6351,0.2441,3439.2089,4741689.5844,96.3750,score 96: strong 12-month trend (96),"not enough data, or no longer in the top 200"
+EMAMILTD,2,2013-07-01,2014-06-02,225,101,480.7803,472.6336,48616.4681,-953.5913,-0.0196,11714.7131,4686307.0735,93.5625,score 94: strong 12-month trend (94),"score fell to 34, below 50: weak 12-month trend (34)"
+SHREECEM,2,2013-07-01,2013-08-06,26,3,4739.7350,4015.7898,14236.0890,-2224.8175,-0.1563,2193.3414,4686307.0735,93.1250,score 93: strong 12-month trend (93),stop hit
+BYKE,3,2013-07-08,2014-08-04,264,91,267.4171,317.2157,24363.8556,4449.2285,0.1826,1805.2764,4823985.2542,92.5000,score 92: strong 12-month trend (92),"not enough data, or no longer in the top 200"
+M&MFIN,0,2013-07-15,2014-01-27,132,185,162.0365,146.8510,30012.3515,-2896.6944,-0.0965,8813.2514,4905583.6903,92.6250,score 93: strong 12-month trend (93),"score fell to 46, below 50: weak 12-month trend (46)"
+HCLTECH,1,2013-07-22,2014-12-31,350,80,895.8950,1634.5683,71756.7033,58849.5068,0.8201,9388.2091,4935287.5580,93.6250,score 94: strong 12-month trend (94),still open when the test ended
+HCLTECH,3,2013-08-05,2014-12-22,334,16,937.1862,1621.4140,15012.7851,10879.3261,0.7247,1928.7479,4790228.6803,97.3750,score 97: strong 12-month trend (97),"market health fell to 43, cutting this sleeve to half, weakest first"
+APLLTD,0,2013-08-12,2014-01-27,113,166,155.2051,220.4793,25794.6312,10743.3664,0.4165,8111.1081,4680325.3002,96.0000,score 96: strong 12-month trend (96),"not enough data, or no longer in the top 200"
+BRITANNIA,1,2013-08-19,2014-05-26,187,60,743.3927,882.1169,44656.5230,8191.9858,0.1834,7988.4147,4689174.5302,92.2500,score 92: strong 12-month trend (92),"score fell to 45, below 50: weak 12-month trend (45)"
+HCLTECH,2,2013-08-26,2014-10-20,280,48,941.5907,1559.8109,45250.0188,29519.6319,0.6524,7486.1760,4613034.7688,97.8750,score 98: strong 12-month trend (98),"market health fell to 44, cutting this sleeve to half, weakest first"
+WIPRO,3,2013-09-02,2014-06-09,187,29,483.5332,512.1785,14039.1126,775.0561,0.0552,2390.3583,4615667.8294,92.8750,score 93: strong 12-month trend (93),"score fell to 48, below 50: weak 12-month trend (48)"
+TCS,3,2013-09-02,2014-06-09,187,37,2022.0200,2112.8790,74903.5755,3168.2479,0.0423,11480.9811,4615667.8294,96.5000,score 96: strong 12-month trend (96),"score fell to 47, below 50: weak 12-month trend (47)"
+TCS,0,2013-09-10,2014-10-07,262,33,1987.9860,2822.3112,65681.4360,27334.6129,0.4162,11478.0520,4706626.2710,96.1250,score 96: strong 12-month trend (96),"market health fell to 44, cutting this sleeve to half, weakest first"
+WIPRO,0,2013-09-10,2014-08-11,226,27,474.1238,557.6471,12816.5418,2200.7112,0.1717,2303.4227,4706626.2710,92.5000,score 92: strong 12-month trend (92),"score fell to 45, below 50: weak 12-month trend (45)"
+HCLTECH,0,2013-09-10,2014-10-07,262,70,1015.0140,1749.9446,71135.3464,51210.1000,0.7199,11696.5758,4706626.2710,98.2500,score 98: strong 12-month trend (98),"market health fell to 44, cutting this sleeve to half, weakest first"
+TCS,1,2013-09-16,2014-10-13,262,27,1951.9500,2760.9118,52765.2294,21678.4562,0.4108,9155.6846,4784644.3791,93.5625,score 94: strong 12-month trend (94),"market health fell to 42, cutting this sleeve to half, weakest first"
+TCS,2,2013-09-23,2014-10-20,261,32,1951.9500,2565.1752,62536.5682,19440.2813,0.3109,10486.0588,4806887.0503,93.3125,score 93: strong 12-month trend (93),"score fell to 38, below 50: weak 12-month trend (38)"
+SUNPHARMA,3,2013-09-30,2014-06-09,168,66,592.5920,599.3999,39157.5127,338.2431,0.0086,7053.5953,4806648.7371,91.7500,score 92: strong 12-month trend (92),"score fell to 42, below 50: weak 12-month trend (42)"
+MRF,1,2013-10-14,2014-12-31,294,5,15115.1000,37944.0812,75665.2388,113834.7499,1.5045,10440.1055,4938146.4740,87.6875,score 88: strong 12-month trend (88),still open when the test ended
+APLLTD,1,2013-10-14,2014-01-06,56,341,175.1750,210.8389,59805.6043,11992.2815,0.2005,12330.3927,4938146.4740,88.5000,score 88: strong 12-month trend (88),"not enough data, or no longer in the top 200"
+IPCALAB,1,2013-10-14,2014-02-03,76,113,734.7340,831.2669,83123.5263,10688.5860,0.1286,12322.2344,4938146.4740,87.6875,score 88: strong 12-month trend (88),"grew to 8.3% of our money, above the 8% limit for one stock"
+INFY,1,2013-10-14,2014-05-26,149,30,3259.2560,3086.3287,97893.7818,-5423.5744,-0.0554,8436.6579,4938146.4740,91.7500,score 92: strong 12-month trend (92),"score fell to 47, below 50: weak 12-month trend (47)"
+SUNPHARMA,1,2013-10-14,2014-05-26,149,129,629.0284,603.3962,81241.0184,-3507.2545,-0.0432,12279.6638,4938146.4740,87.3750,score 87: strong 12-month trend (87),"score fell to 43, below 50: weak 12-month trend (43)"
+MOTHERSON,1,2013-10-14,2014-05-26,149,423,153.6535,259.7741,65072.6091,44674.2280,0.6865,12321.0941,4938146.4740,86.6875,score 87: strong 12-month trend (87),"score fell to 44, below 50: weak 12-month trend (44)"
+WIPRO,1,2013-10-14,2014-05-26,149,175,491.2909,495.1060,86078.0011,452.0628,0.0053,12341.6988,4938146.4740,89.3750,score 89: strong 12-month trend (89),"score fell to 48, below 50: weak 12-month trend (48)"
+BRITANNIA,2,2013-10-21,2014-05-05,130,95,865.3145,846.4526,82302.4845,-1996.5107,-0.0243,12125.8064,4896906.5211,89.9375,score 90: strong 12-month trend (90),"score fell to 45, below 50: weak 12-month trend (45)"
+APLLTD,2,2013-10-21,2014-01-13,57,306,168.1680,222.6771,51520.5112,16524.3841,0.3207,12222.5611,4896906.5211,87.1250,score 87: strong 12-month trend (87),"not enough data, or no longer in the top 200"
+WIPRO,2,2013-10-21,2014-06-02,150,169,510.5101,508.8643,86378.6555,-493.4031,-0.0057,12200.7387,4896906.5211,92.8750,score 93: strong 12-month trend (93),"score fell to 49, below 50: weak 12-month trend (49)"
+PAISALO,2,2013-10-21,2014-01-08,54,246,396.8965,386.4864,97752.4770,-2799.0604,-0.0286,2467.5670,4896906.5211,85.8125,score 86: strong 12-month trend (86),stop hit
+NESTLEIND,2,2013-10-21,2013-12-13,37,17,5540.5350,4907.6846,94300.9357,-10980.4496,-0.1164,10696.1490,4896906.5211,84.9375,score 85: strong 12-month trend (85),stop hit
+SUNPHARMA,2,2013-10-21,2014-10-20,243,139,635.6350,802.5988,88458.1762,22963.7165,0.2596,12224.3114,4896906.5211,85.1875,score 85: strong 12-month trend (85),"score fell to 46, below 50: weak 12-month trend (46)"
+MRF,2,2013-10-21,2014-12-31,290,5,15216.2010,37944.0888,76171.3440,113328.6827,1.4878,10833.2405,4896906.5211,90.7500,score 91: strong 12-month trend (91),still open when the test ended
+INFY,2,2013-10-21,2014-05-19,140,29,3336.3330,3027.1110,96868.5429,-9196.9925,-0.0949,8937.9192,4896906.5211,92.3125,score 92: strong 12-month trend (92),stop hit
+MRF,3,2013-10-28,2014-03-18,96,5,15320.3050,21104.5819,76692.4821,28697.3574,0.3742,11188.6783,4895729.4192,87.8750,score 88: strong 12-month trend (88),"grew to 8.1% of our money, above the 8% limit for one stock"
+BRITANNIA,3,2013-10-28,2014-05-12,130,82,923.4225,846.2531,75810.5561,-6513.3936,-0.0859,12162.9926,4895729.4192,91.1875,score 91: strong 12-month trend (91),"score fell to 43, below 50: weak 12-month trend (43)"
+INFY,3,2013-10-28,2013-11-25,18,29,3320.5172,3348.6481,96409.3386,577.1125,0.0060,9776.8294,4895729.4192,93.0625,score 93: strong 12-month trend (93),"grew to 8.0% of our money, above the 8% limit for one stock"
+APLLTD,3,2013-10-28,2014-01-20,57,286,183.1329,220.7790,52438.2144,10615.4691,0.2024,12225.1691,4895729.4192,91.6875,score 92: strong 12-month trend (92),"not enough data, or no longer in the top 200"
+NESTLEIND,0,2013-11-05,2013-11-26,14,17,5740.7350,5133.9015,97708.3769,-10546.1922,-0.1079,10273.0692,4958764.2966,86.7500,score 87: strong 12-month trend (87),stop hit
+BRITANNIA,0,2013-11-05,2014-05-19,130,84,946.0451,868.1310,79562.1469,-6738.3945,-0.0847,12270.6081,4958764.2966,94.2500,score 94: strong 12-month trend (94),"score fell to 48, below 50: weak 12-month trend (48)"
+AUROPHARMA,0,2013-11-05,2014-12-31,280,317,237.3371,1144.8202,75325.1982,287182.7208,3.8126,12361.9283,4958764.2966,86.6875,score 87: strong 12-month trend (87),still open when the test ended
+MRF,0,2013-11-05,2014-11-03,241,6,15977.9620,31462.3555,95981.6060,92573.0918,0.9645,11704.6932,4958764.2966,89.2500,score 89: strong 12-month trend (89),"grew to 8.0% of our money, above the 8% limit for one stock"
+INFY,0,2013-11-05,2013-12-30,37,30,3255.2520,3564.1327,97773.5192,9015.9378,0.0922,10002.6623,4958764.2966,87.6875,score 88: strong 12-month trend (88),"grew to 8.0% of our money, above the 8% limit for one stock"
+RAJTV,3,2013-11-25,2013-11-26,1,412,239.2390,215.5842,98683.5064,-9978.5568,-0.1011,8352.4361,4938423.3895,98.5000,score 98: strong 12-month trend (98),stop hit
+RAJTV,0,2013-12-02,2013-12-20,14,418,238.4882,209.7900,99806.4587,-12228.8126,-0.1225,10683.1135,4990614.2518,96.1250,score 96: strong 12-month trend (96),stop hit
+RAJTV,2,2013-12-16,2014-03-10,58,432,234.2340,289.4837,101309.2405,23594.3761,0.2329,10850.0669,5067591.7770,94.0000,score 94: strong 12-month trend (94),"grew to 8.3% of our money, above the 8% limit for one stock"
+INFY,3,2013-12-23,2014-03-27,65,29,3503.5000,3224.1978,101722.1422,-8341.0054,-0.0820,7898.2950,5248570.7199,94.1118,score 94: strong 12-month trend (94),stop hit
+RAJTV,0,2013-12-30,2014-06-16,113,439,239.2390,285.9839,105150.6294,20242.4734,0.1925,11974.8195,5253100.6547,92.3750,score 92: strong 12-month trend (92),"not enough data, or no longer in the top 200"
+TECHM,0,2013-12-30,2014-04-11,71,112,935.9350,840.4248,104949.1895,-10942.8611,-0.1043,10663.4211,5253100.6547,95.1187,score 95: strong 12-month trend (95),stop hit
+TECHM,1,2014-01-06,2014-12-31,238,89,920.9200,1307.4808,82059.2020,34162.2728,0.4163,8765.5422,5265939.3289,95.0625,score 95: strong 12-month trend (95),still open when the test ended
+BSOFT,2,2014-01-13,2014-05-19,83,551,113.2501,89.2280,62474.9254,-13384.8972,-0.2142,13269.4357,5308293.8888,93.0000,score 93: strong 12-month trend (93),stop hit
+TECHM,2,2014-01-13,2014-12-31,233,112,941.3905,1307.4808,105560.9268,40701.4114,0.3856,11736.6030,5308293.8888,93.8125,score 94: strong 12-month trend (94),still open when the test ended
+RAJTV,3,2014-01-20,2014-06-09,93,407,260.2600,279.9842,106051.5970,7760.1695,0.0732,11661.4661,5298492.9374,95.3750,score 95: strong 12-month trend (95),"not enough data, or no longer in the top 200"
+AJANTPHARM,0,2014-01-27,2014-02-03,5,58,929.1282,779.6603,53953.4252,-8803.6411,-0.1632,8555.5346,5312257.0635,90.0625,score 90: strong 12-month trend (90),stop hit
+INFY,0,2014-01-27,2014-03-13,32,25,3723.7200,3391.3879,93203.5392,-8530.3974,-0.0915,8148.0963,5312257.0635,92.6250,score 93: strong 12-month trend (93),stop hit
+AUROPHARMA,1,2014-02-03,2014-12-31,218,136,472.4720,1139.6872,64332.4902,90480.5781,1.4065,13294.4419,5334022.4007,96.7500,score 97: strong 12-month trend (97),still open when the test ended
+AUROPHARMA,2,2014-02-10,2014-06-02,73,122,512.5120,661.7374,62600.7083,18023.9008,0.2879,13247.9660,5305611.1514,93.8750,score 94: strong 12-month trend (94),"grew to 8.2% of our money, above the 8% limit for one stock"
+AUROPHARMA,3,2014-02-17,2014-10-27,164,118,488.4880,970.3953,57710.0280,56654.2323,0.9817,13342.0341,5352596.5216,91.8750,score 92: strong 12-month trend (92),"grew to 8.0% of our money, above the 8% limit for one stock"
+DIVISLAB,0,2014-02-24,2014-05-19,53,26,1426.4250,1238.0859,37131.0874,-4997.8494,-0.1346,4882.4808,5451356.2598,87.6250,score 88: strong 12-month trend (88),stop hit
+RAJTV,1,2014-03-03,2014-04-28,35,310,281.6564,254.5628,87417.1528,-8608.1480,-0.0985,8329.0723,5592251.7848,92.7500,score 93: strong 12-month trend (93),stop hit
+ARVIND,2,2014-03-10,2014-12-31,194,1601,56.3031,107.3418,90248.2602,81404.0272,0.9020,13832.9735,5534859.2392,86.4306,score 86: strong 12-month trend (86),still open when the test ended
+DIVISLAB,3,2014-03-18,2014-05-19,39,76,1413.3119,1262.1735,107539.2476,-11737.1770,-0.1091,11507.4395,5440464.1554,89.8750,score 90: strong 12-month trend (90),stop hit
+CEATLTD,3,2014-03-18,2014-12-31,189,145,392.7924,871.1542,57022.5257,69140.1902,1.2125,13524.0415,5440464.1554,87.3125,score 87: strong 12-month trend (87),still open when the test ended
+CEATLTD,0,2014-03-24,2014-10-07,130,126,449.9495,774.5166,56760.9554,40703.3002,0.7171,13476.4873,5535776.3355,89.0625,score 89: strong 12-month trend (89),"market health fell to 44, cutting this sleeve to half, weakest first"
+KSCL,1,2014-03-31,2014-07-21,75,80,643.3927,783.2161,51532.5375,11036.1457,0.2142,13699.2961,5496918.2758,91.9375,score 92: strong 12-month trend (92),"score fell to 39, below 50: weak 12-month trend (39)"
+FINCABLES,3,2014-04-15,2014-09-29,113,479,124.6245,209.8362,59766.0179,40617.6436,0.6796,13930.4806,5581107.7340,92.2500,score 92: strong 12-month trend (92),"not enough data, or no longer in the top 200"
+APOLLOTYRE,0,2014-04-21,2014-10-07,113,447,174.2741,199.1989,77993.0250,10932.9022,0.1402,13985.4505,5596026.4021,85.6875,score 86: strong 12-month trend (86),"market health fell to 44, cutting this sleeve to half, weakest first"
+FINCABLES,2,2014-05-05,2014-09-22,97,437,137.0369,231.4740,59956.2306,41069.3505,0.6850,13973.9301,5597028.5193,94.4375,score 94: strong 12-month trend (94),"not enough data, or no longer in the top 200"
+JSWSTEEL,3,2014-05-12,2014-11-24,129,80,1135.1340,1207.2022,90918.5504,5533.8331,0.0609,13911.1161,5598467.1317,88.1875,score 88: strong 12-month trend (88),"score fell to 48, below 50: weak 12-month trend (48)"
+BEML,0,2014-05-19,2014-10-07,95,140,397.0693,509.3219,55655.7153,15551.7767,0.2794,14004.5868,5603341.4477,86.1250,score 86: strong 12-month trend (86),"market health fell to 44, cutting this sleeve to half, weakest first"
+FINCABLES,0,2014-05-19,2014-10-07,95,326,155.1550,213.6103,50640.5896,18900.5106,0.3732,13983.3969,5603341.4477,92.8750,score 93: strong 12-month trend (93),"not enough data, or no longer in the top 200"
+BFUTILITIE,0,2014-05-19,2014-10-01,94,82,707.6069,537.9309,58092.6656,-14051.6898,-0.2419,14003.9909,5603341.4477,86.3750,score 86: strong 12-month trend (86),stop hit
+DCBBANK,1,2014-05-26,2014-10-13,94,984,75.2752,81.9180,74158.7459,6341.3409,0.0855,14238.6689,5696891.5594,80.6250,score 81: strong 12-month trend (81),"market health fell to 42, cutting this sleeve to half, weakest first"
+JSWSTEEL,1,2014-05-26,2014-10-13,94,65,1276.2750,1149.7617,83056.3797,-8423.0004,-0.1014,14070.6934,5696891.5594,89.7500,score 90: strong 12-month trend (90),"market health fell to 42, cutting this sleeve to half, weakest first"
+BEML,1,2014-05-26,2014-10-13,94,105,512.5651,489.0030,53883.2401,-2614.7956,-0.0485,14229.3091,5696891.5594,80.6250,score 81: strong 12-month trend (81),"market health fell to 42, cutting this sleeve to half, weakest first"
+ARVIND,1,2014-05-26,2014-12-31,145,861,75.0461,107.3418,64691.4370,27610.3460,0.4268,14231.6770,5696891.5594,83.1250,score 83: strong 12-month trend (83),still open when the test ended
+APOLLOTYRE,1,2014-05-26,2014-12-31,145,322,189.9898,223.8730,61249.3582,10739.3698,0.1753,14233.6177,5696891.5594,82.1250,score 82: strong 12-month trend (82),still open when the test ended
+FINCABLES,1,2014-05-26,2014-09-15,77,295,164.5644,227.7502,48604.1406,18488.8818,0.3804,14211.4499,5696891.5594,84.1250,score 84: strong 12-month trend (84),"not enough data, or no longer in the top 200"
+UPL,1,2014-05-26,2014-10-13,94,173,310.5102,333.5111,53782.0508,3831.9116,0.0712,14226.3464,5696891.5594,78.3750,score 78: strong 12-month trend (78),"market health fell to 42, cutting this sleeve to half, weakest first"
+SIEMENS,1,2014-05-26,2014-08-18,58,128,567.0210,495.7238,72664.8662,-9301.6425,-0.1280,14136.4062,5696891.5594,83.2500,score 83: strong 12-month trend (83),"score fell to 45, below 50: weak 12-month trend (45)"
+GPPL,2,2014-06-02,2014-12-31,140,298,124.3242,206.5432,37092.6024,24369.8256,0.6570,14159.1753,5675920.5115,83.8750,score 84: strong 12-month trend (84),still open when the test ended
+APOLLOTYRE,2,2014-06-02,2014-12-31,140,312,175.1750,223.8730,54719.4972,15032.8228,0.2747,14160.0890,5675920.5115,82.3125,score 82: strong 12-month trend (82),still open when the test ended
+UPL,2,2014-06-02,2014-10-20,93,189,302.0017,333.1574,57146.0959,5731.7365,0.1003,14134.8272,5675920.5115,83.5000,score 84: strong 12-month trend (84),"market health fell to 44, cutting this sleeve to half, weakest first"
+BEML,2,2014-06-02,2014-10-20,93,79,556.2343,473.4054,43994.6847,-6658.0592,-0.1513,14188.6764,5675920.5115,86.5000,score 86: strong 12-month trend (86),"market health fell to 44, cutting this sleeve to half, weakest first"
+JSWSTEEL,2,2014-06-02,2014-10-20,93,59,1224.1729,1159.8893,72311.9648,-3973.0908,-0.0549,14114.0382,5675920.5115,85.2500,score 85: strong 12-month trend (85),"market health fell to 44, cutting this sleeve to half, weakest first"
+INDUSTOWER,2,2014-06-02,2014-10-20,93,286,232.6824,294.4442,66626.1983,17473.8691,0.2623,14161.0318,5675920.5115,84.1250,score 84: strong 12-month trend (84),"market health fell to 44, cutting this sleeve to half, weakest first"
+APOLLOTYRE,3,2014-06-09,2014-12-31,135,313,195.9958,223.8730,61419.5298,8556.4138,0.1393,14625.7284,5856944.8524,89.0455,score 89: strong 12-month trend (89),still open when the test ended
+LT,3,2014-06-09,2014-09-29,77,52,1701.7001,1488.6197,88593.4748,-11289.1518,-0.1274,14460.7066,5856944.8524,82.4042,score 82: strong 12-month trend (82),"market health fell to 42, cutting this sleeve to half, weakest first"
+STAR,3,2014-06-09,2014-09-29,77,131,566.5450,610.4492,74305.5189,5556.7605,0.0748,14582.1657,5856944.8524,83.5254,score 84: strong 12-month trend (84),"market health fell to 42, cutting this sleeve to half, weakest first"
+INDUSTOWER,3,2014-06-09,2014-09-29,77,314,241.3411,302.1927,75871.0903,18895.3776,0.2490,14625.9791,5856944.8524,87.9673,score 88: strong 12-month trend (88),"market health fell to 42, cutting this sleeve to half, weakest first"
+IRB,3,2014-06-09,2014-12-22,129,234,216.1159,252.7773,50631.1694,8433.7555,0.1666,14611.6661,5856944.8524,79.5540,score 80: strong 12-month trend (80),"market health fell to 43, cutting this sleeve to half, weakest first"
+RELINFRA,3,2014-06-09,2014-09-25,75,73,798.2975,602.2446,58344.9144,-14450.2661,-0.2477,14475.4297,5856944.8524,82.5835,score 83: strong 12-month trend (83),stop hit
+ARVIND,3,2014-06-09,2014-12-22,129,811,77.1903,102.7539,62675.6688,20547.6664,0.3278,14635.1538,5856944.8524,88.2475,score 88: strong 12-month trend (88),"market health fell to 43, cutting this sleeve to half, weakest first"
+UPL,3,2014-06-09,2014-12-22,129,217,315.5653,326.0324,68558.9717,2093.0569,0.0305,14591.5517,5856944.8524,82.3599,score 82: strong 12-month trend (82),"market health fell to 43, cutting this sleeve to half, weakest first"
+ARVIND,0,2014-06-16,2014-12-31,130,847,77.8003,107.3418,65975.0831,24825.4882,0.3763,14771.5995,5909736.6993,87.9375,score 88: strong 12-month trend (88),still open when the test ended
+JSWSTEEL,0,2014-06-16,2014-10-07,75,61,1266.1649,1179.0362,77327.7682,-5504.7729,-0.0712,14563.9638,5909736.6993,83.6250,score 84: strong 12-month trend (84),"market health fell to 44, cutting this sleeve to half, weakest first"
+BHARATFORG,2,2014-06-30,2014-12-31,120,134,615.6150,946.4693,82590.3620,44081.3492,0.5337,15398.2390,6175540.1476,91.0625,score 91: strong 12-month trend (91),still open when the test ended
+PERSISTENT,0,2014-07-14,2014-09-08,37,68,1191.1900,1306.3269,81097.1010,7617.3740,0.0939,14922.5102,5997291.3167,89.0280,score 89: strong 12-month trend (89),"not enough data, or no longer in the top 200"
+BHARATFORG,1,2014-07-21,2014-10-13,54,123,708.7080,757.7372,87274.5915,5806.8009,0.0665,15568.0207,6268776.5841,91.4906,score 91: strong 12-month trend (91),"market health fell to 42, cutting this sleeve to half, weakest first"
+BHARATFORG,3,2014-08-04,2014-12-31,96,114,735.6850,946.4693,83967.6712,23794.2936,0.2834,15398.6861,6166521.8932,96.9375,score 97: strong 12-month trend (97),still open when the test ended
+CARERATING,0,2014-08-11,2014-12-29,89,71,1201.2000,1517.7501,85386.4682,22238.3974,0.2604,15342.3932,6160588.6313,92.0000,score 92: strong 12-month trend (92),"not enough data, or no longer in the top 200"
+BHARATFORG,0,2014-08-11,2014-10-07,36,127,739.2885,804.7447,94001.1294,8071.8271,0.0859,15383.0386,6160588.6313,94.7500,score 95: strong 12-month trend (95),"market health fell to 44, cutting this sleeve to half, weakest first"
+CARERATING,1,2014-08-18,2014-12-08,71,81,1235.2340,1452.7568,100172.7587,17354.8711,0.1732,15482.6577,6267016.5971,92.9375,score 93: strong 12-month trend (93),"not enough data, or no longer in the top 200"
+GRANULES,0,2014-09-08,2014-12-31,73,111,799.6989,825.8229,88871.9792,2675.6635,0.0301,17059.4344,6943662.1984,93.9375,score 94: strong 12-month trend (94),still open when the test ended
+EICHERMOT,1,2014-09-15,2014-10-13,17,8,12061.0492,11068.9191,96602.9649,-8167.0761,-0.0845,16065.2198,7207318.8728,92.0625,score 92: strong 12-month trend (92),"market health fell to 42, cutting this sleeve to half, weakest first"
+CARERATING,2,2014-09-22,2014-12-15,52,83,1551.5500,1476.8278,128931.5625,-6505.6146,-0.0505,17806.9382,7183257.5099,94.0625,score 94: strong 12-month trend (94),"not enough data, or no longer in the top 200"
+CARERATING,3,2014-09-29,2014-10-16,9,13,1557.5560,1340.2013,20272.2709,-2891.3277,-0.1426,2825.1414,6978676.6943,95.3125,score 95: strong 12-month trend (95),stop hit
+JKLAKSHMI,0,2014-10-07,2014-12-31,55,224,360.9606,405.4442,80951.1837,9750.4908,0.1204,16194.5793,7086309.9787,91.6200,score 92: strong 12-month trend (92),still open when the test ended
+JKTYRE,1,2014-10-13,2014-12-31,51,101,510.5100,651.8475,51622.7344,14121.9650,0.2736,16532.6752,6953637.7994,89.6244,score 90: strong 12-month trend (90),still open when the test ended
+CEATLTD,2,2014-10-20,2014-12-31,47,80,851.8510,859.5895,68228.9994,443.2218,0.0065,16922.6908,6802755.2200,92.1875,score 92: strong 12-month trend (92),still open when the test ended
+TVSMOTOR,3,2014-10-27,2014-12-31,44,358,257.2570,268.1815,92207.3637,3678.4232,0.0399,17369.9144,6959410.8905,85.1250,score 85: strong 12-month trend (85),still open when the test ended
+MRF,3,2014-10-27,2014-12-31,44,2,30979.9490,37884.1521,62033.4696,13632.6321,0.2198,8633.9240,6959410.8905,84.8750,score 85: strong 12-month trend (85),still open when the test ended
+JKTYRE,3,2014-10-27,2014-12-31,44,117,496.4460,651.8476,58153.1471,18010.2995,0.3097,17360.6835,6959410.8905,84.5000,score 84: strong 12-month trend (84),still open when the test ended
+JKLAKSHMI,3,2014-10-27,2014-12-31,44,192,354.6042,405.4442,68164.8594,9576.0658,0.1405,17328.6028,6959410.8905,85.5625,score 86: strong 12-month trend (86),still open when the test ended
+KSCL,3,2014-10-27,2014-12-22,38,81,924.6237,801.4285,74983.4509,-10158.6837,-0.1355,17191.3294,6959410.8905,84.3750,score 84: strong 12-month trend (84),"market health fell to 43, cutting this sleeve to half, weakest first"
+CARERATING,3,2014-10-27,2014-12-22,38,63,1388.8374,1488.5098,87600.6504,6054.5857,0.0691,17227.9491,6959410.8905,85.0625,score 85: strong 12-month trend (85),"not enough data, or no longer in the top 200"
+TVSMOTOR,0,2014-11-03,2014-11-25,14,393,262.1619,217.8438,103151.9623,-17651.7500,-0.1711,17532.7245,7015549.2410,86.3125,score 86: strong 12-month trend (86),stop hit
+CEATLTD,0,2014-11-03,2014-12-31,39,93,875.8750,859.5896,81553.0968,-1717.7925,-0.0211,17456.9463,7015549.2410,87.8125,score 88: strong 12-month trend (88),still open when the test ended
+DIVISLAB,0,2014-11-03,2014-12-31,39,67,1871.9701,1721.5266,125570.9219,-10371.8976,-0.0826,17311.9880,7015549.2410,86.5000,score 86: strong 12-month trend (86),still open when the test ended
+APOLLOTYRE,0,2014-11-03,2014-12-31,39,379,221.3711,222.9768,83999.2865,397.6405,0.0047,17523.7655,7015549.2410,86.3750,score 86: strong 12-month trend (86),still open when the test ended
+MARUTI,0,2014-11-03,2014-12-31,39,42,3333.3300,3326.4698,140166.0967,-622.9019,-0.0044,15765.5601,7015549.2410,86.2500,score 86: strong 12-month trend (86),still open when the test ended
+NBCC,0,2014-11-03,2014-12-31,39,84,850.5497,817.0320,71531.0066,-2995.1127,-0.0419,17444.2905,7015549.2410,85.6875,score 86: strong 12-month trend (86),still open when the test ended
+HINDPETRO,0,2014-11-03,2014-12-31,39,193,534.5340,546.9027,103287.5652,2131.5553,0.0206,17500.5172,7015549.2410,85.0000,score 85: strong 12-month trend (85),still open when the test ended
+TECHM,0,2014-11-03,2014-12-31,39,93,1260.2590,1295.4782,117343.2558,2987.6294,0.0255,17359.8379,7015549.2410,84.1250,score 84: strong 12-month trend (84),still open when the test ended
+SRF,0,2014-11-03,2014-12-31,39,90,840.8400,874.2750,75765.4577,2814.0669,0.0371,17501.4250,7015549.2410,84.0000,score 84: strong 12-month trend (84),still open when the test ended
+JKTYRE,0,2014-11-03,2014-12-31,39,162,494.3939,651.8476,80186.9123,25279.2511,0.3153,17512.9474,7015549.2410,83.0625,score 83: strong 12-month trend (83),still open when the test ended
+HINDPETRO,1,2014-11-10,2014-12-31,36,198,575.4749,546.9028,114079.3302,-5928.5215,-0.0520,17680.6214,7103119.7373,84.8750,score 85: strong 12-month trend (85),still open when the test ended
+STAR,1,2014-11-10,2014-12-31,36,172,634.5863,894.2281,109278.4553,44345.6249,0.4058,17737.2658,7103119.7373,84.5625,score 85: strong 12-month trend (85),still open when the test ended
+SRF,1,2014-11-10,2014-12-31,36,85,836.3355,874.2748,71172.9310,3039.7381,0.0427,17571.8021,7103119.7373,84.0000,score 84: strong 12-month trend (84),still open when the test ended
+CEATLTD,1,2014-11-10,2014-12-31,36,103,871.8710,859.5896,89909.3453,-1487.0672,-0.0165,17712.1442,7103119.7373,85.7500,score 86: strong 12-month trend (86),still open when the test ended
+KSCL,1,2014-11-10,2014-12-05,19,112,953.4025,795.0137,106907.8683,-17982.3075,-0.1682,17694.0716,7103119.7373,86.9375,score 87: strong 12-month trend (87),stop hit
+SUVEN,1,2014-11-10,2014-11-17,5,8026,10.7417,8.5368,86315.3798,-17894.0550,-0.2073,17756.9427,7103119.7373,83.9375,score 84: strong 12-month trend (84),stop hit
+JKLAKSHMI,1,2014-11-10,2014-12-31,36,209,403.7033,405.4441,84474.1733,152.1415,0.0018,17675.8604,7103119.7373,93.5000,score 94: strong 12-month trend (94),still open when the test ended
+AUROPHARMA,2,2014-11-17,2014-12-15,20,55,1115.1140,1151.8473,61404.0951,1858.1831,0.0303,10774.5225,7160105.7482,90.7500,score 91: strong 12-month trend (91),"grew to 8.0% of our money, above the 8% limit for one stock"
+AJANTPHARM,2,2014-11-17,2014-12-31,31,48,2145.1430,2324.8230,103089.1289,8363.0071,0.0811,17884.6077,7160105.7482,88.6250,score 89: strong 12-month trend (89),still open when the test ended
+JKTYRE,2,2014-11-17,2014-12-31,31,202,523.2227,651.8476,105816.4844,25696.5222,0.2428,17882.5568,7160105.7482,88.4375,score 88: strong 12-month trend (88),still open when the test ended
+STAR,2,2014-11-17,2014-12-31,31,189,653.3467,894.2281,123629.1549,45181.0240,0.3655,17879.2456,7160105.7482,87.3750,score 87: strong 12-month trend (87),still open when the test ended
+DCBBANK,2,2014-11-17,2014-12-31,31,1137,101.9518,120.8291,116056.8949,21159.6168,0.1823,17898.4546,7160105.7482,84.3750,score 84: strong 12-month trend (84),still open when the test ended
+VOLTAS,2,2014-11-17,2014-12-31,31,345,272.2220,242.2575,94028.0941,-10559.5582,-0.1123,17889.2775,7160105.7482,84.2500,score 84: strong 12-month trend (84),still open when the test ended
+SRF,2,2014-11-17,2014-12-31,31,84,840.3395,874.2747,70672.3327,2666.9599,0.0377,17895.7232,7160105.7482,84.0000,score 84: strong 12-month trend (84),still open when the test ended
+STAR,3,2014-11-24,2014-12-31,26,204,705.4278,894.2281,144078.1489,38131.5447,0.2647,16289.8215,7196962.6968,91.3125,score 91: strong 12-month trend (91),still open when the test ended
+BHARATFORG,0,2014-12-01,2014-12-31,21,124,960.9600,943.3558,119300.5302,-2469.3607,-0.0207,18350.7951,7353703.8660,89.2500,score 89: strong 12-month trend (89),still open when the test ended
+BHARATFORG,1,2014-12-08,2014-12-31,16,119,978.0771,943.3557,116529.3756,-4410.1116,-0.0378,18596.1304,7471046.5512,86.6875,score 87: strong 12-month trend (87),still open when the test ended
+DCBBANK,1,2014-12-08,2014-12-31,16,1103,105.8057,120.8291,116842.2584,16270.3291,0.1393,18668.1792,7471046.5512,86.6250,score 87: strong 12-month trend (87),still open when the test ended
+BANKBARODA,1,2014-12-08,2014-12-31,16,112,1109.1080,1082.8161,124367.5991,-3241.6056,-0.0261,18537.9896,7471046.5512,83.2500,score 83: strong 12-month trend (83),still open when the test ended
+JKLAKSHMI,2,2014-12-15,2014-12-31,11,280,406.4060,405.4442,113928.7993,-545.8001,-0.0048,18376.7611,7355432.8403,92.8125,score 93: strong 12-month trend (93),still open when the test ended
+BOSCH-HCIL,2,2014-12-15,2014-12-31,11,74,864.8640,893.5556,64075.9299,1954.9883,0.0305,18243.3198,7355432.8403,88.1250,score 88: strong 12-month trend (88),still open when the test ended
+ARE&M,3,2014-12-22,2014-12-31,6,40,808.8080,820.5787,32390.7353,374.7611,0.0116,6038.7773,7376098.3171,86.6875,score 87: strong 12-month trend (87),still open when the test ended
+CCL,3,2014-12-22,2014-12-31,6,528,156.9067,165.8340,82945.1367,4500.7982,0.0543,18429.2276,7376098.3171,95.8125,score 96: strong 12-month trend (96),still open when the test ended
+DCBBANK,0,2014-12-29,2014-12-31,2,718,121.2211,120.8290,87140.0967,-498.4421,-0.0057,18296.0628,7318519.7885,92.0000,score 92: strong 12-month trend (92),still open when the test ended

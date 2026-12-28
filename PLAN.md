@@ -251,3 +251,14 @@ Nothing will be changed because of the result.
 5. Four Saturdays with special trading (one in 2010, three in 2012) are removed: Yahoo has 27 stocks or fewer for them. We found these at 12:52, because the first attempt stopped with an error on one of them before it had worked out any result.
 
 Everything else stays, crashes included. After this, every daily move above 30% that is left was read through once. The big ones we recognised are real: the crash days of January and October 2008, IGL in April 2012, United Spirits in November 2012.
+
+**What came out (12:54 PM, run once).** Medians over 11 slippage settings, 2005 to 2014:
+
+| | A year | Sharpe | Worst fall | January 2008 to March 2009 |
+| --- | --- | --- | --- | --- |
+| Paanch | 22.3% | 1.57 | 33.6% | −29.9% |
+| The brain | 20.6% | 1.48 | 27.4% | −23.7% |
+| All 200 stocks equally | 16.0% | 0.70 | 71.1% | −64.5% |
+| NIFTY 50 index | | | | −50.8% |
+
+Afterwards we tried to break it. 100 runs with random scores: none did as well on return or Sharpe. Without the 157 stocks that needed a repair: 16.2% a year, Sharpe 1.26, worst fall 36%, against 14.0%, 0.65 and 74% for all stocks. So part of the high return hangs on stocks with repaired prices, and we do not use 22.3% as our headline. The headline stays the first result on 2023 to 2026, two tests of three. Nothing was changed. [Details](before2015/README.md).

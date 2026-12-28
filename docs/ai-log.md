@@ -6,7 +6,7 @@ AI did most of the typing in this project. This page says what it did, where it 
 
 | Who | What |
 | --- | --- |
-| Harshit | Chose the problem, gave his earlier NSE project as the reference, set the direction, brought in outside reviews and decided what to do with them, asked for the interface to follow his earlier project UpCrest |
+| Harshit | Chose the problem, gave his earlier NSE project as the reference, set the direction, brought in outside reviews and decided what to do with them, asked for the interface to follow his earlier project UpCrest, asked for the brain, and asked why there was no 2008 and why only a few events were shown |
 | Claude | Research, most of the code, tests, dashboard and documents. Suggested the market health factor, borrowing from an engine-monitoring project of Harshit's |
 | A second Claude, which had not seen the reasoning | Wrote its own version of the engine from the rules and compared. It matched to the rupee and found six problems |
 | A third Claude, which had not seen the work | Checked the brain: wrote its own version, matched all 104,918 decisions, and found claims that were too strong |
@@ -33,6 +33,7 @@ No AI makes a trading decision in the official results. The rules are fixed and 
 | Three deliberate bugs in the brain passed all our tests | The same check | Two tests added, worked out by hand |
 | "The luckiest scrambled brain made 7.1%." It was read off a chart where our own dot hid the best one | Checking the text against the saved file | It made 9.1%, against our 9.2%. Text and chart corrected |
 | "Weights that learn do worse", from one version of the idea | Codex wrote its own version and got a small win | Both are kept. A further test showed neither had learned anything |
+| "Every other jump is left alone" was our plan for the old prices. It would have handed out profits that never existed: a rise of 5,502% in one night | Reading the list of jumps before running anything | A stricter rule, fixed before the run |
 
 ## What we did not accept
 

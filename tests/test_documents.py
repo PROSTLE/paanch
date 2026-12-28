@@ -30,6 +30,24 @@ def test_the_brains_numbers_match_its_results(name, years, who, label):
     assert row in (HOME / "brain" / "README.md").read_text(encoding="utf-8")
 
 
+@pytest.mark.parametrize("who, label", [("paanch", "Paanch"), ("brain", "The brain alone"), ("equal_weight", "All 200 stocks equally")])
+def test_the_2008_numbers_match_their_results(who, label):
+    r = json.loads((HOME / "before2015" / "results" / "result.json").read_text())
+    middle = [median(run[k] for run in r["settings"][who].values()) for k in ("return_per_year", "sharpe", "max_drawdown")]
+    row = f"| {label} | \u2212{-r['crash'][who]['change']:.1%} | {middle[0]:.1%} | {middle[1]:.2f} | {-middle[2]:.1%} |"
+    for document in ("README.md", "before2015/README.md"):
+        assert row in (HOME / document).read_text(encoding="utf-8")
+
+
+def test_the_table_of_big_falls_matches_the_page():
+    page = json.JSONDecoder().raw_decode((HOME / "site" / "index.html").read_text(encoding="utf-8").split('"events": ', 1)[1])[0]
+    old = json.loads((HOME / "before2015" / "results" / "events.json").read_text())
+    text = (HOME / "README.md").read_text(encoding="utf-8")
+    for f in old["falls"] + page["falls"]:
+        numbers = " | ".join("" if f[k] is None else f"\u2212{-f[k]:.0%}" for k in ("average", "paanch", "nifty_fund"))
+        assert any(numbers in line and (f["what"] or "No clear") in line for line in text.splitlines()), f
+
+
 def test_every_picture_in_the_readme_exists():
     text = (HOME / "README.md").read_text(encoding="utf-8")
     pictures = [part.split(")")[0].split('"')[0] for part in text.replace('src="', "](").split("](") if part.startswith("docs/")]

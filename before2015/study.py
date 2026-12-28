@@ -2,6 +2,8 @@
 
   python -m before2015.study fetch     download prices from 2003 and every split since (needs the internet, about 10 minutes)
   python -m before2015.study run       meant to be run once
+  python -m before2015.study events    list the big falls and the worst days for the page
+  python -m before2015.study check     afterwards: is it luck, and is it the repaired prices?
 
 The same frozen rules, engine and brain. Only the prices are different.
 """
@@ -15,7 +17,7 @@ import pandas as pd
 
 from brain.brain import Situation, live
 from brain.study import SLIPPAGE, measure, trade
-from paanch import baselines, data, evaluate, factors
+from paanch import baselines, data, evaluate, events, factors
 from paanch.config import Config
 
 HOME = pathlib.Path(__file__).parents[1]
@@ -28,7 +30,7 @@ REAL = {("2008-10-27", "UNITECH")}             # ... except here: down 51% on 24
 
 
 def without_thin_days(long):
-    """Four Saturdays with special trading, for which Yahoo has 27 stocks or fewer. No day to trade the top 200 on."""
+    """Four Saturdays with special trading, for which Yahoo has 27 stocks or fewer, and two days in 2004 before the test."""
     count = long.groupby("date").size()
     thin = count.index[count < 0.5 * count.rolling(21, center=True, min_periods=5).median()]
     return long[~long.date.isin(thin)]
@@ -123,7 +125,8 @@ def run():
     out["settings"]["equal_weight"] = {k: {m: float(evaluate.summary(e)[m]) for m in ("return_per_year", "sharpe", "max_drawdown")} for k, e in equal.items()}
     curves["equal_weight"] = equal["0.10%"]
     curves = pd.DataFrame(curves)
-    curves["nifty"] = index.reindex(curves.index)
+    index = index.reindex(curves.index)
+    curves["nifty"] = index / index.dropna().iloc[0] * cfg.capital       # Rs 10 lakh in the index, not its raw level
     out["by_year"] = {k: {str(y): float(v) for y, v in evaluate.by_year(curves[k].dropna()).items()} for k in curves}
     crash = curves.loc["2008-01-01":"2009-03-31"]
     out["crash"] = {k: {"change": float(crash[k].iloc[-1] / crash[k].iloc[0] - 1), "worst": float(evaluate.drawdown(crash[k]).min())} for k in crash}
@@ -133,6 +136,47 @@ def run():
     curves.assign(health=scores["health"]["health"].reindex(curves.index), invested=invested["paanch"]).round(4).to_csv(OUT / "equity.csv", index_label="date")
     trades.sort_values("bought").to_csv(OUT / "trades.csv", index=False, float_format="%.4f")
     show(out)
+
+
+def list_events():
+    """Every fall of 10% or more and the worst days, for the page. The same rule as for the later years."""
+    cfg, market, scores, _, _ = load()
+    curves = pd.read_csv(OUT / "equity.csv", index_col="date", parse_dates=True).rename(columns={"nifty": "nifty_fund"})
+    names = pd.read_csv(HOME / "data" / "events.csv", parse_dates=["first", "last"])
+    average, health = events.average_stock(market, START, END), scores["health"]["health"]
+    out = {"falls": events.table_of_falls(average, health, [curves], names), "days": events.worst_days(average, health, [curves], names)}
+    (OUT / "events.json").write_text(json.dumps(out, indent=1))
+    for r in out["falls"]:
+        print(r["top"], r["bottom"], r["over"], *(f"{r[k]:.1%}" if r[k] == r[k] and r[k] is not None else "-" for k in ("average", "paanch", "nifty_fund")), round(r["health"]), r["what"])
+    for r in out["days"]:
+        print(r["day"], f"{r['average']:.1%} {r['paanch']:.1%}", round(r["health"]), r["what"])
+
+
+def check():
+    """Added after the result was known, to try to break it. Nothing in the result changes."""
+    cfg, market, scores, actions, _ = load()
+    curves = pd.read_csv(OUT / "equity.csv", index_col="date", parse_dates=True)
+    ours = json.loads((OUT / "result.json").read_text())["settings"]["paanch"]["0.10%"]
+    lead = evaluate.sharpe_difference_interval(curves.paanch, curves.equal_weight)
+    luck = baselines.random_scores_test(market, scores, cfg, START, END, rounds=100)
+    random = {"rounds": len(luck), "middle": luck.median().to_dict(), "best": {k: float(luck[k].max()) for k in ("return_per_year", "sharpe", "max_drawdown")},
+              "beaten": {k: int((luck[k] < ours[k]).sum()) for k in ("return_per_year", "sharpe", "max_drawdown")}}
+    # The hardest version of "bad data did it": throw out every stock that ever needed a repair.
+    long = without_thin_days(pd.read_parquet(PRICES, filters=[("date", "<=", pd.Timestamp(END))]))
+    clean = data.build(long[~long.ticker.isin(actions.ticker)], cfg, None, pd.read_csv(SPLITS, parse_dates=["date"]))
+    clean_scores = factors.compute_all(clean, cfg)
+    seen = Situation(clean, clean_scores, cfg)
+    runs = {"paanch": {}, "equal_weight": {}}
+    for s in SLIPPAGE:
+        runs["paanch"][f"{s:.2%}"] = measure(trade(seen.paanch, cfg, clean, clean_scores, START, END, s))
+        e = evaluate.summary(baselines.equal_weight(clean, replace(cfg, slippage=s), START, END))
+        runs["equal_weight"][f"{s:.2%}"] = {m: float(e[m]) for m in ("return_per_year", "sharpe", "max_drawdown")}
+    out = {"sharpe_lead": lead, "random": random, "ours": ours, "thrown_out": int(market.close.columns.isin(actions.ticker).sum()), "clean": runs}
+    (OUT / "checks.json").write_text(json.dumps(out, indent=1, default=float))
+    print("lead in Sharpe over equal weight, 90% range:", lead)
+    print("the same system with random scores:", random)
+    for who, r in runs.items():
+        print(f"  without repaired stocks, {who:13}", {k: round(float(np.median([v[k] for v in r.values()])), 3) for k in ("return_per_year", "sharpe", "max_drawdown")})
 
 
 def show(out):
@@ -147,7 +191,7 @@ def show(out):
 
 
 if __name__ == "__main__":
-    commands = {"fetch": fetch, "splits": fetch_splits, "run": run}
+    commands = {"fetch": fetch, "splits": fetch_splits, "run": run, "check": check, "events": list_events}
     if len(sys.argv) != 2 or sys.argv[1] not in commands:
         raise SystemExit(__doc__)
     commands[sys.argv[1]]()
