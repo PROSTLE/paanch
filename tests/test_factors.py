@@ -1,0 +1,29 @@
+"""Each factor on a tiny made-up market where the right answer is obvious."""
+from types import SimpleNamespace
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from paanch import factors
+
+DAYS = pd.bdate_range("2020-01-01", periods=420)
+
+
+def toy(paths, rupees=None, universe=None):
+    """A market from price paths. High and low sit on the close unless a test changes them."""
+    close = pd.DataFrame(paths, DAYS)
+    rupees = pd.DataFrame(1e8, DAYS, close.columns) if rupees is None else pd.DataFrame(rupees, DAYS)
+    universe = pd.DataFrame(True, DAYS, close.columns) if universe is None else universe
+    return SimpleNamespace(open=close, high=close, low=close, close=close, rupees=rupees, universe=universe)
+
+
+def grow(rate, noise=0.0, seed=0):
+    """A price that grows by `rate` a day, with some noise so that its risk is not zero."""
+    steps = rate + noise * np.random.default_rng(seed).standard_normal(len(DAYS))
+    return 100 * np.cumprod(1 + steps)
+
+
+def test_ranks_go_up_to_100_and_never_reach_zero():
+    raw = pd.DataFrame([[1.0, 2.0, 3.0, 4.0]], columns=list("ABCD"))
+    assert factors.rank_in_universe(raw, raw > 0).iloc[0].tolist() == [25, 50, 75, 100]
