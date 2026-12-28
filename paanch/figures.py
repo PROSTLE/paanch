@@ -451,7 +451,7 @@ def modules(**_):
 @figure("runs")
 def runs(results, home, **_):
     """Every use of the held-back years, with the result it gave."""
-    c = Canvas(250, "Every use of the held-back years", "The rules were frozen on 27 December 2026. After that we fixed errors, never a rule.")
+    c = Canvas(250, "Every use of the held-back years", "The rules were frozen on 27 December 2026. Later runs fix errors. No factor, weight, threshold or limit changed.")
     steps = (("original", "First run", "rules frozen"), ("second", "Second run", "price data corrected"),
              ("third", "Third run", "whole shares, real prices"), ("", "Fourth run", "unfilled orders fixed"))
     c.line(130, 104, 730, 104, GREY, 2)
