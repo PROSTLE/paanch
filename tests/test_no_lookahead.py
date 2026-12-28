@@ -84,3 +84,21 @@ def test_the_rest_of_the_day_does_not_change_orders_placed_at_the_open(market, s
         assert bought[0] == bought[1]
         checked += len(bought[0])
     assert checked > 20
+
+
+def test_an_order_that_cannot_fill_does_not_pass_its_money_to_the_next_one(market, scores, cfg):
+    """Two orders, money for one. Whether the first stock trades below its open later in the day must not
+    change what the second order gets at the open. Found by an outside review (Change 8 in PLAN.md)."""
+    d, bought = 900, []
+    for low in (1.0, 0.97):                      # stuck at its upper limit all day, or trading lower later
+        tables = {f: getattr(market, f).copy() for f in ("open", "high", "low", "close")}
+        price = tables["close"].iloc[d - 1, 0] * 1.05
+        for f in tables:
+            tables[f].iloc[d, 0] = price * (low if f == "low" else 1)
+        bt = engine.Backtest(replace(market, **tables), scores, cfg, market.close.index[600], market.close.index[d])
+        bt.cash = 20_000
+        bt.to_buy = [(0, n, 19_000, 0.1, 1e6, 80, "") for n in (0, 1)]
+        bt.buy_at_open(d)
+        bought.append({n: lot.shares for (_, n), lot in bt.book.items()})
+    assert 0 not in bought[0] and bought[1][0] > 0          # the first order fills only if somebody sold
+    assert bought[0].get(1) == bought[1].get(1)

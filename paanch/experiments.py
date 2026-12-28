@@ -50,11 +50,25 @@ def tiny_changes(market, factors, cfg, start, end):
             for s in np.arange(0.0005, 0.00151, 0.0001)}
 
 
+def simpler_versions(cfg):
+    one = replace(cfg, factors=("momentum",))
+    return {"momentum only": replace(one, use_health=False), "momentum and market health": one,
+            "without volume conviction": replace(cfg, factors=tuple(f for f in cfg.factors if f != "conviction")),
+            "without market health": replace(cfg, use_health=False)}
+
+
 def momentum_only(market, factors, cfg, start, end):
     """Is the five-factor system worth its extra parts?"""
-    one = replace(cfg, factors=("momentum",))
-    return {"momentum only": _score(market, factors, replace(one, use_health=False), start, end),
-            "momentum and market health": _score(market, factors, one, start, end)}
+    v = simpler_versions(cfg)
+    return {k: _score(market, factors, v[k], start, end) for k in ("momentum only", "momentum and market health")}
+
+
+def simpler_across_costs(market, factors, cfg, start, end):
+    """The same question at 11 slippage settings, so one lucky run cannot decide it.
+
+    The 11 runs share the same prices, so they are not 11 independent tests.
+    """
+    return {k: tiny_changes(market, factors, c, start, end) for k, c in simpler_versions(cfg).items()}
 
 
 def factor_overlap(factors, cfg, start, end):

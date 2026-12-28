@@ -178,6 +178,26 @@ def table(head, rows):
 
 
 # ---- dashboard --------------------------------------------------------------
+def weekly_scores(market, scores, cfg, weeks):
+    """Every score of every week, small enough for one web page but exact enough to give the engine's decisions.
+
+    Scores are kept in steps of 1/600. Rounding them to whole numbers here once made the page disagree with
+    the engine 475 times. Round only what is shown.
+    """
+    size = cfg.universe_size
+    who = np.zeros((len(weeks), size), dtype="<u2")
+    values = np.full((len(weeks), size, len(cfg.factors)), 65535, dtype="<u2")      # 65535 means no data
+    for i, d in enumerate(weeks):
+        members = np.flatnonzero(market.universe.loc[d].to_numpy())[:size]
+        who[i, :len(members)] = members
+        for j, f in enumerate(cfg.factors):
+            v = scores[f].loc[d].to_numpy()[members]
+            values[i, :len(members), j] = np.where(np.isnan(v), 65535, np.round(np.nan_to_num(v) * 600))
+    return {"factors": list(cfg.factors), "tickers": list(market.close.columns), "size": size,
+            "weeks": [str(d.date()) for d in weeks], "health": scores["health"].loc[weeks].round(4).to_numpy().tolist(),
+            "who": base64.b64encode(who.tobytes()).decode(), "scores": base64.b64encode(values.tobytes()).decode()}
+
+
 def page_data(results, home, cfg):
     market = data.load(home / "data" / "prices.parquet", cfg)
     scores = factors.compute_all(market, cfg)
@@ -185,17 +205,6 @@ def page_data(results, home, cfg):
     days = market.close.loc[cfg.dev_start:end].index
     week = days.to_period("W")
     weeks = days[np.append(week[1:] != week[:-1], True)]
-    tickers = list(market.close.columns)
-    size = cfg.universe_size
-    who = np.zeros((len(weeks), size), dtype="<u2")
-    values = np.full((len(weeks), size, len(cfg.factors)), 255, dtype="u1")
-    for i, d in enumerate(weeks):
-        members = np.flatnonzero(market.universe.loc[d].to_numpy())[:size]
-        who[i, :len(members)] = members
-        for j, f in enumerate(cfg.factors):
-            v = scores[f].loc[d].to_numpy()[members]
-            values[i, :len(members), j] = np.where(np.isnan(v), 255, np.round(np.nan_to_num(v)))
-    health = scores["health"].loc[weeks].round(0).astype(int)
 
     periods = {}
     for name, r in results.items():
@@ -208,10 +217,7 @@ def page_data(results, home, cfg):
         periods[name] = {"summary": r, "dates": [str(d.date()) for d in weekly.index],
                          "curves": {k: weekly[k].round(0).tolist() for k in weekly},
                          "trades": t.to_numpy().tolist()}
-    return {"factors": list(cfg.factors), "tickers": tickers, "size": size,
-            "weeks": [str(d.date()) for d in weeks], "locked_start": cfg.locked_start,
-            "health": health.to_numpy().tolist(),
-            "who": base64.b64encode(who.tobytes()).decode(), "scores": base64.b64encode(values.tobytes()).decode(),
+    return {**weekly_scores(market, scores, cfg, weeks), "locked_start": cfg.locked_start,
             "rules": {"buy": cfg.buy_score, "sell": cfg.sell_score, "stop": cfg.health_stop, "half": cfg.health_half},
             "typical": {n: {k: median(v[k] for v in results[n]["tiny_changes"].values()) for k in ("return_per_year", "sharpe", "max_drawdown")}
                         for n in ("locked", "dev") if n in results},

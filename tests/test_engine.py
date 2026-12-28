@@ -48,6 +48,23 @@ def test_planned_loss_stays_inside_the_limit(result, cfg):
     assert (t.planned_loss <= cfg.risk_per_stock * t.money_then / cfg.sleeves * 1.001).all()
 
 
+def test_the_loss_at_the_stop_matches_the_plan(result, market, scores, cfg):
+    """Work the risk out again from the shares really bought and the distance to the stop.
+    Orders are sized from the evening's close, so only a cheaper open may push it above 1%."""
+    days = market.close.index
+    for t in result.trades.itertuples():
+        before = days[days.get_loc(t.bought) - 1]
+        distance = cfg.stop_atr * scores["atr"].at[before, t.ticker] * market.to_quoted.at[t.bought, t.ticker]
+        cheaper = max(1, market.close.at[before, t.ticker] / market.open.at[t.bought, t.ticker])
+        assert t.shares * distance <= cfg.risk_per_stock * t.money_then / cfg.sleeves * cheaper * 1.001
+
+
+def test_reasons_never_contradict_themselves(result):
+    """49.75 used to be written as "score fell to 50, below 50"."""
+    for limit in (50, 75, 25):
+        assert not result.decisions.reason.str.contains(f" {limit}, below {limit}| {limit} is below {limit}").any()
+
+
 def test_one_stock_stays_near_its_limit_across_all_sleeves(market, scores, cfg):
     """A stock may drift above 8% between reviews, but never by much."""
     days = market.close.index

@@ -62,6 +62,8 @@ def study(market, scores, cfg, start, end, rounds=1000):
         "how_often_it_matters": experiments.how_often_it_matters(market, scores, cfg, start, end),
         "same_trades_other_costs": experiments.same_trades_other_costs(result, cfg),
         "tiny_changes": experiments.tiny_changes(market, scores, cfg, start, end),
+        "simpler_across_costs": experiments.simpler_across_costs(market, scores, cfg, start, end),
+        "stop_risk": stop_risk(result, market, scores, cfg),
         "costs": experiments.higher_costs(market, scores, cfg, start, end),
         "nearby": experiments.nearby_settings(market, scores, cfg, start, end),
         "hidden_failures": experiments.hidden_failures(result, cfg, years),
@@ -84,6 +86,18 @@ def worst_lot(result, cfg):
     """Largest loss on one lot, as a share of its sleeve's money when we decided to buy it."""
     share = result.trades.profit / (result.trades.money_then / cfg.sleeves)
     return {"loss": float(share.min()), "over_limit": int((share < -1.1 * cfg.risk_per_stock).sum()), "lots": len(share)}
+
+
+def stop_risk(result, market, scores, cfg):
+    """What each lot would lose at its stop, worked out again from its shares and the average daily range.
+
+    Orders are sized the evening before, from the closing price. A cheaper open buys more shares, so this
+    can end up a little above the planned 1%.
+    """
+    t, atr = result.trades, scores["atr"].shift(1)       # the range known the evening before
+    risk = [x.shares * cfg.stop_atr * atr.at[x.bought, x.ticker] * market.to_quoted.at[x.bought, x.ticker]
+            / (x.money_then / cfg.sleeves) for x in t.itertuples()]
+    return {"largest": float(max(risk)), "above_limit": sum(r > cfg.risk_per_stock * (1 + 1e-9) for r in risk), "lots": len(risk)}
 
 
 def save(name, out, result, curves):

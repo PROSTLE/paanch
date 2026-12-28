@@ -173,7 +173,7 @@ footer { color: var(--soft); font-size: 12px; max-width: 80ch; margin-top: 8px; 
         <div class="grid">
           <div>
             <div class="card"><h2>Market health</h2><div class="row" style="margin-top:14px"><div class="big"><span id="health"></span><small> / 100</small></div><span id="state"></span></div><div class="band"><i id="needle"></i></div><p class="cap" id="means"></p><div id="vitals"></div></div>
-            <div class="card" id="rules"><h2>Change the rules</h2>
+            <div class="card" id="rules"><h2>Change the rules</h2><p class="cap" style="margin-top:2px">What if? This changes the answers for the chosen week. It does not rerun the backtest.</p>
               <label class="rule">Buy at a score of <b id="buyv"></b><input type="range" id="buy" min="55" max="95"></label>
               <label class="rule">Sell when it falls below <b id="sellv"></b><input type="range" id="sell" min="20" max="75"></label>
               <label class="rule">No new buys below health <b id="stopv"></b><input type="range" id="stop" min="0" max="80"></label>
@@ -235,8 +235,6 @@ const ICON = {
   gauge: svg('<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>'), cal: svg('<path d="M8 2v4M16 2v4M3 10h18"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="m9 16 2 2 4-4"/>') };
 const PAGES = [["results", "Results", "up"], ["decisions", "Decisions", "pulse"], ["factors", "Factors", "sliders"], ["luck", "Luck test", "dice"], ["trades", "Trades", "list"]];
 const MOMENTS = [["2020-03-20", null, "Covid crash"], ["2021-06-25", null, "2021 rally"], ["2023-01-06", "ADANIENT", "Adani, Jan 2023"], ["2025-04-04", null, "April 2025 fall"], [D.weeks[D.weeks.length - 1], null, "Last week in the data"]].filter(m => D.weeks.includes(m[0]));
-const bytes = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
-const who = new Uint16Array(bytes(D.who).buffer), marks = bytes(D.scores), F = D.factors.length;
 let page = "results", period = D.periods.locked ? "locked" : "dev", rules = { ...D.rules }, chosen = null, own = false;
 
 // ---- pages and the black bar
@@ -324,28 +322,23 @@ $("own").onclick = e => { if (e.target.dataset.own) { own = e.target.dataset.own
 $("pickfind").oninput = () => drawWeek();
 setRules();
 
-function weekStocks(w) {
-  const out = [], first = own ? "SELL" : "BUY";
-  for (let i = 0; i < D.size; i++) {
-    const at = (w * D.size + i) * F, s = [...marks.slice(at, at + F)].map(v => v === 255 ? null : v);
-    if (s.every(v => v === null)) continue;
-    out.push({ name: D.tickers[who[w * D.size + i]], s, d: decide(s, D.health[w][3], rules, own) });
-  }
-  return out.sort((a, b) => (b.d.action === first) - (a.d.action === first) || (own && a.d.action === "SELL" ? (a.d.score ?? 101) - (b.d.score ?? 101) : (b.d.score ?? -1) - (a.d.score ?? -1)));
+function sorted(w) {
+  const first = own ? "SELL" : "BUY";
+  return weekStocks(D, w, rules, own).sort((a, b) => (b.d.action === first) - (a.d.action === first) || (own && a.d.action === "SELL" ? (a.d.score ?? 101) - (b.d.score ?? 101) : (b.d.score ?? -1) - (a.d.score ?? -1)));
 }
 // 49.75 must not read as "50, below 50"
-const mark = v => v === null ? "" : v.toFixed([rules.buy, rules.sell].includes(Math.round(v)) && v < Math.round(v) ? 1 : 0);
+const mark = (v, limits = [rules.buy, rules.sell]) => v === null ? "" : v.toFixed(limits.includes(Math.round(v)) && v < Math.round(v) ? 1 : 0);
 const badge = a => `<span class="badge ${TONE[a]}">${a}</span>`;
-const meter = (name, v) => `<div class="meter"><div><span>${name}</span><b>${v === null ? "no data" : v}</b></div><div class="track"><i style="width:${v ?? 0}%"></i></div></div>`;
+const meter = (name, v) => `<div class="meter"><div><span>${name}</span><b>${v === null ? "no data" : Math.round(v)}</b></div><div class="track"><i style="width:${v ?? 0}%"></i></div></div>`;
 function drawWeek() {
-  const w = +$("week").value, h = D.health[w], list = weekStocks(w), good = list.filter(s => s.d.action === (own ? "SELL" : "BUY")).length;
+  const w = +$("week").value, h = D.health[w], list = sorted(w), good = list.filter(s => s.d.action === (own ? "SELL" : "BUY")).length;
   const blocked = list.filter(s => s.d.why === "good stock, unhealthy market").length;
   $("weekname").textContent = "Week ending " + day(D.weeks[w]);
   $("weekrole").textContent = D.weeks[w] >= D.locked_start ? "From the years held back while designing" : "From the years we designed on";
-  $("health").textContent = h[3]; $("needle").style.left = h[3] + "%";
+  $("health").textContent = mark(h[3], [rules.stop, D.rules.half]); $("needle").style.left = h[3] + "%";
   const no = !(h[3] >= rules.stop), half = h[3] < D.rules.half;
   $("state").innerHTML = no ? `<span class="badge bad">Stay out</span>` : half ? `<span class="badge care">Careful</span>` : `<span class="badge good">Healthy</span>`;
-  $("means").textContent = no ? "No new buys. At most half the money invested." : half ? "At most half the money invested." : "Free to invest fully.";
+  $("means").textContent = no ? "No new buys. The quarter of the money reviewed this week is cut to half." : half ? "The quarter of the money reviewed this week is cut to half. The rest follows in its own week." : "Free to invest fully.";
   $("vitals").innerHTML = meter("Breadth: stocks above their 200-day average", h[0]) + meter("Steadiness: how quiet the market is", h[1]) + meter("Independence: stocks moving on their own", h[2]);
   for (const k of ["buy", "sell", "stop"]) $(k + "v").textContent = rules[k];
   for (const b of $("own").children) b.setAttribute("aria-pressed", (b.dataset.own === "1") === own);
@@ -364,7 +357,7 @@ function detail(list) {
     <div class="ring" role="img" aria-label="Score ${v.toFixed(0)} of 100"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="var(--hair)" stroke-width="7"/><circle cx="36" cy="36" r="30" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - v / 100)}"/></svg><span>${mark(s.d.score)}</span></div></div>
     <div class="pair" style="margin-top:6px">${D.factors.map((f, i) => meter(QUESTION[f], s.s[i])).join("")}</div>`;
 }
-const pickRow = e => { const r = e.target.closest("tr[data-n]"); if (!r) return; chosen = r.dataset.n; for (const q of $("stocks").querySelectorAll("tr[data-n]")) q.setAttribute("aria-selected", q === r); detail(weekStocks(+$("week").value)); };
+const pickRow = e => { const r = e.target.closest("tr[data-n]"); if (!r) return; chosen = r.dataset.n; for (const q of $("stocks").querySelectorAll("tr[data-n]")) q.setAttribute("aria-selected", q === r); detail(sorted(+$("week").value)); };
 $("stocks").onclick = pickRow;
 $("stocks").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickRow(e); } };
 

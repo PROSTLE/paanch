@@ -8,4 +8,15 @@ function decide(scores, health, rules, held = false) {
   if (!(health >= rules.stop)) return { action: "STAY OUT", score, why: "good stock, unhealthy market" };
   return { action: "BUY", score, why: "strong score, healthy market" };
 }
-if (typeof module !== "undefined") module.exports = { decide };
+// Every stock judged in one week: its name, its scores (null when there is no data) and the decision.
+function weekStocks(D, w, rules, held) {
+  const read = b => new Uint16Array(Uint8Array.from(atob(b), c => c.charCodeAt(0)).buffer);
+  const who = D.whoList ??= read(D.who), marks = D.scoreList ??= read(D.scores), F = D.factors.length, out = [];
+  for (let i = 0; i < D.size; i++) {
+    const at = (w * D.size + i) * F, s = [...marks.slice(at, at + F)].map(v => v === 65535 ? null : v / 600);
+    if (s.every(v => v === null)) continue;
+    out.push({ name: D.tickers[who[w * D.size + i]], s, d: decide(s, D.health[w][3], rules, held) });
+  }
+  return out;
+}
+if (typeof module !== "undefined") module.exports = { decide, weekStocks };

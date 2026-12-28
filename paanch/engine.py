@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 from .costs import buy_cost, sell_cost
-from .decision import BUY, SELL, decide
+from .decision import BUY, SELL, decide, show
 
 
 @dataclass
@@ -128,7 +128,7 @@ class Backtest:
         for n in mine:
             weight = self.stock_value(n) / total
             if weight > cfg.max_weight:
-                self.to_sell.setdefault((sleeve, n), f"grew to {weight:.0%} of our money, above the "
+                self.to_sell.setdefault((sleeve, n), f"grew to {weight:.1%} of our money, above the "
                                                      f"{cfg.max_weight:.0%} limit for one stock")
 
         limit = total / cfg.sleeves
@@ -161,7 +161,7 @@ class Backtest:
             if held <= limit * 1.02:     # small tolerance, so price drift does not cause trades
                 break
             held -= self.book[k].value
-            self.to_sell[k] = f"market health fell to {health:.0f}, cutting to half invested, weakest first"
+            self.to_sell[k] = f"market health fell to {show(health, self.cfg.health_half)}, cutting this sleeve to half, weakest first"
 
     def size_order(self, d, n, total, room):
         """Rupees to spend on one lot: the smallest of five limits."""
@@ -185,16 +185,20 @@ class Backtest:
                 self.close_lot(key, d, self.o[d, key[1]], self.to_sell.pop(key))
 
     def buy_at_open(self, d):
-        cfg = self.cfg
+        """All orders go in before the open, so an order that cannot fill still ties up its money that morning."""
+        cfg, free = self.cfg, self.cash
         for sleeve, n, rupees, loss_rate, total, score, reason in self.to_buy:
-            if not self.can_buy(d, n):
+            if not self.has_price(d, n):
                 continue
             price, rate = self.o[d, n] * (1 + cfg.slippage), self.to_quoted[d, n]
             quoted = price * rate                                     # what one share cost on that day
-            shares = int(min(rupees, self.cash * 0.997) / quoted + 1e-9)      # keep a little for costs
+            shares = int(min(rupees, free * 0.997) / quoted + 1e-9)      # keep a little for costs
             if shares < 1:
                 continue
             paid = shares * quoted + buy_cost(shares * quoted, cfg)
+            free -= paid
+            if not self.can_buy(d, n):
+                continue
             self.cash -= paid
             self.book[sleeve, n] = Lot(shares, rate, d, quoted, paid, shares * quoted * loss_rate, total,
                                        price - cfg.stop_atr * self.atr[d - 1, n], price, price, score, reason)
@@ -229,7 +233,8 @@ class Backtest:
         return sum(lot.value for lot in self.book.values())
 
     # A stock at its circuit limit can show one price all day. Locked up, nobody sells
-    # to us. Locked down, nobody buys from us.
+    # to us. Locked down, nobody buys from us. We only have daily prices, so whether an
+    # order filled is judged from the whole day. It never decides which orders we send.
     def can_buy(self, d, n):
         return self.has_price(d, n) and (self.h[d, n] > self.l[d, n] or self.c[d, n] < self.c[d - 1, n])
 

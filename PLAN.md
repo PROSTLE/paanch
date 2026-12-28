@@ -149,3 +149,28 @@ Locked years: 19.2% a year, Sharpe 1.32, worst fall 21.9% (second run: 18.2%, 1.
 This is not an improvement. Eleven copies of the system that differ by 0.01% in slippage made from 15.0% to 19.2% a year in the locked years. Our run is the highest of them. The middle one made 17.8%, Sharpe 1.25, worst fall 23.7%, which is where the first run was. The middle numbers are now shown next to ours everywhere.
 
 Momentum alone still beats the five factors in the locked years (25.7%, 1.39, worst fall 30.1%) and still loses in the development years (13.4%, 0.92). The rules stay as they are, and so does the score: 2 of 3.
+
+---
+## Change 8 (28 Dec 2026, 8:25 AM): corrections from the second Codex review
+We checked every number in the review ourselves. All of those we could test were right.
+
+One fix in the engine:
+- **Money tied up by an order that cannot fill.** All orders are sent before the open. If a stock was stuck at its upper limit all day, the engine skipped that order and gave its money to the next one at the same open. It knew this only from the rest of the day. Now that money stays tied up for the morning. Before rerunning we checked the effect: the daily portfolio value does not change by a single rupee in either period. We only have daily prices, so whether an order filled is still judged from the whole day. It no longer decides anything else.
+
+Fixes outside the engine:
+- **The dashboard disagreed with the engine 475 times out of 210,000**, because it rounded scores to whole numbers before deciding. It now keeps scores exact and rounds only what it shows. A new test compares every real week with the engine: no disagreements.
+- Reasons such as "score fell to 50, below 50" now say 49.8.
+- We called the middle values of 11 runs "the middle run". The return and the fall came from two different runs. They are now called median values, and we no longer tell anyone what to expect.
+
+Wording that was stronger than the code:
+- **Market health.** We said that below 50 at most half the money is invested. In fact each quarter is cut to half at its own review, so the whole portfolio comes down over up to four weeks. On 23 January 2026 health was 46 and 95% was invested. After 20 of 72 low-health reviews, more than half was still invested the next day.
+- **8% in one stock** is a limit when buying, and a stock above it is sold at its next review. In between it can grow: the highest was 9.05%, and it was above 8% on 140 days.
+- **1% planned risk** is worked out from the evening's closing price. When the open is cheaper we get more shares, so 14 of 483 lots risked slightly more, 1.05% at most. We leave this as it is: enforcing it at the open would change the trades and mean another set of locked results, for a twentieth of a percent.
+- **20% trigger.** After the 13-week wait the count starts again from the new level. The system sold everything on 8 April 2025, 20.2% down, started buying again on 21 July and reached 21.9% below the old peak on 8 August.
+- "No trading rule changed" was too broad. No factor, weight, threshold or limit has changed since the first locked run. How prices, turnover and orders are handled has.
+
+Kept, and now stated: the depository fee is charged for each sleeve's sale, while a broker such as Zerodha charges once per stock per day, so ours is too high by about Rs 4,800 in 2023 to 2026. The equal-weight return is measured after its first purchase costs, which flatters it by 0.07 points a year.
+
+New question for both periods, chosen by the reviewer: do simpler versions beat us at all 11 slippage settings, or only at one? This can no longer change the rules.
+
+Both periods are run again. The run is recorded as the fourth use of the locked years. The score stays 2 of 3.

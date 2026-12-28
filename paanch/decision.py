@@ -32,14 +32,19 @@ def decide(scores, health, held, cfg):
 
     if held:
         if score < cfg.sell_score:
-            return Decision(SELL, score, f"score fell to {score:.0f}, below {cfg.sell_score:.0f}: {why}")
+            return Decision(SELL, score, f"score fell to {show(score, cfg.sell_score)}, below {cfg.sell_score:.0f}: {why}")
         return Decision(HOLD, score, f"score {score:.0f} is still {cfg.sell_score:.0f} or more: {why}")
 
     if score < cfg.buy_score:
-        return Decision(STAY_OUT, score, f"score {score:.0f} is below {cfg.buy_score:.0f}: {why}")
+        return Decision(STAY_OUT, score, f"score {show(score, cfg.buy_score)} is below {cfg.buy_score:.0f}: {why}")
     if cfg.use_health and not health >= cfg.health_stop:
-        return Decision(STAY_OUT, score, f"good stock, unhealthy market (health {health:.0f}): {why}")
+        return Decision(STAY_OUT, score, f"good stock, unhealthy market (health {show(health, cfg.health_stop)}): {why}")
     return Decision(BUY, score, f"score {score:.0f}: {why}")
+
+
+def show(value, limit):
+    """Whole numbers, except just under a limit: 49.75 must not read as "50, below 50"."""
+    return f"{value:.1f}" if value < limit <= round(value) else f"{value:.0f}"
 
 
 def explain(scores, factors):
