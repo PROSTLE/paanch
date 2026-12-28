@@ -256,7 +256,7 @@ def brain_data(home):
 
 def older_data(home):
     """The test on 2005 to 2014, if it was run."""
-    folder = home / "before2015" / "results"
+    first, folder = home / "before2015" / "results", home / "before2015" / "results" / "again"
     if not (folder / "result.json").exists():
         return None
     r, curve = json.loads((folder / "result.json").read_text()), pd.read_csv(folder / "equity.csv", index_col="date", parse_dates=True)
@@ -265,7 +265,7 @@ def older_data(home):
             "middle": {w: middle(runs) for w, runs in r["settings"].items()}, "better": {
                 w: [sum(r["settings"]["paanch"][s][k] > runs[s][k] for s in runs) for k in ("return_per_year", "sharpe", "max_drawdown")]
                 for w, runs in r["settings"].items()}, **{k: r[k] for k in ("crash", "by_year", "stocks", "pauses", "corrected")},
-            "left_alone": len(r["left_alone"]),
+            "first": json.loads((first / "result.json").read_text())["crash"]["paanch"]["change"],
             "events": json.loads((folder / "events.json").read_text()), "checks": json.loads((folder / "checks.json").read_text())}
 
 

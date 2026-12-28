@@ -22,7 +22,7 @@ Hear it think:
 python -m brain.think ADANIENT 2023-01-06
 ```
 
-The Brain page of the dashboard does the same in your browser, for any stock in any week.
+The Brain page of the dashboard does the same in your browser, for any stock in any week. Of 104,918 stock-weeks, every BUY is the same in both. In one week, 5 June 2020, two stocks tie exactly and the browser ranks them the other way round (EXIDEIND and GRASIM). That changes no answer on the page. We left the frozen brain as it is.
 
 ## Did it work?
 

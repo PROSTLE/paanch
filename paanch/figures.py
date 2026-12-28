@@ -154,7 +154,7 @@ def growth(curves, **_):
 @figure("crash")
 def crash(home, **_):
     """The years 2005 to 2014, with the 2008 crash. Every line starts at Rs 10 lakh, the index on the average stock."""
-    t = pd.read_csv(home / "before2015" / "results" / "equity.csv", index_col="date", parse_dates=True)[["paanch", "equal_weight", "nifty"]] / 1e5
+    t = pd.read_csv(home / "before2015" / "results" / "again" / "equity.csv", index_col="date", parse_dates=True)[["paanch", "equal_weight", "nifty"]] / 1e5
     t["nifty"] *= t.equal_weight[t.nifty.first_valid_index()] / t.nifty.dropna().iloc[0]
     t = t.iloc[::-5].iloc[::-1]
     c = Canvas(400, "The 2008 crash, with the same frozen rules", "What Rs 10 lakh became, 2005 to 2014. Shaded: January 2008 to March 2009. Each step up is a doubling.")

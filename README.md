@@ -21,7 +21,7 @@ Results for 2023 to 2026, after all costs. We held these years back while design
 
 - **What went well.** A better Sharpe ratio than holding all 200 stocks, and better than 98% of 1,000 runs with random scores.
 - **What did not.** The return is about the same as holding all 200 stocks. The lead in Sharpe ratio is within the range of luck. In these years a simpler version with two factors did better.
-- **In the 2008 crash.** The same frozen rules on 2005 to 2014, years this project had never touched: from January 2008 to March 2009 Paanch lost 30%, the average stock 65%. [More below](#what-if-it-had-met-the-2008-crash).
+- **In the 2008 crash.** A stress test of the same frozen rules on old prices: from January 2008 to March 2009 the average stock lost 65%. Paanch lost 25%, and between 23% and 30% over all runs. [How far to trust that](#a-stress-test-the-2008-crash).
 - **Score.** We fixed three tests before opening these years. The first run passed two of them. We kept that score after every later correction.
 
 ## How a week works
@@ -119,36 +119,37 @@ Momentum does most of the work. Market health lowers the risk. Volume conviction
 
 We gave the same engine random scores 1,000 times. Few did as well. That is encouraging, not proof: our lead over simply holding all 200 stocks could be anywhere from 0.31 worse to 0.74 better in Sharpe ratio, and that range includes zero.
 
-## What if it had met the 2008 crash?
+## A stress test: the 2008 crash
 
-Our main data starts in 2015. So we downloaded real NSE prices from 2003, wrote down what we would run and report, and ran the frozen rules once on 2005 to 2014.
+Our main data starts in 2015. So we downloaded real NSE prices from 2003 and ran the frozen rules on 2005 to 2014.
 
 <img src="docs/img/crash.svg" alt="What Rs 10 lakh became from 2005 to 2014. In 2008 the average stock and the NIFTY fall far more than Paanch" width="100%">
 
 | | January 2008 to March 2009 | A year, 2005 to 2014 | Sharpe ratio | Worst fall |
 | --- | --- | --- | --- | --- |
-| Paanch | −29.9% | 22.3% | 1.57 | 33.6% |
-| The brain alone | −23.7% | 20.6% | 1.48 | 27.4% |
-| All 200 stocks equally | −64.5% | 16.0% | 0.70 | 71.1% |
+| Paanch | −24.9% | 22.8% | 1.60 | 28.4% |
+| The brain alone | −23.3% | 19.9% | 1.43 | 27.1% |
+| All 200 stocks equally | −64.8% | 15.8% | 0.70 | 71.2% |
 | NIFTY 50 index | −50.8% | | | |
+| Paanch, first run | −29.9% | 22.3% | 1.57 | 33.6% |
 
-In January 2008 the stops cut the money at work from 65% to 39%. The 20% limit sold the rest after 11 February. A 13-week wait, low market health and more stops then kept most of it in cash. The price: in 2009 the average stock came back 131% and Paanch 45%. The worst fall was 34%, well past the 20% limit, because some money went back to work in June 2008 and lost again.
+In January 2008 the stops cut the money at work from 66% to 38%. The 20% limit sold the rest after 4 March. A 13-week wait, low market health and more stops then kept most of it in cash: 9% was invested on average until March 2009. The price: in 2009 the average stock came back 131% and Paanch 47%.
 
-Read it with care. Companies that 2008 killed cannot be downloaded any more, so every line looks better than it was, and the old prices needed repairs. [How we did it, and how we tried to break it](before2015/README.md).
+**How far to trust it.** Less than the results above. Our first run repaired old prices with the help of later ones and erased three real crashes. Codex found that. The second run uses only what was known each evening and keeps those crashes. Its loss in the crash is smaller mostly by chance: the 20% limit was reached on another day. Over all 22 runs the loss was between 23% and 30%. Companies that left the exchange are missing, and we do not know how much that changes. [Both runs, and how we tried to break them](before2015/README.md).
 
 ## Every crash and every new stock
 
-The dashboard is not about a few chosen events. A rule finds them: each time during our two tests that the average stock fell 10% or more, the 12 worst days of each test, and all 116 stocks that were new on the NSE since June 2015 and grew big enough to trade. Most were IPOs, some were split off from a parent or came over from the BSE. News headlines are only the labels, with a source for each in [`data/events.csv`](data/events.csv).
+The dashboard is not about a few chosen events. A rule finds them: each time during our two tests that the average stock fell 10% or more, the 12 worst days of each test, and all 116 stocks that first appeared in our prices after June 2015 and grew big enough to trade: IPOs, companies split off from a parent, and a few that came over from the BSE. We go by the first price in our data, not by the official listing date. News headlines are only the labels, with a source for each in [`data/events.csv`](data/events.csv).
 
 | Peak to bottom | What was in the news | Average stock | Paanch | NIFTY 50 |
 | --- | --- | --- | --- | --- |
 | March 2005 | No clear headline found | −11% | −4% |  |
 | Sep to Oct 2005 | Crackdown on manipulated small stocks | −16% | −7% |  |
-| May to Jun 2006 | Worldwide sell-off | −38% | −19% |  |
+| May to Jun 2006 | Worldwide sell-off | −38% | −20% |  |
 | Feb to Mar 2007 | China sell-off, disappointing Budget | −18% | −13% |  |
 | Jul to Aug 2007 | US home-loan crisis begins | −13% | −11% |  |
-| Jan 2008 to Mar 2009 | World financial crisis; Satyam fraud | −71% | −33% | −59% |
-| Nov 2010 to Dec 2011 | Rising interest rates, scams, Europe's debt crisis | −41% | −20% | −28% |
+| Jan 2008 to Mar 2009 | World financial crisis; Satyam fraud | −71% | −28% | −59% |
+| Nov 2010 to Dec 2011 | Rising interest rates, scams, Europe's debt crisis | −41% | −21% | −28% |
 | Nov to Dec 2016 | Demonetisation | −14% | −2% | −8% |
 | Jan 2018 to Mar 2020 | Budget: tax on long-term share gains; IL&FS defaults, lenders squeezed; Covid-19 | −51% | −25% | −24% |
 | Oct 2021 to Jun 2022 | War in Ukraine | −22% | −16% | −16% |

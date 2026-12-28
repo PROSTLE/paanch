@@ -17,7 +17,7 @@
 
 Our first run (18.1%, 1.26, 24.2%) passed two of three tests fixed beforehand and failed "smaller fall than equal weight". We then fixed errors and ran again. No factor, weight, threshold or limit changed, and the score stays 2 of 3.
 
-**The 2008 crash.** The same frozen rules on 2005 to 2014, years we had never touched, run once. From January 2008 to March 2009 Paanch lost 30%, the average stock 65%, the NIFTY 51%. Worst fall in the ten years: 34%, against 71% for all 200 stocks. It missed much of the 2009 rebound. Companies that died are missing, and old prices needed repairs.
+**Stress test: the 2008 crash.** The same frozen rules on old prices, 2005 to 2014. From January 2008 to March 2009 the average stock lost 65% and the NIFTY 51%. Paanch lost 25%, and between 23% and 30% over 22 runs with tiny changes. It missed much of the 2009 rebound. This is extra evidence, not proof: companies that left the exchange are missing, and our first run repaired old prices with later ones until Codex caught it.
 
 **What went against us.** Momentum with market health beat all five factors at 11 of 11 settings in 2023 to 2026, after losing at 11 of 11 in 2016 to 2022. Switching after seeing the held-back years would be cheating. Volume conviction is our weakest factor.
 
@@ -27,7 +27,7 @@ Our first run (18.1%, 1.26, 24.2%) passed two of three tests fixed beforehand an
 
 **A brain beside it.** It starts empty, stores how every stock turned out, recalls similar cases and grades itself. It beat 20 of 20 copies with scrambled memories on return, so it learned something. In 2023 to 2026, run once, it earned less than the rules at all 11 settings (medians 16.6% and 17.8%). The rules stay in charge.
 
-**AI log.** Claude wrote most of the code, tests and dashboard, did the research and suggested the market health factor. A second AI rebuilt the engine and got the same result. ChatGPT and Codex reviewed the work four times.
+**AI log.** Claude wrote most of the code, tests and dashboard, did the research and suggested the market health factor. A second AI rebuilt the engine and got the same result. ChatGPT and Codex reviewed the work five times.
 
 | What AI got wrong | What we changed |
 | --- | --- |
@@ -35,3 +35,4 @@ Our first run (18.1%, 1.26, 24.2%) passed two of three tests fixed beforehand an
 | A rule against fake jumps erased a real 32% crash | A checked list of events |
 | Later splits leaked into past decisions | Uses the price quoted that day |
 | The dashboard rounded scores: 475 wrong answers | Exact scores, tested on every week |
+| Repairs of 2005 to 2014 prices looked at later prices | Each day judged by that evening's prices |

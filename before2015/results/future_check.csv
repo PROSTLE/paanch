@@ -1,0 +1,11 @@
+repairs,future deleted after,scores compared,different scores,largest score difference,trades,same trades,largest difference in rupees
+repairs,2005-04-11,13508,339,0.38,80,False,322.34
+repairs,2008-01-22,151107,266,0.5,352,True,0.0
+repairs,2009-03-27,207922,4,0.06,456,True,0.0
+repairs,2011-06-21,318240,4,0.06,667,True,0.0
+repairs,2013-08-02,422744,178,0.38,815,True,0.0
+evening_repairs,2005-04-11,13506,2,0.12,80,True,0.0
+evening_repairs,2008-01-22,151112,132,0.19,383,True,0.0
+evening_repairs,2009-03-27,207931,0,0.0,458,True,0.0
+evening_repairs,2011-06-21,318254,0,0.0,667,True,0.0
+evening_repairs,2013-08-02,422759,0,0.0,820,True,0.0

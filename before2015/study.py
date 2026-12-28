@@ -194,7 +194,8 @@ def cut():
             full, short = (engine.run(x, y, cfg, START, until) for x, y in ((market, scores), (m, s)))
             t, u = (r.trades[future_check.SAME].sort_values(future_check.SAME[:3]).reset_index(drop=True) for r in (full, short))
             rows.append({"repairs": way.__name__, "future deleted after": until, "scores compared": int((a.notna() | b.notna()).loc[START:].sum().sum()),
-                         "different scores": int(wrong.loc[START:].sum().sum()), "trades": len(t), "same trades": t.equals(u),
+                         "different scores": int(wrong.loc[START:].sum().sum()),
+                         "largest score difference": round(float((a - b).loc[START:].abs().max().max()), 2), "trades": len(t), "same trades": t.equals(u),
                          "largest difference in rupees": round(float((full.equity - short.equity).abs().max()), 2)})
             print(rows[-1], flush=True)
     pd.DataFrame(rows).to_csv(OUT / "future_check.csv", index=False)
@@ -233,7 +234,12 @@ def check():
         runs["paanch"][f"{s:.2%}"] = measure(trade(seen.paanch, cfg, clean, clean_scores, START, END, s))
         e = evaluate.summary(baselines.equal_weight(clean, replace(cfg, slippage=s), START, END))
         runs["equal_weight"][f"{s:.2%}"] = {m: float(e[m]) for m in ("return_per_year", "sharpe", "max_drawdown")}
-    out = {"sharpe_lead": lead, "random": random, "ours": ours, "thrown_out": int(market.close.columns.isin(actions.ticker).sum()), "clean": runs}
+    # Small changes in slippage move the day the 20% limit is reached, and with it the loss in the crash.
+    crash, (_, old_market, old_scores, _, _) = {}, load(repairs)
+    for way, m, f in (("first", old_market, old_scores), ("again", market, scores)):
+        parts = [trade(Situation(m, f, cfg).paanch, cfg, m, f, START, END, s).equity.loc["2008-01-01":"2009-03-31"] for s in SLIPPAGE]
+        crash[way] = [round(float(p.iloc[-1] / p.iloc[0] - 1), 4) for p in parts]
+    out = {"sharpe_lead": lead, "random": random, "ours": ours, "crash": crash, "thrown_out": int(market.close.columns.isin(actions.ticker).sum()), "clean": runs}
     (AGAIN / "checks.json").write_text(json.dumps(out, indent=1, default=float))
     print("lead in Sharpe over equal weight, 90% range:", lead)
     print("the same system with random scores:", random)

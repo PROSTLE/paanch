@@ -11,7 +11,7 @@ AI did most of the typing in this project. This page says what it did, where it 
 | A second Claude, which had not seen the reasoning | Wrote its own version of the engine from the rules and compared. It matched to the rupee and found six problems |
 | A third Claude, which had not seen the work | Checked the brain: wrote its own version, matched all 104,918 decisions, and found claims that were too strong |
 | A fourth Claude, which had not seen the work | Checked the 2008 test against the raw prices |
-| ChatGPT and Codex | Reviewed the project four times: the summary once, the code twice, and the case for machine learning, with its own experiment |
+| ChatGPT and Codex | Reviewed the project five times: the summary once, the code twice, the case for machine learning, with its own experiment, and the 2008 test |
 
 No AI makes a trading decision in the official results. The rules are fixed and written in plain Python. The brain is an experiment beside them.
 
@@ -36,7 +36,9 @@ No AI makes a trading decision in the official results. The rules are fixed and 
 | "Weights that learn do worse", from one version of the idea | Codex wrote its own version and got a small win | Both are kept. A further test showed neither had learned anything |
 | "Every other jump is left alone" was our plan for the old prices. It would have handed out profits that never existed: a rise of 5,502% in one night | Reading the list of jumps before running anything | A stricter rule, fixed before the run |
 | "The 20% limit sold everything and low market health kept it in cash", about 2008 | A fourth Claude that had not seen the work | Only half the story: stops had sold part of it before, and a 13-week wait came after. Rewritten |
-| One repair of an old price took a probable real crash for a split (HUBTOWN, March 2009) | The same check | The result stays as it came out. The effect, about half a point, is written next to it |
+| The repairs of 2005 to 2014 prices looked at later prices, and we wrote that no decision did | Codex, by deleting the future: a stock that could not be bought became a BUY | New repairs that judge each day by that evening's prices, a second run, and a check that deletes the future |
+| The same repairs erased real crashes: HUBTOWN 2009, GTL 2011, Financial Technologies 2013 | The fourth Claude suspected the first, Codex found the others | A list of crashes confirmed by newspapers, which no repair may touch |
+| "Every line looks better than it was", because dead companies are missing | Codex | We do not know that. It can change the gap too. Rewritten |
 
 ## What we did not accept
 
