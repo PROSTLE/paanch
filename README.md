@@ -250,6 +250,18 @@ flowchart LR
 
 Reading it for the first time? Start with `decision.py`, then `factors.py`, then `engine.py`. [Words we use](docs/glossary.md).
 
+## Tests
+
+| File | Protects |
+| --- | --- |
+| `test_no_lookahead.py`, `test_future_check.py` | Tomorrow's prices never change today's answer |
+| `test_engine.py` | Money adds up, limits hold, gaps and circuit limits are handled |
+| `test_factors.py` | Each factor gives the obvious answer on a tiny market |
+| `test_decision.py` | Exact limits, missing data, reasons that make sense |
+| `test_data.py` | Splits, bonuses, demergers and fake holidays |
+| `test_costs.py`, `test_evaluate.py`, `test_baselines.py` | Charges, measures and rivals, against hand calculations |
+| `test_dashboard.py`, `test_documents.py` | The page and these documents say what the engine says |
+
 ## What the simulation cannot do
 
 - It has daily prices only. Whether an order filled at the open is judged from the whole day: a stock stuck at its upper limit all day cannot be bought.
