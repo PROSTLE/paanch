@@ -166,3 +166,7 @@ def test_no_sleeve_holds_more_than_its_limit(result, cfg):
     for day in result.equity.index[::20]:
         held = t[(t.bought <= day) & (t.sold > day)]
         assert held.empty or held.groupby("sleeve").size().max() <= cfg.max_positions
+
+
+def test_every_trade_has_two_reasons(result):
+    assert (result.trades.why_bought.str.len() > 10).all() and (result.trades.why_sold.str.len() > 5).all()
