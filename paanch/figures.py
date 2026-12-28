@@ -243,3 +243,28 @@ def factors(results, cfg, **_):
             c.text(x(v) + (7 if v >= 0 else -7), y + j * 18 + 12, f"{v:+.2f}".replace("-", "\u2212"), color=SOFT, anchor="start" if v >= 0 else "end")
     c.legend(384, [(YEARS["dev"], GREY), (YEARS["locked"], GREEN)])
     return c.svg()
+
+
+@figure("luck")
+def luck(results, **_):
+    """Our Sharpe ratio among 1,000 runs of the same engine with random scores."""
+    r = results["locked"]
+    v, ours, middle_run = r["random_scores"]["sharpes"], r["paanch"]["sharpe"], median(x["sharpe"] for x in r["tiny_changes"].values())
+    c = Canvas(330, f"Our Sharpe beats {r['random_scores']['beats_share_sharpe']:.0%} of {len(v):,} random runs",
+               "Same engine, stops, costs and market health. Only the stock scores are random. 2023 to 2026.")
+    low, high = math.floor(min(v) * 10), math.ceil(max(v) * 10)
+    bins = [0] * (high - low)
+    for q in v:
+        bins[min(int(math.floor(q * 10)) - low, len(bins) - 1)] += 1
+    x, y = scale(low, high, 40, 820), scale(0, max(bins), 278, 96)
+    for i, n in enumerate(bins):
+        c.box(x(low + i) + 1, y(n), x(1) - x(0) - 2, y(0) - y(n), "#d1d5db", 4)
+        if (low + i) % 2 == 0:
+            c.text(x(low + i), 296, f"{(low + i) / 10:.1f}".replace("-", "\u2212"), color=SOFT, anchor="middle")
+    c.line(40, 278, 820, 278, GREY)
+    c.text(430, 316, "Sharpe ratio", color=SOFT, anchor="middle")
+    for value, words, top, dash in ((ours, f"Paanch {ours:.2f}", 90, ""), (middle_run, f"Median of 11 settings {middle_run:.2f}", 112, "4 3")):
+        c.line(x(value * 10), top - 8, x(value * 10), 278, GREEN, 2.5 if not dash else 1.5, dash)
+    c.text(x(ours * 10) + 8, 94, f"Paanch {ours:.2f}", size=14, weight=700)
+    c.text(x(middle_run * 10) - 8, 116, f"median of 11 settings {middle_run:.2f}", color=SOFT, anchor="end")
+    return c.svg()
