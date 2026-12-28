@@ -271,5 +271,11 @@ Reading it for the first time? Start with `decision.py`, then `factors.py`, then
 - **Spin-offs are simplified.** We assume the new companies' shares were put back into the old one. In the trade files `sell_price` is what one share bought then had become worth, not the price on the screen that day.
 - **Fees are on the high side.** We charge the depository fee for each sleeve's sale. A broker charges it once per stock per day.
 
+## How AI was used
+
+AI wrote most of the code and got several things wrong. [The log](docs/ai-log.md) says who did what, what was wrong, how it was found, and which AI suggestions we turned down. No AI makes a trading decision.
+
+---
+
 Not investment advice. No real money was used.
 
