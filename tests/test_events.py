@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 
-from before2015.study import forgotten_splits
+from before2015.study import repairs
 from paanch import events
 from paanch.config import Config
 
@@ -50,14 +50,19 @@ def test_every_named_event_has_a_source_and_every_worst_day_a_name():
 def test_a_forgotten_split_is_put_right_and_a_crash_is_not():
     days, rng = pd.bdate_range("2004-01-01", periods=700), np.random.default_rng(0)
     frames = []
-    for name in ("SPLIT", "CRASH", "PLAIN"):
+    for name in ("SPLIT", "CRASH", "FAULT", "SPIKE", "PLAIN"):
         close = 100 * np.exp(np.cumsum(rng.normal(0, 0.01, len(days))))
         open_ = close.copy()
         if name == "SPLIT":
             close[500:], open_[500:] = close[500:] / 5, open_[500:] / 5      # a split into five
         if name == "CRASH":
             close[500:], open_[500:] = close[500:] * 0.58, open_[500:] * 0.58      # bad news: no simple ratio
+        if name == "FAULT":
+            close[500:], open_[500:] = close[500:] * 9.3, open_[500:] * 9.3      # nothing rises nine times overnight
+        if name == "SPIKE":
+            close[600], open_[600] = close[600] * 5, open_[600] * 5      # one mad row
         frames.append(pd.DataFrame({"date": days, "ticker": name, "open": open_, "high": np.maximum(open_, close) * 1.001,
                                     "low": np.minimum(open_, close) * 0.999, "close": close, "adj_close": close, "volume": 1e6}))
-    found = forgotten_splits(pd.concat(frames, ignore_index=True), Config())
-    assert found.ticker.tolist() == ["SPLIT"] and found.ratio.tolist() == [5.0]
+    found = repairs(pd.concat(frames, ignore_index=True), Config())
+    assert dict(zip(found.ticker, found.kind)) == {"SPLIT": "split", "FAULT": "demerger or fault", "SPIKE": "bad price"}
+    assert len(found) == 3 and found.ratio.dropna().tolist() == [5.0]

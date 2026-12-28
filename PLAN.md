@@ -242,3 +242,11 @@ Harshit asked why the project shows only recent events, and what about 2008. Our
 - We use today's costs. Trading was dearer then.
 
 Nothing will be changed because of the result.
+
+**Changed at 12:51 PM, before anything was run.** The old prices are here: 1,137 stocks, 528 of them ever in the top 200, none missing that our 2015 file has. We looked at the prices only, not at any result, and they are dirtier than we thought. Hindustan Zinc "rises" 5,502% in one night, HCC 833% and then falls 90%. Leaving those alone would hand out profits that never existed, so the plan above is not good enough. The full rule is now:
+1. A row whose price is more than 50% away from the middle price of the days around it, or that moves more than half within one day, is removed.
+2. A fall of more than 25% overnight that matches a simple split ratio and is still there a week later is a split, as planned.
+3. Any other overnight move above 50%, up or down, is a demerger or a fault. Nobody gains or loses from it. One exception, because the newspapers confirm it: Unitech, down 51% on 24 October 2008.
+4. A fall that such a move undoes within two weeks belongs to the same fault.
+
+Everything else stays, crashes included. After this, every daily move above 30% that is left was read through once. The big ones we recognised are real: the crash days of January and October 2008, IGL in April 2012, United Spirits in November 2012.

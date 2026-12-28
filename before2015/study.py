@@ -23,31 +23,56 @@ OUT = HOME / "before2015" / "results"
 PRICES, SPLITS = HOME / "data" / "older.parquet", OUT / "splits.csv"
 START, END = "2005-01-01", "2014-12-31"
 SIMPLE = np.array([1 / 2, 1 / 3, 2 / 3, 1 / 4, 1 / 5, 2 / 5, 1 / 10, 1 / 20])      # what a split or bonus can do to a price
+LARGEST = 0.5                                  # an overnight move above this is not a real one ...
+REAL = {("2008-10-27", "UNITECH")}             # ... except here: down 51% on 24 October 2008 (Tribune, Business Standard)
 
 
-def forgotten_splits(long, cfg):
-    """Overnight falls that look exactly like a split or bonus Yahoo did not take out.
+def broken_prices(long):
+    """Rows with a price that cannot be: a spike that is gone again days later, or a price that moves
+    more than half within one day. Removed before anything else is worked out."""
+    close = long.pivot(index="date", columns="ticker", values="close").astype("float64")
+    usual = close.apply(lambda c: c.dropna().rolling(11, center=True, min_periods=6).median()).reindex(close.index)
+    spike = (close / usual - 1).stack()
+    spike = spike[(spike > LARGEST) | (spike < -LARGEST)].index
+    inside = long[(long.open / long.close > 1 + LARGEST) | (long.open / long.close < 1 - LARGEST) | (long.close / long.open > 1 + LARGEST)]
+    rows = sorted(set(spike) | set(zip(inside.date, inside.ticker)))
+    return pd.DataFrame([{"date": d, "ticker": n, "kind": "bad price", "ratio": np.nan} for d, n in rows if n not in data.INDEX_NAMES])
 
-    Fixed before any result was seen: a fall of more than 25% within 4% of a simple ratio, that is still
-    there a week later. Every other jump is left alone, crashes included.
+
+def repairs(long, cfg):
+    """What we put right in the old prices. Fixed before any result was seen (PLAN.md, "The 2008 test").
+
+    1. Broken rows are removed.
+    2. An overnight fall of more than 25% within 4% of a simple ratio, still there a week later: a split.
+    3. Any other overnight move of more than 50%, up or down: a demerger or a fault in the data, so nobody gains
+       or loses from it. The exception is Unitech in October 2008, which the newspapers confirm.
+    4. A fall that such a move undoes within two weeks belongs to the same fault.
+    Every other jump is left alone, crashes included.
     """
-    market = data.build(long, cfg)
-    known = {(g["date"], g["ticker"]) for g in market.log["unexplained_gaps"]}
-    found = []
-    for day, name in known:
-        d = market.close.index.get_loc(pd.Timestamp(day))
+    broken = broken_prices(long)
+    market = data.build(long, cfg, broken)
+    found, falls = [], []
+    for g in market.log["unexplained_gaps"]:
+        day, name = pd.Timestamp(g["date"]), g["ticker"]
+        d = market.close.index.get_loc(day)
         before, after = market.close[name].iloc[max(0, d - 5):d].median(), market.close[name].iloc[d:d + 5].median()
         step = market.open[name].iloc[d] / market.close[name].iloc[:d].ffill().iloc[-1]
         ratio = SIMPLE[np.argmin(np.abs(SIMPLE / step - 1))]
         if step < 0.75 and abs(step / ratio - 1) < 0.04 and abs(after / before / ratio - 1) < 0.10:
-            found.append({"date": pd.Timestamp(day), "ticker": name, "kind": "missing in yahoo", "ratio": round(1 / ratio, 4)})
-    return pd.DataFrame(found, columns=["date", "ticker", "kind", "ratio"]).sort_values(["date", "ticker"], ignore_index=True)
+            found.append({"date": day, "ticker": name, "kind": "split", "ratio": round(1 / ratio, 4)})
+        elif abs(step - 1) > LARGEST and (g["date"], name) not in REAL:
+            found.append({"date": day, "ticker": name, "kind": "demerger or fault", "ratio": np.nan})
+            found += [{"date": f, "ticker": name, "kind": "demerger or fault", "ratio": np.nan} for f, n, fall in falls
+                      if n == name and (day - f).days <= 14 and abs(fall * step - 1) < 0.10]
+        elif step < 0.75:
+            falls.append((day, name, step))
+    return pd.concat([broken, pd.DataFrame(found, columns=["date", "ticker", "kind", "ratio"])]).sort_values(["date", "ticker"], ignore_index=True)
 
 
 def load():
     cfg = replace(Config(), dev_start=START, dev_end=END)
     long = pd.read_parquet(PRICES, filters=[("date", "<=", pd.Timestamp(END))])
-    actions = forgotten_splits(long, cfg)
+    actions = repairs(long, cfg)
     market = data.build(long, cfg, actions, pd.read_csv(SPLITS, parse_dates=["date"]))
     index = long[long.ticker == "^NSEI"].set_index("date").close.reindex(market.close.index).ffill()
     return cfg, market, factors.compute_all(market, cfg), actions, index
@@ -77,7 +102,7 @@ def run():
     actions.to_csv(OUT / "corrected.csv", index=False)
     seen = Situation(market, scores, cfg)
     alone, team, _, record = live(seen)
-    out = {"period": [START, END], "stocks": int(market.close.shape[1]), "corrected": len(actions),
+    out = {"period": [START, END], "stocks": int(market.close.shape[1]), "corrected": actions.kind.value_counts().to_dict(),
            "left_alone": [g for g in market.log["unexplained_gaps"]], "settings": {}, "pauses": {}}
     curves, invested = {}, {}
     for who, table in (("paanch", seen.paanch), ("brain", alone), ("team", team)):
