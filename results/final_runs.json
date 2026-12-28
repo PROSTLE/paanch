@@ -18,5 +18,12 @@
   "rules": "833d0398b406",
   "sharpe": 1.3178362611055336,
   "note": "Third use. Share counts now use the price quoted that day (PLAN.md, change 7). No trading rule changed."
+ },
+ {
+  "time": "2026-12-28T02:47:38+00:00",
+  "commit": "c0e79741f3336aa341f93206993a2a3e25f2bfbe",
+  "rules": "833d0398b406",
+  "sharpe": 1.3178362611055336,
+  "note": "Fourth use. An order that cannot fill no longer passes its money to the next one (PLAN.md, change 8). No factor, weight, threshold or limit changed."
  }
 ]

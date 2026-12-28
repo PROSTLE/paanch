@@ -174,3 +174,17 @@ Kept, and now stated: the depository fee is charged for each sleeve's sale, whil
 New question for both periods, chosen by the reviewer: do simpler versions beat us at all 11 slippage settings, or only at one? This can no longer change the rules.
 
 Both periods are run again. The run is recorded as the fourth use of the locked years. The score stays 2 of 3.
+
+### Result of the fourth run
+Nothing moved: 19.2% a year, Sharpe 1.32, worst fall 21.9% in the locked years, 14.5%, 1.13 and 25.1% in the development years, the same as the third run.
+
+Simpler versions, at 11 slippage settings each. "Better" means better than all five at the same setting.
+
+| | 2016 to 2022: better return, better Sharpe | 2023 to 2026: better return, better Sharpe |
+| --- | --- | --- |
+| Momentum only | 3 of 11, 0 of 11 | 11 of 11, 11 of 11 |
+| Momentum and market health | 0 of 11, 0 of 11 | 11 of 11, 11 of 11 |
+| Without volume conviction | 3 of 11, 7 of 11 | 11 of 11, 11 of 11 |
+| Without market health | 3 of 11, 0 of 11 | 11 of 11, 1 of 11 |
+
+Market health is the factor with the clearest case: without it the return is higher in the locked years, but the Sharpe is worse and the fall is deeper. Volume conviction has the weakest: it did not clearly help even in the years we designed on. In a next version it would be the first to go, tested on years nobody has seen.

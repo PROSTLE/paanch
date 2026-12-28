@@ -25,7 +25,7 @@ python run.py report        # rebuild REPORT.md and the dashboard
 python -m pytest            # tests
 ```
 
-`python run.py final` uses the locked years, 2023 to 2026. It refuses to run on uncommitted code and records every run in `results/final_runs.json`. We have used it three times: once with the frozen rules, once after fixing errors in the price data, and once after fixing how share counts were worked out. No trading rule changed in between. All three results are in the report. The first is kept in `results/original/` and decides whether we passed our own tests.
+`python run.py final` uses the locked years, 2023 to 2026. It refuses to run on uncommitted code and records every run in `results/final_runs.json`. We have used it four times: once with the frozen rules, then after fixing errors in the price data, in how share counts were worked out, and in how unfilled orders tie up money. No factor, weight, threshold or limit changed in between. All four results are in the report. The first is kept in `results/original/` and decides whether we passed our own tests.
 
 Prices are not in this repository because Yahoo's terms restrict sharing them. Yahoo sometimes revises old prices, so a fresh download can change results slightly. One session, 18 March 2025, is rebuilt from hourly prices that Yahoo keeps for only two years.
 
@@ -50,18 +50,25 @@ The first four are ranked from 0 to 100 against the other 199 stocks and average
 | Step | Rule |
 | --- | --- |
 | Buy | Score 75 or more, and market health 25 or more |
-| Sell | Score below 50, stop hit, out of the top 200, grown past 8% of the money, or circuit breaker |
-| Size | Smallest of: 1% of money at risk, 8% of money in one stock, 1% of the stock's daily trading |
+| Sell | Score below 50, stop hit, out of the top 200, above 8% of the money at its review, or circuit breaker |
+| Size | Smallest of: 1% of money at risk, 8% of money in one stock, 1% of the stock's daily trading. These are limits when buying. A stock can grow past 8% between reviews (9.05% at most in 2023 to 2026), and a cheaper open can take the risk slightly past 1% (1.05% at most) |
 | Stop | 5 average daily ranges below the buying price |
-| Sick market | Health below 50: at most half invested. Below 25: no new buys |
-| Drawdown trigger | Whole portfolio 20% below its peak: sell everything at the next open, wait 13 weeks. Losses can go past 20% before the sales happen |
+| Sick market | Health below 50: the sleeve under review is cut to half. The other three follow in their own weeks, so the whole portfolio comes down over up to four weeks. Below 25: also no new buys |
+| Drawdown trigger | Whole portfolio 20% below its peak: sell everything at the next open, wait 13 weeks, then count from the new level. So the fall from the old peak can go past 20%: in April 2025 it sold at 20.2% down, bought again in July and reached 21.9% in August |
 | Timing | The money is in four sleeves. One sleeve is reviewed each week, in turn. Trades happen at the next open |
 
 Every number lives in `paanch/config.py`.
 
 Market health compares today with the last 756 sessions. Prices start in January 2015, so before early 2019 it uses the history available, at least 126 sessions. It never looks forward.
 
-Costs are NSE delivery rates for December 2026 plus 0.10% slippage, which is our estimate. The depository fee is Rs 20 plus GST per sale. Some brokers charge less, so this is on the high side.
+Costs are NSE delivery rates for December 2026 plus 0.10% slippage, which is our estimate. The depository fee is Rs 20 plus GST for every sleeve that sells. Zerodha charges Rs 15.34 per stock per day, so ours is on the high side.
+
+## What the simulation cannot do
+
+- It has daily prices only. Whether an order filled at the open is judged from the whole day: a stock stuck at its upper limit all day cannot be bought.
+- Old quoted prices are rebuilt from Yahoo's split list. For 38 stocks they are approximate.
+- In the trade files, `buy_price` is the price quoted that day. `sell_price` is what one share bought then had become worth, with later splits, dividends and spin-offs counted in. It is not the price on the screen that day. After a spin-off we assume the new companies' shares were put back into the old one. Vedanta holders really got shares in four new companies.
+- Companies that failed are missing from the data.
 
 ## Where things are
 

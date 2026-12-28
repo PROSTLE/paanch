@@ -26,13 +26,13 @@ class Config:
     use_health: bool = True
     buy_score: float = 75
     sell_score: float = 50
-    health_half: float = 50      # below this, at most half the money is invested
+    health_half: float = 50      # below this, the sleeve under review is cut to half
     health_stop: float = 25      # below this, no new buys
 
     # Risk
     capital: float = 1_000_000
     max_positions: int = 15      # per sleeve
-    max_weight: float = 0.08     # one stock, across all sleeves
+    max_weight: float = 0.08     # one stock across all sleeves, checked when buying and at reviews
     max_volume_share: float = 0.01
     risk_per_stock: float = 0.01 # across all sleeves
     atr_days: int = 20

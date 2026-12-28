@@ -42,16 +42,12 @@ def markdown(results, home, cfg):
                              f"{r[k]['sharpe_over_cash']:.2f}", pct(r[k]["max_drawdown"]),
                              f"{r[k]['months_hit_target']:.0%}"] for k in NAMES if k in r]))
         parts.append("\n" + typical(r))
-        extra = r["momentum_only"]
-        parts.append("\nSimpler versions of our own system:\n")
-        parts.append(table(["", "Return a year", "Sharpe", "Largest drawdown"],
-                           [["All five factors", pct(s["return_per_year"]), f"{s['sharpe']:.2f}", pct(s["max_drawdown"])]]
-                           + [[k.capitalize(), pct(v["return_per_year"]), f"{v['sharpe']:.2f}", pct(v["max_drawdown"])] for k, v in extra.items()]))
-        if extra["momentum only"]["sharpe"] > s["sharpe"]:
-            parts.append("\nIn these years momentum alone did better than our five-factor system on return and Sharpe ratio, with a deeper "
-                         "fall. The other factors did not earn their place here. We learned this after the rules were frozen and did not switch.\n")
+        parts.append(simpler(r))
+        still_open = pd.read_csv(home / "results" / f"{name}_trades.csv").query("why_sold.str.contains('still open')")
         parts.append(f"\n- Win rate: {s['win_rate']:.0%} of {s['trades']} trades. Average win {pct(s['average_win'])}, "
                      f"average loss {pct(s['average_loss'])}, average holding time {s['average_days_held']:.0f} sessions."
+                     f"\n- {len(still_open)} of those trades were still open when the test ended. They are valued at the last close, after "
+                     f"selling costs, and hold Rs {still_open.profit.sum():,.0f} of the profit."
                      f"\n- Money invested on average: {r['average_invested']:.0%}. The rest sat in cash and earned nothing."
                      f"\n- Luck test: Sharpe beats {luck['beats_share_sharpe']:.1%} of {luck['rounds']} runs with random scores "
                      f"(average {luck['average_sharpe']:.2f}, best {luck['best_sharpe']:.2f}). p-value {luck['p_value']:.3f}. The random runs "
@@ -70,10 +66,13 @@ def markdown(results, home, cfg):
         parts.append("\n### Against the targets\n")
         parts.append(table(["Limit or target", "Set at", "What happened"], [
             ["Monthly profit target", pct(cfg.monthly_target), f"hit in {s['months_hit_target']:.0%} of months, average month {pct(s['average_month'], 2)}"],
-            ["Planned loss on one lot if its stop is hit", f"{cfg.risk_per_stock:.0%} of its sleeve's money",
+            ["Planned loss on one lot if its stop is hit", f"{cfg.risk_per_stock:.0%} of its sleeve's money, worked out the evening before",
+             f"a cheaper open took {r['stop_risk']['above_limit']:.0f} of {r['stop_risk']['lots']} lots above it, {pct(r['stop_risk']['largest'], 2)} at most"],
+            ["Real loss on one lot", "no limit, a price can jump past the stop",
              f"worst was {pct(-r['worst_lot']['loss'])}; {r['worst_lot']['over_limit']} of {r['worst_lot']['lots']} lots lost more than 1.1%, from price gaps past the stop"],
             ["Drawdown that triggers selling everything", f"{cfg.max_drawdown:.0%} from the peak",
-             f"worst was {pct(-s['max_drawdown'])}; circuit breaker fired on: {', '.join(r['pauses']) or 'never'}"]]))
+             f"worst was {pct(-s['max_drawdown'])}; circuit breaker fired on: {', '.join(r['pauses']) or 'never'}. "
+             "It sells at the next open. After the 13-week wait it counts from the new level, so the fall from the old peak can go past 20%"]]))
         parts.append("\n### Profit by year\n")
         years = r["by_year"]
         parts.append(table(["Year"] + [NAMES[k] for k in years], [[y] + [pct(years[k][y]) for k in years] for y in years["paanch"]]))
@@ -109,16 +108,36 @@ def markdown(results, home, cfg):
     return "\n".join(parts) + "\n"
 
 
+def middle(runs):
+    """The median of each measure on its own. No single run need have all three."""
+    return {k: median(v[k] for v in runs.values()) for k in ("return_per_year", "sharpe", "max_drawdown")}
+
+
 def typical(r):
     """The result depends a little on luck with rounding. Say where our run sits among near-identical ones."""
-    runs = list(r["tiny_changes"].values())
-    ours, worse = r["paanch"], sum(v["return_per_year"] < r["paanch"]["return_per_year"] - 1e-9 for v in runs)
-    middle = {k: median(v[k] for v in runs) for k in ("return_per_year", "sharpe", "max_drawdown")}
-    low, high = min(v["return_per_year"] for v in runs), max(v["return_per_year"] for v in runs)
-    return (f"**Read our row with care.** We ran {len(runs)} copies of the system that differ only by 0.01% in slippage. They made from "
-            f"{pct(low)} to {pct(high)} a year. The middle one made {pct(middle['return_per_year'])}, Sharpe {middle['sharpe']:.2f}, largest "
-            f"drawdown {pct(middle['max_drawdown'])}. The run in the table ({pct(ours['return_per_year'])}) beat {worse} of the "
-            f"{len(runs) - 1} others, so the middle one is the fairer guess of what the rules do.\n")
+    runs, ours = r["tiny_changes"], r["paanch"]["return_per_year"]
+    returns, m = [v["return_per_year"] for v in runs.values()], middle(runs)
+    return (f"**Read our row with care.** We ran the system at {len(runs)} slippage settings, 0.01% apart. The return went from "
+            f"{pct(min(returns))} to {pct(max(returns))} a year. The median return is {pct(m['return_per_year'])}, the median Sharpe "
+            f"{m['sharpe']:.2f} and the median largest drawdown {pct(m['max_drawdown'])}. Our setting, {pct(ours)}, came out above "
+            f"{sum(x < ours - 1e-9 for x in returns)} of the other {len(runs) - 1}. The medians say more about the rules than that one run. "
+            "They are not a forecast.\n")
+
+
+def simpler(r):
+    """Our system against simpler versions of itself, at the same 11 slippage settings."""
+    ours, rows = r["tiny_changes"], []
+    for name, runs in {"all five factors": ours, **r["simpler_across_costs"]}.items():
+        m, row = middle(runs), []
+        for k in m:
+            row.append("" if runs is ours else f"{sum(runs[s][k] > ours[s][k] for s in ours)} of {len(ours)}")
+        rows.append([name.capitalize(), pct(m["return_per_year"]), f"{m['sharpe']:.2f}", pct(m["max_drawdown"]), *row])
+    return ("\n### Do we need all five?\n\nMedians over the same 11 slippage settings, and how often each version did better than all five. "
+            "The 11 settings share the same prices, so they are not 11 independent tests.\n\n"
+            + table(["", "Return a year", "Sharpe", "Largest drawdown", "Better return", "Better Sharpe", "Smaller drawdown"], rows)
+            + "\n\nThe answer flips between the two periods. Momentum with market health lost to all five on return and Sharpe at every setting in "
+            "2016 to 2022, and won at every setting in 2023 to 2026. We saw the second half only after the rules were frozen, so we did not "
+            "switch. Volume conviction is our weakest factor: it did not clearly help even in the years we designed on.\n")
 
 
 def success_tests(corrected, home):
@@ -127,7 +146,7 @@ def success_tests(corrected, home):
     later = success_rows(corrected)
     return (f"\n## Did it pass? {sum(ok for _, ok, _ in first)} of 3\n\nWe set the first two tests before the first backtest. "
             "The third was made stricter later, before the locked run (Change 4 in PLAN.md). The score comes from the first locked run only. "
-            "After the data errors were fixed, the second test would pass by a hair. We do not count that: it is a second look at "
+            "After the errors were fixed, the second test would pass by a hair. We do not count that: it is a second look at "
             "the same years, and the gap is far smaller than the noise.\n\n"
             + table(["Test", "First run", "Numbers", "After corrections"],
                     [[t, "passed" if ok else "**failed**", n, m] for (t, ok, n), (_, _, m) in zip(first, later)]) + "\n")
@@ -140,13 +159,14 @@ def before_and_after(results, home):
     rows = []
     for n, years in (("locked", "2023 to 2026"), ("dev", "2016 to 2022")):
         for label, r in (("1. first run", saved("original", n)), ("2. price data corrected", saved("second", n)),
-                         ("3. whole shares at real prices", results[n])):
+                         ("3. whole shares at real prices", saved("third", n)), ("4. unfilled orders keep their money", results[n])):
             s, e = r["paanch"], r["equal_weight"]
             rows.append([years, label, pct(s["return_per_year"]), f"{s['sharpe']:.2f}", pct(s["max_drawdown"]),
                          pct(e["return_per_year"]), f"{e['sharpe']:.2f}", pct(e["max_drawdown"])])
     return ("\n## First run and corrected results\n\nThe locked years were run once with the frozen rules. Outside reviews then "
             "led us to errors in the price data and the order rules (Change 6 in PLAN.md) and in how share counts were worked out "
-            "(Change 7). We fixed them, changed no trading rule, and ran again each time, so the locked years have been used three times. "
+            "(Change 7). A last fix to the order rules changed nothing (Change 8). No factor, weight, threshold or limit changed at any "
+            "point. We ran again each time, so the locked years have been used four times. "
             "The differences between the versions are no larger than the noise described below.\n\n"
             + table(["Years", "Version", "Paanch a year", "Sharpe", "Largest drawdown", "Equal weight a year", "Sharpe",
                      "Largest drawdown"], rows) + "\n")
@@ -219,7 +239,8 @@ def page_data(results, home, cfg):
                          "trades": t.to_numpy().tolist()}
     return {**weekly_scores(market, scores, cfg, weeks), "locked_start": cfg.locked_start,
             "rules": {"buy": cfg.buy_score, "sell": cfg.sell_score, "stop": cfg.health_stop, "half": cfg.health_half},
-            "typical": {n: {k: median(v[k] for v in results[n]["tiny_changes"].values()) for k in ("return_per_year", "sharpe", "max_drawdown")}
-                        for n in ("locked", "dev") if n in results},
+            "typical": {n: middle(r["tiny_changes"]) for n, r in results.items()},
+            "simpler": {n: [[name, middle(runs), sum(runs[s]["sharpe"] > r["tiny_changes"][s]["sharpe"] for s in runs)]
+                            for name, runs in r["simpler_across_costs"].items()] for n, r in results.items()},
             "original": json.loads((home / "results" / "original" / "locked.json").read_text()),
             "tests": success_rows(json.loads((home / "results" / "original" / "locked.json").read_text())), "capital": cfg.capital, "target": cfg.monthly_target, "periods": periods}

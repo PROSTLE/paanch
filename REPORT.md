@@ -5,7 +5,7 @@ All numbers are after costs and come from the files in `results/`. Rebuild with 
 
 ## Did it pass? 2 of 3
 
-We set the first two tests before the first backtest. The third was made stricter later, before the locked run (Change 4 in PLAN.md). The score comes from the first locked run only. After the data errors were fixed, the second test would pass by a hair. We do not count that: it is a second look at the same years, and the gap is far smaller than the noise.
+We set the first two tests before the first backtest. The third was made stricter later, before the locked run (Change 4 in PLAN.md). The score comes from the first locked run only. After the errors were fixed, the second test would pass by a hair. We do not count that: it is a second look at the same years, and the gap is far smaller than the noise.
 
 | Test | First run | Numbers | After corrections |
 | --- | --- | --- | --- |
@@ -16,16 +16,18 @@ We set the first two tests before the first backtest. The third was made stricte
 
 ## First run and corrected results
 
-The locked years were run once with the frozen rules. Outside reviews then led us to errors in the price data and the order rules (Change 6 in PLAN.md) and in how share counts were worked out (Change 7). We fixed them, changed no trading rule, and ran again each time, so the locked years have been used three times. The differences between the versions are no larger than the noise described below.
+The locked years were run once with the frozen rules. Outside reviews then led us to errors in the price data and the order rules (Change 6 in PLAN.md) and in how share counts were worked out (Change 7). A last fix to the order rules changed nothing (Change 8). No factor, weight, threshold or limit changed at any point. We ran again each time, so the locked years have been used four times. The differences between the versions are no larger than the noise described below.
 
 | Years | Version | Paanch a year | Sharpe | Largest drawdown | Equal weight a year | Sharpe | Largest drawdown |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2023 to 2026 | 1. first run | 18.1% | 1.26 | -24.2% | 18.1% | 1.07 | -22.9% |
 | 2023 to 2026 | 2. price data corrected | 18.2% | 1.26 | -22.3% | 18.1% | 1.07 | -22.7% |
 | 2023 to 2026 | 3. whole shares at real prices | 19.2% | 1.32 | -21.9% | 18.1% | 1.07 | -22.7% |
+| 2023 to 2026 | 4. unfilled orders keep their money | 19.2% | 1.32 | -21.9% | 18.1% | 1.07 | -22.7% |
 | 2016 to 2022 | 1. first run | 13.7% | 1.08 | -20.7% | 11.2% | 0.63 | -50.8% |
 | 2016 to 2022 | 2. price data corrected | 14.7% | 1.15 | -23.8% | 11.1% | 0.63 | -50.8% |
 | 2016 to 2022 | 3. whole shares at real prices | 14.5% | 1.13 | -25.1% | 11.1% | 0.63 | -50.8% |
+| 2016 to 2022 | 4. unfilled orders keep their money | 14.5% | 1.13 | -25.1% | 11.1% | 0.63 | -50.8% |
 
 
 ## Locked years, held back while designing: 2023-01-02 to 2026-11-27
@@ -37,21 +39,26 @@ The locked years were run once with the frozen rules. Outside reviews then led u
 | All 200 stocks, equal weight | 18.1% | 1.07 | 0.73 | -22.7% | 55% |
 | Equal weight, with our cash level | 12.4% | 1.03 | 0.54 | -18.5% | 45% |
 
-**Read our row with care.** We ran 11 copies of the system that differ only by 0.01% in slippage. They made from 15.0% to 19.2% a year. The middle one made 17.8%, Sharpe 1.25, largest drawdown -23.7%. The run in the table (19.2%) beat 10 of the 10 others, so the middle one is the fairer guess of what the rules do.
+**Read our row with care.** We ran the system at 11 slippage settings, 0.01% apart. The return went from 15.0% to 19.2% a year. The median return is 17.8%, the median Sharpe 1.25 and the median largest drawdown -23.7%. Our setting, 19.2%, came out above 10 of the other 10. The medians say more about the rules than that one run. They are not a forecast.
 
 
-Simpler versions of our own system:
+### Do we need all five?
 
-|  | Return a year | Sharpe | Largest drawdown |
-| --- | --- | --- | --- |
-| All five factors | 19.2% | 1.32 | -21.9% |
-| Momentum only | 25.7% | 1.39 | -30.1% |
-| Momentum and market health | 22.9% | 1.44 | -22.3% |
+Medians over the same 11 slippage settings, and how often each version did better than all five. The 11 settings share the same prices, so they are not 11 independent tests.
 
-In these years momentum alone did better than our five-factor system on return and Sharpe ratio, with a deeper fall. The other factors did not earn their place here. We learned this after the rules were frozen and did not switch.
+|  | Return a year | Sharpe | Largest drawdown | Better return | Better Sharpe | Smaller drawdown |
+| --- | --- | --- | --- | --- | --- | --- |
+| All five factors | 17.8% | 1.25 | -23.7% |  |  |  |
+| Momentum only | 25.7% | 1.39 | -30.1% | 11 of 11 | 11 of 11 | 0 of 11 |
+| Momentum and market health | 22.7% | 1.44 | -22.3% | 11 of 11 | 11 of 11 | 6 of 11 |
+| Without volume conviction | 20.5% | 1.43 | -19.9% | 11 of 11 | 11 of 11 | 11 of 11 |
+| Without market health | 20.5% | 1.20 | -26.3% | 11 of 11 | 1 of 11 | 0 of 11 |
+
+The answer flips between the two periods. Momentum with market health lost to all five on return and Sharpe at every setting in 2016 to 2022, and won at every setting in 2023 to 2026. We saw the second half only after the rules were frozen, so we did not switch. Volume conviction is our weakest factor: it did not clearly help even in the years we designed on.
 
 
 - Win rate: 49% of 483 trades. Average win 36.6%, average loss -13.0%, average holding time 85 sessions.
+- 57 of those trades were still open when the test ended. They are valued at the last close, after selling costs, and hold Rs 321,014 of the profit.
 - Money invested on average: 70%. The rest sat in cash and earned nothing.
 - Luck test: Sharpe beats 98.0% of 1000 runs with random scores (average 0.85, best 1.61). p-value 0.021. The random runs were 70% invested with 558 trades on average. This says random scores rarely do as well. It is not the probability that the system has skill.
 - Our Sharpe minus All 200 stocks, equal weight: 90% range -0.31 to +0.74. The range includes zero, so this lead is not proven.
@@ -64,8 +71,9 @@ In these years momentum alone did better than our five-factor system on return a
 | Limit or target | Set at | What happened |
 | --- | --- | --- |
 | Monthly profit target | 1.0% | hit in 55% of months, average month 1.55% |
-| Planned loss on one lot if its stop is hit | 1% of its sleeve's money | worst was 1.3%; 6 of 483 lots lost more than 1.1%, from price gaps past the stop |
-| Drawdown that triggers selling everything | 20% from the peak | worst was 21.9%; circuit breaker fired on: 2025-04-07 |
+| Planned loss on one lot if its stop is hit | 1% of its sleeve's money, worked out the evening before | a cheaper open took 14 of 483 lots above it, 1.05% at most |
+| Real loss on one lot | no limit, a price can jump past the stop | worst was 1.3%; 6 of 483 lots lost more than 1.1%, from price gaps past the stop |
+| Drawdown that triggers selling everything | 20% from the peak | worst was 21.9%; circuit breaker fired on: 2025-04-07. It sells at the next open. After the 13-week wait it counts from the new level, so the fall from the old peak can go past 20% |
 
 ### Profit by year
 
@@ -172,18 +180,26 @@ Companies that failed are missing from the data. If some of our holdings had los
 | All 200 stocks, equal weight | 11.1% | 0.63 | 0.33 | -50.8% | 51% |
 | Equal weight, with our cash level | 7.5% | 0.65 | 0.17 | -30.5% | 46% |
 
-**Read our row with care.** We ran 11 copies of the system that differ only by 0.01% in slippage. They made from 11.2% to 15.5% a year. The middle one made 14.4%, Sharpe 1.13, largest drawdown -24.8%. The run in the table (14.5%) beat 7 of the 10 others, so the middle one is the fairer guess of what the rules do.
+**Read our row with care.** We ran the system at 11 slippage settings, 0.01% apart. The return went from 11.2% to 15.5% a year. The median return is 14.4%, the median Sharpe 1.13 and the median largest drawdown -24.8%. Our setting, 14.5%, came out above 7 of the other 10. The medians say more about the rules than that one run. They are not a forecast.
 
 
-Simpler versions of our own system:
+### Do we need all five?
 
-|  | Return a year | Sharpe | Largest drawdown |
-| --- | --- | --- | --- |
-| All five factors | 14.5% | 1.13 | -25.1% |
-| Momentum only | 13.4% | 0.92 | -22.5% |
-| Momentum and market health | 10.7% | 0.88 | -27.9% |
+Medians over the same 11 slippage settings, and how often each version did better than all five. The 11 settings share the same prices, so they are not 11 independent tests.
+
+|  | Return a year | Sharpe | Largest drawdown | Better return | Better Sharpe | Smaller drawdown |
+| --- | --- | --- | --- | --- | --- | --- |
+| All five factors | 14.4% | 1.13 | -24.8% |  |  |  |
+| Momentum only | 13.4% | 0.92 | -23.2% | 3 of 11 | 0 of 11 | 7 of 11 |
+| Momentum and market health | 10.7% | 0.88 | -27.8% | 0 of 11 | 0 of 11 | 3 of 11 |
+| Without volume conviction | 14.0% | 1.12 | -21.2% | 3 of 11 | 7 of 11 | 11 of 11 |
+| Without market health | 12.4% | 0.86 | -25.0% | 3 of 11 | 0 of 11 | 5 of 11 |
+
+The answer flips between the two periods. Momentum with market health lost to all five on return and Sharpe at every setting in 2016 to 2022, and won at every setting in 2023 to 2026. We saw the second half only after the rules were frozen, so we did not switch. Volume conviction is our weakest factor: it did not clearly help even in the years we designed on.
+
 
 - Win rate: 47% of 631 trades. Average win 43.7%, average loss -12.4%, average holding time 102 sessions.
+- 45 of those trades were still open when the test ended. They are valued at the last close, after selling costs, and hold Rs 103,779 of the profit.
 - Money invested on average: 66%. The rest sat in cash and earned nothing.
 - Luck test: Sharpe beats 100.0% of 1000 runs with random scores (average 0.52, best 1.06). p-value 0.001. The random runs were 60% invested with 754 trades on average. This says random scores rarely do as well. It is not the probability that the system has skill.
 - Our Sharpe minus All 200 stocks, equal weight: 90% range -0.07 to +0.98. The range includes zero, so this lead is not proven.
@@ -197,8 +213,9 @@ Simpler versions of our own system:
 | Limit or target | Set at | What happened |
 | --- | --- | --- |
 | Monthly profit target | 1.0% | hit in 49% of months, average month 1.20% |
-| Planned loss on one lot if its stop is hit | 1% of its sleeve's money | worst was 2.7%; 9 of 631 lots lost more than 1.1%, from price gaps past the stop |
-| Drawdown that triggers selling everything | 20% from the peak | worst was 25.1%; circuit breaker fired on: 2020-03-12 |
+| Planned loss on one lot if its stop is hit | 1% of its sleeve's money, worked out the evening before | a cheaper open took 28 of 631 lots above it, 1.04% at most |
+| Real loss on one lot | no limit, a price can jump past the stop | worst was 2.7%; 9 of 631 lots lost more than 1.1%, from price gaps past the stop |
+| Drawdown that triggers selling everything | 20% from the peak | worst was 25.1%; circuit breaker fired on: 2020-03-12. It sells at the next open. After the 13-week wait it counts from the new level, so the fall from the old peak can go past 20% |
 
 ### Profit by year
 

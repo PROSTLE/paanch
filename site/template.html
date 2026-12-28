@@ -194,7 +194,7 @@ footer { color: var(--soft); font-size: 12px; max-width: 80ch; margin-top: 8px; 
         <div class="head"><h1>Factors</h1><p>What each of the five looks at, and whether it earned its place.</p></div>
         <div class="card"><h2>The five questions</h2><table class="five stack" id="five" style="margin-top:8px"></table></div>
         <div class="card"><h2>Did each one help?</h2><p class="lead">Change in Sharpe ratio when the factor is added to the other four. Right of the line means it helped. Changes under about 0.1 are within the noise.</p><div class="chart" id="helped"></div></div>
-        <div class="card"><h2>Do we need five? <span class="cap" id="simpleyears"></span></h2><p class="lead" id="simpletext"></p><div class="scroll"><table id="simple"></table></div></div>
+        <div class="card"><h2>Do we need five? <span class="cap" id="simpleyears"></span></h2><p class="lead"><span id="simpletext"></span> Medians over 11 slippage settings.</p><div class="scroll"><table id="simple"></table></div></div>
       </section>
 
       <section id="p-luck" hidden>
@@ -263,9 +263,9 @@ $("top").onclick = e => {
 function stats() {
   const S = D.periods[period].summary, a = S.paanch, e = S.equal_weight, n = S.nifty_fund, t = D.typical[period];
   const box = (i, name, v, cap) => `<div class="card"><div class="name"><span>${ICON[i]}</span>${name}</div><b>${v}</b><div class="cap">${cap}</div></div>`;
-  $("stats").innerHTML = box("up", "Return a year", pct(a.return_per_year), `Typical run ${pct(t.return_per_year)}. All 200 stocks equally ${pct(e.return_per_year)}`)
-    + box("gauge", "Sharpe ratio", a.sharpe.toFixed(2), `Typical run ${t.sharpe.toFixed(2)}. All 200 stocks equally ${e.sharpe.toFixed(2)}`)
-    + box("down", "Worst fall", pct(a.max_drawdown), `Typical run ${pct(t.max_drawdown)}. All 200 stocks equally ${pct(e.max_drawdown)}`)
+  $("stats").innerHTML = box("up", "Return a year", pct(a.return_per_year), `Median of 11 runs ${pct(t.return_per_year)}. All 200 stocks equally ${pct(e.return_per_year)}`)
+    + box("gauge", "Sharpe ratio", a.sharpe.toFixed(2), `Median of 11 runs ${t.sharpe.toFixed(2)}. All 200 stocks equally ${e.sharpe.toFixed(2)}`)
+    + box("down", "Worst fall", pct(a.max_drawdown), `Median of 11 runs ${pct(t.max_drawdown)}. All 200 stocks equally ${pct(e.max_drawdown)}`)
     + box("cal", "Months at +1% or more", pct(a.months_hit_target, 0), `Our target was 1% a month. NIFTY 50 fund ${pct(n ? n.months_hit_target : 0, 0)}`);
 }
 function growth() {
@@ -296,14 +296,14 @@ function growth() {
 }
 function scoreTable() {
   const S = D.periods[period].summary, T = D.typical[period];
-  $("typical").textContent = `Luck with rounding matters, so we ran 11 near-identical copies. The middle one made ${pct(T.return_per_year)} a year. That is the fairer number for what the rules do.`;
+  $("typical").textContent = `Luck with rounding matters, so we ran the system at 11 slippage settings, 0.01% apart. The median return was ${pct(T.return_per_year)} a year. That says more about the rules than one run.`;
   $("score").innerHTML = `<tr><th></th><th class="n">A year</th><th class="n">Sharpe</th><th class="n">Worst fall</th><th class="n wide">Months at +1%</th></tr>` +
     SERIES.filter(s => S[s[0]]).map(([k, name, c]) => `<tr><td><i class="key" style="background:var(${c})"></i>${name}</td><td class="n">${pct(S[k].return_per_year)}</td><td class="n">${S[k].sharpe.toFixed(2)}</td><td class="n">${pct(S[k].max_drawdown)}</td><td class="n wide">${pct(S[k].months_hit_target, 0)}</td></tr>`).join("")
-    + `<tr><td>Paanch, typical run</td><td class="n">${pct(T.return_per_year)}</td><td class="n">${T.sharpe.toFixed(2)}</td><td class="n">${pct(T.max_drawdown)}</td><td class="n wide"></td></tr>`;
+    + `<tr><td>Paanch, median of 11 runs</td><td class="n">${pct(T.return_per_year)}</td><td class="n">${T.sharpe.toFixed(2)}</td><td class="n">${pct(T.max_drawdown)}</td><td class="n wide"></td></tr>`;
 }
 if (D.tests.length) {
   const o = D.original;
-  $("twice").textContent = `Judged on the first run only (${pct(o.paanch.return_per_year)} a year, Sharpe ${o.paanch.sharpe.toFixed(2)}). We fixed errors after that, but no rule.`;
+  $("twice").textContent = `Judged on the first run only (${pct(o.paanch.return_per_year)} a year, Sharpe ${o.paanch.sharpe.toFixed(2)}). We fixed errors after that. No factor, weight, threshold or limit changed.`;
   $("testhead").textContent = `Passed ${D.tests.filter(t => t[1]).length} of our ${D.tests.length} tests`;
   $("tests").innerHTML = D.tests.map(([t, ok, n]) => `<tr><td style="width:1%"><span class="badge ${ok ? "good" : "bad"}">${ok ? "Passed" : "Failed"}</span></td><td>${t}</td><td class="n">${n}</td></tr>`).join("");
 } else $("testcard").remove();
@@ -379,10 +379,11 @@ function helped() {
   $("helped").innerHTML = s + "</svg>" + (ps.length > 1 ? `<div class="cap" style="margin-top:10px">${ps.map((p, j) => `<span style="margin-right:18px"><i class="key" style="background:${col[j]}"></i>${PERIOD[p]}, ${ROLE[p]}</span>`).join("")}</div>` : "");
 }
 function simple() {
-  const S = D.periods[period].summary, a = S.paanch, m = S.momentum_only, one = m["momentum only"];
+  const all = D.typical[period], locked = period === "locked", label = { "momentum only": "Momentum only", "momentum and market health": "Momentum and health", "without volume conviction": "Without conviction", "without market health": "Without health" };
   $("simpleyears").textContent = PERIOD[period];
-  $("simpletext").textContent = one.sharpe > a.sharpe ? "In these years momentum alone did better than all five, with a deeper fall. We found this after the rules were frozen, so we did not switch." : "In these years all five together did better than momentum alone.";
-  $("simple").innerHTML = `<tr><th></th><th class="n">A year</th><th class="n">Sharpe</th><th class="n">Worst fall</th></tr>` + [["All five", a], ["Momentum only", one], ["Momentum and health", m["momentum and market health"]]].map(([n, v]) => `<tr><td>${n}</td><td class="n">${pct(v.return_per_year)}</td><td class="n">${v.sharpe.toFixed(2)}</td><td class="n">${pct(v.max_drawdown)}</td></tr>`).join("");
+  $("simpletext").textContent = locked ? "Here most simpler versions did better. We saw this only after the rules were frozen, so we did not switch. In 2016 to 2022 momentum with health lost to all five at every setting."
+    : "Here all five beat momentum with health at every setting. Volume conviction did not clearly help even in these years. In 2023 to 2026 the order flips.";
+  $("simple").innerHTML = `<tr><th></th><th class="n">A year</th><th class="n">Sharpe</th><th class="n">Worst fall</th><th class="n wide">Better Sharpe than all five</th></tr>` + [["All five", all, null], ...D.simpler[period].map(r => [label[r[0]], r[1], r[2]])].map(([n, v, k]) => `<tr><td>${n}</td><td class="n">${pct(v.return_per_year)}</td><td class="n">${v.sharpe.toFixed(2)}</td><td class="n">${pct(v.max_drawdown)}</td><td class="n wide">${k === null ? "" : k + " of 11 settings"}</td></tr>`).join("") ;
 }
 
 // ---- luck: histogram of random runs
