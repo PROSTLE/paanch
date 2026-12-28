@@ -73,15 +73,7 @@ A system that decides on one day a month can be lucky or unlucky with that day. 
 
 ## Limits
 
-```mermaid
-flowchart LR
-    A["1% of the sleeve<br>if the stop is hit"] --> S(("smallest<br>wins"))
-    B["8% of the sleeve"] --> S
-    C["8% of all our money<br>in one stock"] --> S
-    D["1% of the stock's<br>daily trading"] --> S
-    E["Money left<br>in the sleeve"] --> S
-    S --> F["Size of the order"]
-```
+<img src="docs/img/size.svg" alt="Five limits on the size of an order, the smallest one wins" width="100%">
 
 | Step | Rule |
 | --- | --- |
