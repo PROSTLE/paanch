@@ -136,6 +136,12 @@ Design years always look good, because the rules were chosen on them. The held-b
 
 The clearest gain is here. At the bottom in March 2020, holding all 200 stocks was down by half from its peak. Paanch was down by a quarter: the circuit breaker had sold everything.
 
+## What went against us
+
+<img src="docs/img/settings.svg" alt="Sharpe ratio of five versions of the system at 11 slippage settings, in both periods" width="100%">
+
+In 2016 to 2022 all five factors beat momentum with market health at 11 of 11 settings. In 2023 to 2026 it lost at 11 of 11. We saw the second half only after the rules were frozen. Switching then would mean choosing a rule by looking at the answers, so we did not.
+
 ## Run it
 
 Needs Python 3.11 or newer.
