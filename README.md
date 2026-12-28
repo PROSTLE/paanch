@@ -97,6 +97,27 @@ In the week ending 20 March 2020, health was 5. The system refused 32 stocks who
 
 A system that decides on one day a month can be lucky or unlucky with that day. Splitting the money into four parts averages this out.
 
+## Limits
+
+```mermaid
+flowchart LR
+    A["1% of the sleeve<br>if the stop is hit"] --> S(("smallest<br>wins"))
+    B["8% of the sleeve"] --> S
+    C["8% of all our money<br>in one stock"] --> S
+    D["1% of the stock's<br>daily trading"] --> S
+    E["Money left<br>in the sleeve"] --> S
+    S --> F["Size of the order"]
+```
+
+| Step | Rule |
+| --- | --- |
+| Stop | 5 average daily ranges below the buying price. It does not move |
+| Sell | Score below 50, stop hit, out of the top 200, above 8% of our money at its review, or circuit breaker |
+| Circuit breaker | The portfolio falls 20% below its peak: sell everything at the next open, wait 13 weeks, then count from the new level |
+| Target | 1% a month. Reached in 55% of months in 2023 to 2026 |
+
+These are limits when buying, not promises. Between reviews a stock grew to 9.05% of the money. A cheaper open took the planned risk to 1.05%. After the breaker sold everything in April 2025, 20.2% down, buying started again in July and the fall reached 21.9% in August.
+
 ## Run it
 
 Needs Python 3.11 or newer.
@@ -123,24 +144,6 @@ Prices are not in this repository because Yahoo's terms restrict sharing them. Y
 `data/splits.csv` holds every split and bonus up to the day of download. Yahoo divides old prices by later splits, so without this list we could not know how many whole shares our money really bought on a past day.
 
 `data/corporate_actions.csv` lists every demerger, bonus and price error we correct, with a source for each. The program warns you about any large overnight jump that is not on the list.
-
-## The rules
-
-| Step | Rule |
-| --- | --- |
-| Buy | Score 75 or more, and market health 25 or more |
-| Sell | Score below 50, stop hit, out of the top 200, above 8% of the money at its review, or circuit breaker |
-| Size | Smallest of: 1% of money at risk, 8% of money in one stock, 1% of the stock's daily trading. These are limits when buying. A stock can grow past 8% between reviews (9.05% at most in 2023 to 2026), and a cheaper open can take the risk slightly past 1% (1.05% at most) |
-| Stop | 5 average daily ranges below the buying price |
-| Sick market | Health below 50: the sleeve under review is cut to half. The other three follow in their own weeks, so the whole portfolio comes down over up to four weeks. Below 25: also no new buys |
-| Drawdown trigger | Whole portfolio 20% below its peak: sell everything at the next open, wait 13 weeks, then count from the new level. So the fall from the old peak can go past 20%: in April 2025 it sold at 20.2% down, bought again in July and reached 21.9% in August |
-| Timing | The money is in four sleeves. One sleeve is reviewed each week, in turn. Trades happen at the next open |
-
-Every number lives in `paanch/config.py`.
-
-Market health compares today with the last 756 sessions. Prices start in January 2015, so before early 2019 it uses the history available, at least 126 sessions. It never looks forward.
-
-Costs are NSE delivery rates for December 2026 plus 0.10% slippage, which is our estimate. The depository fee is Rs 20 plus GST for every sleeve that sells. Zerodha charges Rs 15.34 per stock per day, so ours is on the high side.
 
 ## What the simulation cannot do
 
