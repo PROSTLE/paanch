@@ -197,6 +197,19 @@ timeline
 
 No factor, weight, threshold or limit changed in between. All four results are in the [report](REPORT.md). `python run.py final` refuses to run on uncommitted code and writes down every use in [`results/final_runs.json`](results/final_runs.json).
 
+## Dashboard
+
+Open `site/index.html` in a browser. It is one file and works offline. Go to any week since 2016, see the answer for all 200 stocks, and change the rules to ask "what if?".
+
+<img src="docs/img/dashboard-decisions.png" alt="Decisions page: Adani Enterprises in January 2023" width="100%">
+
+<table><tr>
+<td width="70%"><img src="docs/img/dashboard-results.png" alt="Results page"></td>
+<td width="30%"><img src="docs/img/dashboard-phone.png" alt="Decisions page on a phone, March 2020"></td>
+</tr></table>
+
+The look follows UpCrest, an earlier project of mine. The code was written for this one. The page has its own copy of the decision rule, and a test compares it with the engine for every stock in every week.
+
 ## Run it
 
 Needs Python 3.11 or newer.
