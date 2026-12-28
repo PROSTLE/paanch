@@ -184,6 +184,19 @@ flowchart TD
 - Real NSE prices move in steps of Rs 0.05. That let us find ten splits that Yahoo had left out: with the wrong ratio, prices fall between the steps.
 - Prices are not in this repository, because Yahoo's terms restrict sharing them. `fetch_data.py` downloads them. Yahoo sometimes revises old prices, so a fresh download can change results slightly.
 
+## Every use of the held-back years
+
+```mermaid
+timeline
+    title Rules frozen on 27 December 2026, results of 2023 to 2026
+    First run : 18.1% a year, Sharpe 1.26 : passed 2 of 3 tests
+    Second run : price data corrected : 18.2%, 1.26
+    Third run : whole shares at real prices : 19.2%, 1.32
+    Fourth run : unfilled orders keep their money : nothing changed
+```
+
+No factor, weight, threshold or limit changed in between. All four results are in the [report](REPORT.md). `python run.py final` refuses to run on uncommitted code and writes down every use in [`results/final_runs.json`](results/final_runs.json).
+
 ## Run it
 
 Needs Python 3.11 or newer.
