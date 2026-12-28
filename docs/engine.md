@@ -38,3 +38,12 @@ Once a week `review()` looks at one of the four sleeves.
 | 8% of all our money, counting what the other sleeves hold | four sleeves buying the same stock |
 | 1% of what is usually traded in a day | orders the market could not absorb |
 | The money left in the sleeve | borrowing |
+
+## Small things that matter
+
+- **Gaps.** If a stock opens below its stop, we sell at the open, not at the stop price. That is why a real loss can be larger than planned.
+- **Circuit limits.** A stock stuck at its upper limit all day cannot be bought. One stuck at its lower limit cannot be sold.
+- **Money tied up.** An order that cannot fill still ties up its money that morning.
+- **Whole shares.** We can only buy whole shares, at the price quoted that day. Prices in the tables are corrected for later splits and dividends, so each lot remembers a `rate` that turns them back.
+- **Costs.** Every buy and sell pays the NSE delivery charges in `costs.py` and 0.10% slippage.
+- **The end.** Whatever is still held on the last day is valued at the close, after selling costs.
