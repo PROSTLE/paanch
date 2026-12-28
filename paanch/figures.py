@@ -407,3 +407,20 @@ def size(cfg, **_):
     c.arrow([(610, 227), (672, 227)])
     c.node(672, 196, 160, 62, ["Whole shares", "at that day's real price"], GREEN, "#fff", 15)
     return c.svg()
+
+
+@figure("peek")
+def peek(**_):
+    """The check behind `python run.py check`."""
+    c = Canvas(300, "Delete the future. Does the past change?", "If a trade in 2024 depends on a price from 2025, the two runs will differ.")
+    for y, lines in ((92, ["All prices", "2015 to 2026"]), (186, ["The same prices", "everything after 2024 deleted"])):
+        c.node(28, y, 210, 62, lines)
+        c.arrow([(238, y + 31), (282, y + 31)])
+        c.node(282, y, 170, 62, ["Run the system", "until 31 Dec 2024"])
+        c.arrow([(452, y + 31), (545, y + 31), (545, 139 if y < 150 else 201)])
+    c.node(480, 139, 130, 62, ["Same trades?", "Same money?"], INK, "#fff")
+    c.arrow([(610, 170), (640, 170), (640, 123), (712, 123)], "yes")
+    c.arrow([(610, 170), (640, 170), (640, 217), (712, 217)], "no")
+    c.node(712, 92, 120, 62, ["Honest", "difference Rs 0"], GREEN, "#fff")
+    c.node(712, 186, 120, 62, ["Peeking", "find the leak"], RED, "#fff")
+    return c.svg()
