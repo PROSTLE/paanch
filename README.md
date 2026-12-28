@@ -74,6 +74,23 @@ flowchart TD
 
 The gap between 75 and 50 is on purpose. With one line for both, a stock hovering around it would be bought and sold again and again, and every trade costs money. This is the whole of [`paanch/decision.py`](paanch/decision.py).
 
+## Market health
+
+Our own factor, borrowed from engine monitoring: you do not need to know which part will fail to notice that the machine sounds wrong.
+
+```mermaid
+flowchart LR
+    A["Breadth<br>How many stocks are above<br>their 200-day average?"] --> M["Average<br>0 to 100"]
+    B["Steadiness<br>How quiet is the market,<br>against its own past?"] --> M
+    C["Independence<br>Do stocks move on their<br>own news, or together?"] --> M
+    M -->|"below 50"| P["Each sleeve is cut to half<br>at its own review"]
+    M -->|"below 25"| Q["Nothing new is bought"]
+```
+
+<img src="docs/img/health.svg" alt="Market health from 2016 to 2026, with its lowest point in March 2020" width="100%">
+
+In the week ending 20 March 2020, health was 5. The system refused 32 stocks whose scores were good enough to buy.
+
 ## Run it
 
 Needs Python 3.11 or newer.
