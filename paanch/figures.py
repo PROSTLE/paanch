@@ -193,3 +193,33 @@ def health(market, scores, cfg, **_):
     c.dot(x(worst), y(h.iloc[worst]), RED)
     c.text(x(worst) + 10, y(h.iloc[worst]) - 6, f"{h.index[worst]:%b %Y}: {h.iloc[worst]:.0f}", weight=600)
     return c.svg()
+
+
+@figure("example")
+def example(scores, cfg, trades, ticker="ADANIENT", day="2023-01-06", **_):
+    """One real decision, from four scores to an answer. It lost money, which is why we show it."""
+    row = {f: float(scores[f].at[pd.Timestamp(day), ticker]) for f in cfg.factors}
+    score, health_now = sum(row.values()) / len(row), scores["health"].at[pd.Timestamp(day), "health"]
+    c = Canvas(300, f"One real decision: {ticker}, 6 January 2023", "Each bar says how many of the 200 stocks it beats, from 0 to 100.")
+    words = {"momentum": "Has it been rising for a year?", "near_high": "Is it close to its 52-week high?",
+             "smoothness": "Is it climbing in small steps?", "conviction": "Is money flowing in?"}
+    for i, (f, v) in enumerate(row.items()):
+        y = 88 + i * 34
+        c.text(28, y + 13, words[f], size=13)
+        c.box(240, y, 300, 16, FILL, 8)
+        c.box(240, y, 3 * v, 16, GREEN, 8)
+        c.text(552, y + 13, f"{v:.0f}", size=13, weight=700)
+    c.line(240 + 3 * cfg.buy_score, 80, 240 + 3 * cfg.buy_score, 214, INK, 1.5, "4 3")
+    c.text(240 + 3 * cfg.buy_score, 230, f"buy line, {cfg.buy_score:.0f}", color=SOFT, anchor="middle")
+    c.box(612, 84, 220, 130, FILL, 14)
+    c.text(632, 112, "Average score", size=13, color=SOFT)
+    c.text(632, 146, f"{score:.0f}", size=30, weight=700)
+    c.text(632, 172, f"Market health {health_now:.0f}", size=13, color=SOFT)
+    c.box(632, 182, 58, 23, GREEN, 11)
+    c.text(661, 198, "BUY", size=13, color="#fff", anchor="middle", weight=700)
+    t = trades["locked"]
+    lot = t[(t.ticker == ticker) & (t.bought > day)].iloc[0]
+    lost = -lot.profit / (lot.money_then / cfg.sleeves)
+    c.text(28, 266, f"Bought at the next open, {lot.bought.day} {lot.bought:%B}. Hindenburg Research published its report on the group on 24 January.", size=13)
+    c.text(28, 286, f"The stop sold it on {lot.sold.day} {lot.sold:%B} at a loss of {percent(-lot['return'], 1)}. Because the lot was small, that cost {percent(lost, 1)} of its sleeve.", size=13)
+    return c.svg()
