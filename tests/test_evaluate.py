@@ -18,3 +18,7 @@ def test_sharpe_matches_a_hand_calculation():
 
 def test_a_flat_line_has_no_sharpe():
     assert evaluate.sharpe(pd.Series([0.0, 0.0, 0.0])) == 0
+
+
+def test_drawdown_is_measured_from_the_last_peak():
+    assert evaluate.drawdown(pd.Series([100, 120, 90, 130])).round(4).tolist() == [0, 0, -0.25, 0]
