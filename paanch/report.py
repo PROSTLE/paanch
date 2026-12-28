@@ -6,7 +6,7 @@ from statistics import median
 import numpy as np
 import pandas as pd
 
-from . import data, factors, figures
+from . import data, events, factors, figures
 
 NAMES = {"paanch": "Paanch", "nifty_fund": "NIFTY 50 fund, buy and hold", "equal_weight": "All 200 stocks, equal weight",
          "equal_weight_same_cash": "Equal weight, with our cash level"}
@@ -243,7 +243,8 @@ def page_data(results, home, cfg, market, scores):
             "typical": {n: middle(r["tiny_changes"]) for n, r in results.items()},
             "simpler": {n: [[name, middle(runs), sum(runs[s]["sharpe"] > r["tiny_changes"][s]["sharpe"] for s in runs)]
                             for name, runs in r["simpler_across_costs"].items()] for n, r in results.items()},
-            "learning": learning_data(home), "brain": brain_data(home), "original": json.loads((home / "results" / "original" / "locked.json").read_text()),
+            "learning": learning_data(home), "brain": brain_data(home),
+            "events": events.build(home, cfg, market, scores, end), "older": older_data(home), "original": json.loads((home / "results" / "original" / "locked.json").read_text()),
             "tests": success_rows(json.loads((home / "results" / "original" / "locked.json").read_text())), "capital": cfg.capital, "target": cfg.monthly_target, "periods": periods}
 
 
@@ -251,6 +252,20 @@ def brain_data(home):
     """The saved brain, if it was run. It has its own page and changes nothing else."""
     saved = home / "brain" / "results" / "page.json"
     return json.loads(saved.read_text()) if saved.exists() else None
+
+
+def older_data(home):
+    """The test on 2005 to 2014, if it was run."""
+    folder = home / "before2015" / "results"
+    if not (folder / "result.json").exists():
+        return None
+    r, curve = json.loads((folder / "result.json").read_text()), pd.read_csv(folder / "equity.csv", index_col="date", parse_dates=True)
+    weekly = curve.groupby(curve.index.to_period("W")).tail(1).astype(object).where(lambda t: t.notna(), None)
+    return {"dates": [str(d.date()) for d in weekly.index], "curves": {k: weekly[k].tolist() for k in weekly},
+            "middle": {w: middle(runs) for w, runs in r["settings"].items()}, "better": {
+                w: [sum(r["settings"]["paanch"][s][k] > runs[s][k] for s in runs) for k in ("return_per_year", "sharpe", "max_drawdown")]
+                for w, runs in r["settings"].items()}, **{k: r[k] for k in ("crash", "by_year", "stocks", "pauses", "corrected")},
+            "left_alone": len(r["left_alone"])}
 
 
 def learning_data(home):

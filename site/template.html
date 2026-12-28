@@ -155,7 +155,7 @@ footer { color: var(--soft); font-size: 12px; max-width: 80ch; margin-top: 8px; 
   .rail { position: fixed; z-index: 10; inset: auto 0 0 0; width: auto; height: auto; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--edge); }
   .rail .mark, .rail p { display: none; }
   .menu { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; }
-  .menu button { flex-direction: column; gap: 3px; padding: 7px 2px; font-size: 11px; text-align: center; }
+  .menu button { flex-direction: column; gap: 3px; padding: 7px 1px; font-size: 10.5px; text-align: center; }
   .card { padding: 18px; margin-bottom: 14px; }
   .stats { gap: 12px; margin-bottom: 14px; }
   .stats .card { padding: 16px; }
@@ -273,6 +273,14 @@ footer { color: var(--soft); font-size: 12px; max-width: 80ch; margin-top: 8px; 
         <div class="card"><h2>Everything we tried</h2><p class="lead">Medians over the same 11 slippage settings, and how often each version beat the plain average. Nothing is left out. XGBoost's numbers move with the version of the library, but it won 0 of 11 each time.</p><div class="list"><table id="ltried"></table></div></div>
       </section>
 
+      <section id="p-events" hidden>
+        <div class="head"><h1>Every crash, and every new stock</h1><p>Found by a rule and not picked by us: each time the average stock fell 10% or more, the 12 worst days, and every newly listed stock that grew big enough to trade. Choose a row to see all 200 decisions of that week.</p></div>
+        <div class="card" id="ev2008" hidden><h2>What if it had met 2008?</h2><p class="lead" id="oldtext"></p><div class="chart" id="oldgrowth"></div><div class="scroll" style="margin-top:10px"><table id="oldtable"></table></div><p class="cap" style="margin-top:12px" id="oldcare"></p></div>
+        <div class="card" id="evfalls"><h2>Every big fall since November 2016</h2><p class="lead">From the peak to the bottom of the average of all 200 stocks.</p><div class="scroll"><table id="falltable" class="pick"></table></div></div>
+        <div class="card" id="evdays"><h2>The 12 worst days</h2><p class="lead">Health is from the evening before.</p><div class="scroll"><table id="daytable" class="pick"></table></div></div>
+        <div class="card" id="evnew"><div class="row"><h2>New stocks</h2><input type="search" id="newfind" placeholder="Find a stock" aria-label="Find a new stock"></div><p class="lead" id="newtext" style="margin-top:6px"></p><div class="list pick"><table id="newtable"></table></div></div>
+      </section>
+
       <section id="p-trades" hidden>
         <div class="head"><h1>Trades</h1><p>Every trade it made, with its reason.</p></div>
         <div class="card"><div class="row"><p id="tradecount"></p><input type="search" id="find" placeholder="Find a stock" aria-label="Find a stock"></div><div class="list" style="max-height:640px"><table id="trades" class="stack"></table></div></div>
@@ -303,11 +311,12 @@ const ICON = {
   dice: svg('<rect width="12" height="12" x="2" y="10" rx="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6M6 18h.01M10 14h.01M15 6h.01M18 9h.01"/>'),
   list: svg('<path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>'),
   brain: svg('<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4 4.5 4.5 0 0 0 3 4"/>'),
+  bolt: svg('<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>'),
   loop: svg('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>'),
   gauge: svg('<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>'), cal: svg('<path d="M8 2v4M16 2v4M3 10h18"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="m9 16 2 2 4-4"/>') };
-const PAGES = [["results", "Results", "up"], ["decisions", "Decisions", "pulse"], ["factors", "Factors", "sliders"], ["luck", "Luck test", "dice"], ["brain", "Brain", "brain"], ["trades", "Trades", "list"]].filter(p => p[0] !== "brain" || D.brain);
+const PAGES = [["results", "Results", "up"], ["decisions", "Decisions", "pulse"], ["factors", "Factors", "sliders"], ["luck", "Luck test", "dice"], ["brain", "Brain", "brain"], ["events", "Events", "bolt"], ["trades", "Trades", "list"]].filter(p => p[0] !== "brain" || D.brain);
 const SECTIONS = [...PAGES.map(p => p[0]), "learning"];
-const MOMENTS = [["2020-03-20", null, "Covid crash"], ["2021-06-25", null, "2021 rally"], ["2023-01-06", "ADANIENT", "Adani, Jan 2023"], ["2025-04-04", null, "April 2025 fall"], [D.weeks[D.weeks.length - 1], null, "Last week in the data"]].filter(m => D.weeks.includes(m[0]));
+const MOMENTS = [["2016-11-11", null, "Demonetisation"], ["2018-09-21", null, "IL&FS default"], ["2020-03-20", null, "Covid crash"], ["2021-06-25", null, "2021 rally"], ["2022-02-25", null, "Ukraine war"], ["2023-01-06", "ADANIENT", "Adani, Jan 2023"], ["2024-06-07", null, "2024 election"], ["2025-04-04", null, "Tariffs, April 2025"], ["2026-03-20", null, "West Asia war, 2026"], [D.weeks[D.weeks.length - 1], null, "Last week in the data"]].filter(m => D.weeks.includes(m[0]));
 const BMOMENTS = [];
 let page = "results", period = D.periods.locked ? "locked" : "dev", rules = { ...D.rules }, chosen = null, own = false;
 
@@ -315,7 +324,7 @@ let page = "results", period = D.periods.locked ? "locked" : "dev", rules = { ..
 $("menu").innerHTML = PAGES.map(([k, n, i]) => `<button data-page="${k}">${ICON[i]}<span>${n}</span></button>`).join("");
 $("menu").onclick = e => { const b = e.target.closest("button"); if (b) { page = b.dataset.page; show(); scrollTo(0, 0); } };
 document.querySelector("main").addEventListener("click", e => { const k = e.target.dataset?.go; if (k && k !== page) { page = k; show(); scrollTo(0, 0); } });
-const DRAW = { results: () => { stats(); growth(); scoreTable(); }, decisions: () => drawWeek(), factors: () => { helped(); simple(); }, luck: () => luck(), brain: () => brain(), learning: () => learning(), trades: () => trades() };
+const DRAW = { results: () => { stats(); growth(); scoreTable(); }, decisions: () => drawWeek(), factors: () => { helped(); simple(); }, luck: () => luck(), brain: () => brain(), learning: () => learning(), events: () => events(), trades: () => trades() };
 function show() {
   for (const k of SECTIONS) $("p-" + k).hidden = k !== page;
   for (const b of document.querySelectorAll("[data-switch]")) b.innerHTML = [["brain", "The brain"], ["learning", "Learning weights"]].map(([k, n]) => `<button data-go="${k}" aria-pressed="${k === page}">${n}</button>`).join("");
@@ -334,13 +343,15 @@ function bar() {
     $("top").innerHTML = LMOMENTS.map(([d, n]) => `<button data-l="${d}" aria-pressed="${d === D.learning.weeks[$("lweek").value].day}">${n}</button>`).join("");
     return;
   }
+  if (page === "events") { $("top").setAttribute("aria-label", "On this page"); $("top").innerHTML = [["ev2008", "The 2008 test"], ["evfalls", "Every big fall"], ["evdays", "The worst days"], ["evnew", "New stocks"]].filter(([k]) => !$(k).hidden).map(([k, n]) => `<button data-e="${k}" aria-pressed="false">${n}</button>`).join(""); return; }
   const weeks = page === "decisions", now = D.weeks[$("week").value];
   $("top").setAttribute("aria-label", weeks ? "Jump to a week" : "Which years");
   $("top").innerHTML = weeks ? MOMENTS.map((m, i) => `<button data-m="${i}" aria-pressed="${m[0] === now}">${m[2]}</button>`).join("")
     : Object.keys(D.periods).reverse().map(p => `<button data-p="${p}" aria-pressed="${p === period}">${PERIOD[p]}, ${ROLE[p]}</button>`).join("");
 }
 $("top").onclick = e => {
-  const { p, m, l, b } = e.target.dataset;
+  const { p, m, l, b, e: spot } = e.target.dataset;
+  if (spot) scrollTo({ top: $(spot).offsetTop - 80, behavior: "smooth" });
   if (b) { halt(); $("bweek").value = D.brain.weeks.indexOf(BMOMENTS[b][0]); mind.pick = BMOMENTS[b][1]; brain(); bar(); }
   if (l) { $("lweek").value = D.learning.weeks.findIndex(w => w.day === l); learning(); bar(); }
   if (p) period = p;
@@ -499,7 +510,7 @@ const mind = { M: null, pick: null, pair: 0, money: "locked", yaw: -.65, pitch: 
 const PAIRS = [[0, 1], [2, 3]], plus = (x, d = 2) => (x < 0 ? "\u2212" : "+") + Math.abs(x * 100).toFixed(d) + "%", whole = n => n.toLocaleString("en-IN"), nth = f => NAME[D.factors[f]];
 if (D.brain) {
   const B = D.brain, W = B.weeks, near = d => W.find(w => w >= d);
-  BMOMENTS.push([W[0], null, "Day one, empty"], [near("2018-01-01"), null, "One year old"], [near("2020-03-20"), null, "Covid crash"], [near("2023-01-06"), "ADANIENT", "Adani, Jan 2023"], [near("2025-04-04"), null, "April 2025 fall"], [W[W.length - 1], null, "Last week in the data"]);
+  BMOMENTS.push([W[0], null, "Day one, empty"], [near("2018-01-01"), null, "One year old"], [near("2018-09-21"), null, "IL&FS default"], [near("2020-03-20"), null, "Covid crash"], [near("2022-02-25"), null, "Ukraine war"], [near("2023-01-06"), "ADANIENT", "Adani, Jan 2023"], [near("2024-06-07"), null, "2024 election"], [near("2025-04-04"), null, "Tariffs, April 2025"], [near("2026-03-20"), null, "West Asia war, 2026"], [W[W.length - 1], null, "Last week in the data"]);
   for (let i = BMOMENTS.length - 1; i >= 0; i--) if (!BMOMENTS[i][0]) BMOMENTS.splice(i, 1);
   const first = BMOMENTS.find(m => m[1]) ?? BMOMENTS[BMOMENTS.length - 1];
   $("bweek").max = W.length - 1; $("bweek").value = W.indexOf(first[0]); mind.pick = first[1];
@@ -728,6 +739,36 @@ function luckBrain() {
   });
   $("bstrip").innerHTML = s + `</svg><div class="cap" style="margin-top:4px">Return a year in the main run. The purple ring is our brain. Each grey dot is a brain with mixed-up memories.</div>`;
 }
+
+// ---- events
+const goWeek = (date, name) => { const i = D.weeks.findIndex(w => w >= date); $("week").value = i < 0 ? D.weeks.length - 1 : i; chosen = name ?? null; $("pickfind").value = ""; own = false; page = "decisions"; show(); scrollTo(0, 0); };
+document.querySelector("#p-events").onclick = e => { const r = e.target.closest("tr[data-n]"); if (r) goWeek(r.dataset.n, r.dataset.s); };
+$("newfind").oninput = () => newStocks();
+const some = (x, d = 1) => x === null ? "\u2013" : pct(x, d);
+function events() {
+  const E = D.events, what = t => t ? `<div class="cap">${t}</div>` : "";
+  $("falltable").innerHTML = `<tr><th>Peak and bottom</th><th class="n">Average stock</th><th class="n">Paanch</th><th class="n wide">NIFTY fund</th><th class="n">Lowest health</th></tr>` + E.falls.map(f =>
+    `<tr data-n="${f.bottom}"><td><b>${day(f.top)} to ${day(f.bottom)}</b>${what(f.what)}</td><td class="n">${some(f.average)}</td><td class="n"><b>${some(f.paanch)}</b></td><td class="n wide">${some(f.nifty_fund)}</td><td class="n">${Math.round(f.health)}</td></tr>`).join("");
+  $("daytable").innerHTML = `<tr><th>Day</th><th class="n">Average stock</th><th class="n">Paanch</th><th class="n">Health</th></tr>` + E.days.map(f =>
+    `<tr data-n="${f.day}"><td><b>${day(f.day)}</b>${what(f.what)}</td><td class="n">${some(f.average)}</td><td class="n"><b>${some(f.paanch)}</b></td><td class="n">${Math.round(f.health)}</td></tr>`).join("");
+  newStocks(); older();
+}
+function newStocks() {
+  const E = D.events, q = $("newfind").value.trim().toUpperCase().replace(/[<&]/g, ""), seen = E.new.filter(r => r[0].includes(q)), [n, won, avg] = E.new_lots, [, won2, avg2] = E.old_lots, bought = E.new.filter(r => r[3]).length;
+  $("newtext").textContent = `${E.new.length} stocks appeared after our data began and later made the top 200. A stock needs about a year of prices before Paanch will judge it, so it never buys at the listing itself. It bought ${bought} of them, in ${n} orders: ${pct(won, 0)} made money, ${pct(avg, 0)} on average. For all other stocks it was ${pct(won2, 0)} and ${pct(avg2, 0)}.`;
+  $("newtable").innerHTML = `<tr><th>Stock</th><th class="wide">First price</th><th>First judged</th><th class="n">Orders</th><th class="n">Result</th></tr>` + (seen.length ? seen.map(([s, listed, judged, k, r, first]) =>
+    `<tr data-n="${first ?? judged}" data-s="${s}"><td><b>${s}</b></td><td class="wide">${day(listed)}</td><td>${day(judged)}</td><td class="n">${k}</td><td class="n">${r === null ? `<span class="cap">never bought</span>` : `<span class="badge ${r > 0 ? "good" : "bad"}">${r > 0 ? "+" : ""}${pct(r, 0)}</span>`}</td></tr>`).join("") : `<tr><td colspan="5" class="cap">No new stock by that name.</td></tr>`);
+}
+function older() {
+  const O = D.older; if (!O) return;
+  const R = [["paanch", "Paanch", "--us"], ["brain", "The brain", "--violet"], ["equal_weight", "All 200 equally", "--equal"], ["nifty", "NIFTY 50", "--nifty"]], c = O.crash, m = O.middle;
+  const from = O.curves.nifty.findIndex(v => v !== null), base = from < 0 ? 1 : O.curves.equal_weight[from] / O.curves.nifty[from], curve = k => k === "nifty" ? O.curves.nifty.map(v => v === null ? null : v * base) : O.curves[k];
+  $("oldtext").textContent = OLDTEXT(O);
+  const all = R.flatMap(r => curve(r[0]).filter(v => v !== null)).map(Math.log10), low = Math.min(...all) - .02, high = Math.max(...all) + .02;
+  plot("oldgrowth", R.map(([k, name, color]) => ({ name, color, values: curve(k).map(v => v === null ? null : Math.log10(v)), show: v => lakh(10 ** v) })), O.dates, { ticks: [5, 7, 10, 15, 20, 30, 50, 70, 100, 150].map(v => Math.log10(v * 1e5)).filter(v => v > low && v < high), text: v => Math.round(10 ** v / 1e5) + " lakh", low, high, tall: 320, names: 134, mark: O.dates.findIndex(d => d >= "2008-01-08") });
+  $("oldtable").innerHTML = `<tr><th></th><th class="n">Jan 2008 to Mar 2009</th><th class="n">A year, 2005 to 2014</th><th class="n">Sharpe</th><th class="n">Worst fall</th></tr>` + R.map(([k, name, color]) => `<tr><td><i class="key" style="background:var(${color})"></i>${name}</td><td class="n"><b>${pct(c[k].change)}</b></td>${m[k] ? `<td class="n">${pct(m[k].return_per_year)}</td><td class="n">${m[k].sharpe.toFixed(2)}</td><td class="n">${pct(m[k].max_drawdown)}</td>` : `<td class="n cap">from 2007</td><td></td><td></td>`}</tr>`).join("");
+}
+if (D.older) $("ev2008").hidden = false;
 
 // ---- the learning experiment
 const LCOLOR = ["--us", "--nifty", "--equal", "--violet"];
