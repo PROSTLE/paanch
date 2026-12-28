@@ -227,3 +227,18 @@ We expected the brain to stay behind, and it did, by less than before. We expect
 An independent check afterwards found no look-ahead and no wrong number, but claims in our documents that were too strong, and three deliberate bugs that our tests let through. We rewrote the claims and added tests. The brain itself did not change.
 
 One line above was also too neat. We wrote that none of the first seven ideas beat Paanch. One version of idea 6 did on two of three measures: with market health taken out and the money cut when swings are large, it made 16.3% a year on 2016 to 2022, with a better return and a smaller worst fall at 11 of 11 settings, and a better Sharpe ratio at 4. We did not keep it. It was one of eight versions, the seven others did worse, and it would have replaced our own fifth factor. (The heading above says 11:20 AM. The commit that froze the brain is from 11:14, before the run.)
+
+---
+## The 2008 test (28 Dec 2026, 12:40 PM): written before the old prices were looked at
+Harshit asked why the project shows only recent events, and what about 2008. Our data starts in 2015, so we could not answer. Yahoo has NSE prices from 2003. Nothing in this project has used any price from before 2015, so the years 2005 to 2014 are new to the rules, to their numbers and to the brain. That makes this the cleanest test we have, and also the harshest: it holds the worst crash in modern Indian history.
+
+**What runs.** The same frozen code: rules `833d0398b406`, and the brain as committed. Start 1 January 2005, two years after the first price, because the factors need that much history. End 31 December 2014. The brain starts empty again in 2005.
+
+**What we report, whatever it is.** Paanch, the brain and all 200 stocks equally, at 11 slippage settings, and what happened from January 2008 to March 2009. The NIFTY index for comparison, from the day Yahoo has it.
+
+**What we know is wrong with it.**
+- Only companies that are still listed today can be downloaded. The ones that died are missing, and 2008 killed many. This flatters every line, the rivals too. So the comparison between lines means more than the level.
+- Old prices on Yahoo are less clean. Overnight jumps of more than 25% in stocks we could trade will be listed. A fall that matches a simple split or bonus ratio, such as 1/2, 1/5 or 1/10, is treated as one. Everything else is left alone, crashes included. This rule is fixed now, before we see a result.
+- We use today's costs. Trading was dearer then.
+
+Nothing will be changed because of the result.
