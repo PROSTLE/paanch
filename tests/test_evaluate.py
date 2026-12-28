@@ -14,3 +14,7 @@ def curve(returns, start="2020-01-01"):
 def test_sharpe_matches_a_hand_calculation():
     r = pd.Series([0.01, -0.01, 0.03])
     assert evaluate.sharpe(r) == pytest.approx(0.01 / 0.02 * np.sqrt(252))
+
+
+def test_a_flat_line_has_no_sharpe():
+    assert evaluate.sharpe(pd.Series([0.0, 0.0, 0.0])) == 0
