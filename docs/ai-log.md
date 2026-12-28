@@ -11,6 +11,7 @@ AI did most of the typing in this project. This page says what it did, where it 
 | A second Claude, which had not seen the reasoning | Wrote its own version of the engine from the rules and compared. It matched to the rupee and found six problems |
 | A third Claude, which had not seen the work | Checked the brain: wrote its own version, matched all 104,918 decisions, and found claims that were too strong |
 | A fourth Claude, which had not seen the work | Checked the 2008 test against the raw prices |
+| Chatterbox, an open voice model on Harshit's laptop | Read the script of the demo video in a copy of his voice, made from his own recording and with his permission. The first line and "Thank you" are his real voice |
 | ChatGPT and Codex | Reviewed the project five times: the summary once, the code twice, the case for machine learning, with its own experiment, and the 2008 test |
 
 No AI makes a trading decision in the official results. The rules are fixed and written in plain Python. The brain is an experiment beside them.
