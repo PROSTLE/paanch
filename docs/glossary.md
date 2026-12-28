@@ -18,3 +18,6 @@
 | Look-ahead | Using information in a test that nobody had on that day. The most common way to fool yourself |
 | Survivorship bias | Testing only on companies that still exist. It makes results look better than they were |
 | Demerger, spin-off | A company splits off a part into a new company. The old price drops, but shareholders own both |
+| Memory (brain) | One stock in one past week: its four scores, and how it did against the average stock over the next 20 sessions |
+| Grade (brain) | How well a list of stocks was ordered, from the best expected to the worst. 1 is perfect, 0 is guessing. The rank correlation between what was expected and what happened |
+| Vote (brain) | The brain's share when it and the rules decide together. Its grade over the last year, divided by both grades added up |

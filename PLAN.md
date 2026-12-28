@@ -216,3 +216,10 @@ Harshit asked for a part that learns from its own mistakes. This is what we buil
 **Result on 2016 to 2022**, medians over 11 slippage settings: brain alone 9.2% a year, Sharpe 0.77, worst fall 26.4%. Team 13.1%, 1.06, 21.7%. Paanch 14.4%, 1.13, 24.8%. The brain beats 20 of 20 brains with scrambled memories on return and 19 of 20 on Sharpe. So it does learn, and it does not beat rules built on decades of research.
 
 **What happens next.** This text and the code are committed first. Then `python -m brain.study final` runs once on 2023 to 2026, the fifth use of those years. We report the brain and the team against Paanch at 11 settings and against 20 scrambled brains, and change nothing afterwards. We already know how Paanch and its simpler versions did in these years, so this is not a clean test. We expect the brain to stay behind Paanch and the team to end close to it.
+
+### Result of the brain's one run on 2023 to 2026
+Medians over 11 slippage settings: brain alone 16.6% a year, Sharpe 1.19, worst fall 19.8%. Team 16.5%, 1.13, 24.3%. Paanch 17.8%, 1.25, 23.7%. The brain was behind on return at all 11 settings, ahead on Sharpe at 2, and had the smaller worst fall at all 11. Its average grade was 0.023 against 0.020 for Paanch.
+
+Against 20 scrambled brains it won 20 on return and 19 on Sharpe. Their best made 13.2%, ours 14.2% in the main run. In 2016 to 2022 that was much closer: 9.1% against 9.2%.
+
+We expected the brain to stay behind, and it did, by less than before. We expected the team to end close to Paanch. It was 1.3 points behind, so the vote did not help. Adding the later years changed none of the 317 grades from before 2023. Nothing was changed after this run.

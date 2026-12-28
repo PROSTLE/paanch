@@ -21,7 +21,9 @@ Our first run (18.1%, 1.26, 24.2%) passed two of three tests fixed beforehand an
 
 **What this does not prove.** The lead over equal weight is within the range of luck. Failed companies are missing from the data; one hidden wipe-out a year would cut our return to about 15%.
 
-**Left out.** News: exchange filings exist, but NSE's terms restrict automated collection and use in simulations. Company accounts: no record of when each number became public. Machine learning: tested on 2016 to 2022 only. XGBoost lost at every setting. Weights that learn won slightly, but the same weights given to the wrong factors did as well. Low volatility, short-term reversal and rising volume: tested and rejected.
+**Left out.** News: exchange filings exist, but NSE's terms restrict automated collection and use in simulations. Company accounts: no record of when each number became public. Machine learning: tested on 2016 to 2022 only. XGBoost lost at every setting. Weights that learn did no better than the same weights given to the wrong factors. Low volatility, short-term reversal and rising volume: tested and rejected.
+
+**A brain beside it.** It starts empty, stores how every stock turned out, recalls similar cases and grades itself. It beat all 20 copies with scrambled memories, so it learns. In 2023 to 2026, run once, it made 16.6% a year against 17.8% for the rules (medians), with a smaller worst fall, 19.8%. The rules stay in charge.
 
 **AI log.** Claude wrote most of the code, tests and dashboard, did the research and suggested the market health factor. A second AI rebuilt the engine and got the same result. ChatGPT and Codex reviewed the work four times.
 

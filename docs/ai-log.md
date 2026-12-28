@@ -11,7 +11,7 @@ AI did most of the typing in this project. This page says what it did, where it 
 | A second Claude, which had not seen the reasoning | Wrote its own version of the engine from the rules and compared. It matched to the rupee and found six problems |
 | ChatGPT and Codex | Reviewed the project four times: the summary once, the code twice, and the case for machine learning, with its own experiment |
 
-No AI makes a trading decision here. The rules are fixed and written in plain Python.
+No AI makes a trading decision in the official results. The rules are fixed and written in plain Python. The brain is an experiment beside them.
 
 ## What AI got wrong
 
@@ -27,6 +27,8 @@ No AI makes a trading decision here. The rules are fixed and written in plain Py
 | "At most half invested when health is low" | Codex | False: it was 95% once. The text now says what the code does |
 | The luck test and the equal-weight rival were too easy to beat | The second Claude | Both made harder |
 | "News: no reliable history" | Checking ChatGPT's proposal to add news | False: NSE has filings with exact times. Its terms restrict automated collection and use in simulations. The one-page now says that |
+| First plan for the brain: remember bad BUYs and warn about similar ones | Testing it against scrambled memories | It was no better than them. Seven ideas failed before one learned something |
+| "The luckiest scrambled brain made 7.1%." It was read off a chart where our own dot hid the best one | Checking the text against the saved file | It made 9.1%, against our 9.2%. Text and chart corrected |
 | "Weights that learn do worse", from one version of the idea | Codex wrote its own version and got a small win | Both are kept. A further test showed neither had learned anything |
 
 ## What we did not accept
@@ -34,6 +36,7 @@ No AI makes a trading decision here. The rules are fixed and written in plain Py
 - Raising the health limit to 60 because it looked better in 2023 to 2026. That would be choosing a rule from the answers.
 - Switching to momentum alone, for the same reason.
 - Adding news, FinBERT, company accounts and XGBoost on the last morning, as ChatGPT first proposed. We had no history we may use for the first three, and XGBoost lost at every setting.
+- Letting the brain trade in the official results. It learned, but the rules did better.
 - Replacing volume conviction because 2023 to 2026 looked better without it. ChatGPT withdrew this itself.
 - Using a review's suggestion that volume conviction "helped during design". Across 11 settings it did not clearly help.
 
