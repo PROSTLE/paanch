@@ -91,6 +91,12 @@ flowchart LR
 
 In the week ending 20 March 2020, health was 5. The system refused 32 stocks whose scores were good enough to buy.
 
+## Four sleeves
+
+<img src="docs/img/sleeves.svg" alt="Four sleeves, each reviewed once in four weeks" width="100%">
+
+A system that decides on one day a month can be lucky or unlucky with that day. Splitting the money into four parts averages this out.
+
 ## Run it
 
 Needs Python 3.11 or newer.
