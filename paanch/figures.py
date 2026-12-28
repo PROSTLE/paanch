@@ -1,0 +1,85 @@
+"""Draw the pictures in README.md from the saved results. Nothing here is typed in by hand.
+
+Run through `python run.py report`. Every picture is a plain SVG file in docs/img.
+"""
+import json
+import math
+from html import escape
+from statistics import median
+
+import pandas as pd
+
+GREEN, BLUE, AMBER, RED, GREY = "#059669", "#2563eb", "#d97706", "#e11d48", "#9ca3af"
+INK, SOFT, LINE, FILL = "#111827", "#6b7280", "#e5e7eb", "#f3f4f6"
+WIDTH = 860
+YEARS = {"dev": "2016 to 2022, the years we designed on", "locked": "2023 to 2026, held back"}
+FIGURES = {}
+
+
+def figure(name):
+    """Register a picture. Each function takes the shared material and returns an SVG."""
+    def add(draw):
+        FIGURES[name] = draw
+        return draw
+    return add
+
+
+def draw_all(home, cfg, market, scores):
+    results = {n: json.loads((home / "results" / f"{n}.json").read_text()) for n in ("dev", "locked")}
+    curves = {n: pd.read_csv(home / "results" / f"{n}_equity.csv", index_col=0, parse_dates=True) for n in results}
+    trades = {n: pd.read_csv(home / "results" / f"{n}_trades.csv", parse_dates=["bought", "sold"]) for n in results}
+    given = {"results": results, "curves": curves, "trades": trades, "cfg": cfg, "market": market, "scores": scores}
+    folder = home / "docs" / "img"
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, draw in FIGURES.items():
+        (folder / f"{name}.svg").write_text(draw(**given), encoding="utf-8")
+    print("Drew", len(FIGURES), "pictures in docs/img")
+
+
+class Canvas:
+    """A white card we can draw on. It looks the same on GitHub's light and dark pages."""
+
+    def __init__(self, height, title, note=""):
+        self.height, self.title, self.parts = height, title, []
+        self.text(28, 38, title, size=17, weight=700)
+        if note:
+            self.text(28, 59, note, size=13, color=SOFT)
+
+    def text(self, x, y, words, size=12, color=INK, anchor="start", weight=400):
+        self.parts.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{color}" text-anchor="{anchor}" '
+                          f'font-weight="{weight}">{escape(str(words))}</text>')
+
+    def line(self, x1, y1, x2, y2, color=LINE, width=1, dash=""):
+        self.parts.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{color}" '
+                          f'stroke-width="{width}" stroke-dasharray="{dash}"/>')
+
+    def box(self, x, y, w, h, color, radius=4, opacity=1):
+        self.parts.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{max(w, 0):.1f}" height="{max(h, 0):.1f}" rx="{radius}" '
+                          f'fill="{color}" opacity="{opacity}"/>')
+
+    def dot(self, x, y, color, r=5):
+        self.parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{color}" stroke="#fff" stroke-width="1.5"/>')
+
+    def path(self, points, color, width=2):
+        self.parts.append(f'<polyline fill="none" stroke="{color}" stroke-width="{width}" stroke-linejoin="round" points="'
+                          + " ".join(f"{x:.1f},{y:.1f}" for x, y in points) + '"/>')
+
+    def legend(self, y, items, x=28):
+        for name, color in items:
+            self.box(x, y - 8, 14, 5, color, 2)
+            self.text(x + 20, y - 2, name, color=SOFT)
+            x += 34 + 7 * len(name)
+
+    def svg(self):
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {self.height}" width="{WIDTH}" role="img" '
+                f'aria-label="{escape(self.title)}" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">'
+                f'<rect x=".5" y=".5" width="{WIDTH - 1}" height="{self.height - 1}" rx="16" fill="#fff" stroke="{LINE}"/>'
+                + "".join(self.parts) + "</svg>\n")
+
+
+def percent(x, digits=0):
+    return ("\u2212" if x < 0 else "") + f"{abs(x) * 100:.{digits}f}%"
+
+
+def scale(low, high, start, end):
+    return lambda v: start + (end - start) * (v - low) / (high - low)
