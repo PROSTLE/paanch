@@ -46,3 +46,21 @@ all rupees traded
 - **Why it might work.** A rise with heavy trading is harder to fake than a quiet one. This is an old idea among traders. We do not know of strong academic evidence for it.
 - **What our tests say.** Our weakest factor. At 11 slippage settings it did not clearly help in 2016 to 2022, and it hurt in 2023 to 2026. In a next version it would be the first to go.
 - **Why it is still here.** We chose it before looking at 2023 to 2026. Dropping it now would be choosing a rule by looking at the answers.
+
+## 5. Market health: is the whole market behaving normally?
+
+Our own factor. The idea comes from engine monitoring: you do not have to know which part will fail to notice that the machine sounds wrong. It is the average of three signs, each from 0 to 100.
+
+| Sign | Question | How |
+| --- | --- | --- |
+| Breadth | Are most stocks doing well, or only a few? | Share of the 200 stocks above their 200-day average |
+| Steadiness | Is the market quiet? | 21-day volatility of the average stock, against its own last 756 sessions |
+| Independence | Do stocks move on their own news? | How much of their movement is shared, over 63 days, against its own last 756 sessions |
+
+- **Why it might work.** When everything moves together, spreading money over many stocks stops protecting you. Kritzman, Li, Page and Rigobon measure something close to our independence sign in *Principal Components as a Measure of Systemic Risk*, Journal of Portfolio Management, 2011.
+- **It does not rank stocks.** It decides how much money may be in the market at all.
+- **What our tests say.** Without it the return in 2023 to 2026 is higher, but the Sharpe ratio is worse at 10 of 11 settings and the worst fall is deeper at all 11. It pays for itself in risk, not in profit.
+
+## Tried and rejected
+
+Low volatility, short-term reversal and rising volume. All three were tested on 2016 to 2022 only and dropped before 2023 to 2026 was opened. They are still in the code, marked as rejected, and the results of every version we tried are in [`results/trials.csv`](../results/trials.csv).
