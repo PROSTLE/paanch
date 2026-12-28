@@ -142,6 +142,10 @@ The clearest gain is here. At the bottom in March 2020, holding all 200 stocks w
 
 In 2016 to 2022 all five factors beat momentum with market health at 11 of 11 settings. In 2023 to 2026 it lost at 11 of 11. We saw the second half only after the rules were frozen. Switching then would mean choosing a rule by looking at the answers, so we did not.
 
+<img src="docs/img/factors.svg" alt="Change in Sharpe ratio from each factor in both periods" width="100%">
+
+Momentum does most of the work. Market health lowers the risk. Volume conviction is our weakest factor and would be the first to go in a next version, tested on years nobody has seen.
+
 ## Run it
 
 Needs Python 3.11 or newer.
