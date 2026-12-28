@@ -1,6 +1,7 @@
 """The numbers in our documents must be the numbers in results/. Nobody retypes them by hand unnoticed."""
 import json
 import pathlib
+from statistics import median
 
 import pytest
 
@@ -18,6 +19,15 @@ def headline(name):
 def test_headline_numbers_match_the_results(document, name, label):
     rows = [r for r in (HOME / document).read_text(encoding="utf-8").splitlines() if r.startswith(f"| {label} |")]
     assert rows and all(number in rows[0] for number in headline(name))
+
+
+@pytest.mark.parametrize("name, years", [("dev", "2016 to 2022"), ("final", "2023 to 2026")])
+@pytest.mark.parametrize("who, label", [("paanch", "Paanch's rules"), ("brain", "the brain alone"), ("team", "both, by vote")])
+def test_the_brains_numbers_match_its_results(name, years, who, label):
+    runs = json.loads((HOME / "brain" / "results" / f"{name}.json").read_text())[who]["settings"].values()
+    middle = [median(r[k] for r in runs) for k in ("return_per_year", "sharpe", "max_drawdown")]
+    row = f"| {years}: {label} | {middle[0]:.1%} | {middle[1]:.2f} | {-middle[2]:.1%} |"
+    assert row in (HOME / "brain" / "README.md").read_text(encoding="utf-8")
 
 
 def test_every_picture_in_the_readme_exists():

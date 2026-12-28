@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from brain.brain import Brain, Situation, grade, live, on_our_scale, vote
+from brain.brain import Brain, Rules, Situation, grade, live, on_our_scale, vote
 from brain.page import memory
 from paanch import data, factors
 from paanch.config import Config
@@ -80,6 +80,26 @@ def test_it_buys_as_many_stocks_as_paanch(made_up):
     for d in seen.reviews:
         ours = (seen.paanch[d] >= CFG.buy_score).sum()
         assert (alone[d] >= CFG.buy_score).sum() == (team[d] >= CFG.buy_score).sum() == ours
+
+
+def test_edge_worked_out_by_hand():
+    """Bought at the next open, sold at the close two sessions later, minus the average of the stocks with data."""
+    seen = object.__new__(Situation)
+    seen.rules, seen.edges, seen.days = Rules(sessions=2), {}, range(4)
+    seen.open = np.array([[1.0, 1, 1], [100, 100, 100], [1, 1, 1], [1, 1, 1]])
+    seen.close = np.array([[50.0, 200, 80], [1, 1, 1], [110, 130, 500], [1, 1, 1]])
+    seen.paanch = np.array([[60.0, 70, np.nan]] * 4)
+    np.testing.assert_allclose(seen.edge(0), [-0.10, 0.10, np.nan])      # +10% and +30%, average +20%
+    assert seen.edge(2) is None                                          # not over yet
+
+
+def test_every_guess_is_graded_against_its_own_week(made_up):
+    seen = made_up[2]
+    _, _, diary, record = live(seen)
+    guessed = {p["day"]: p["expected"] for p in diary}
+    assert len(record) > 60
+    for d, ours, paanch in record:
+        assert ours == grade(guessed[d], seen.edge(d)) and paanch == grade(seen.paanch[d], seen.edge(d))
 
 
 def test_the_vote_has_to_be_earned():
