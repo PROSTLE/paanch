@@ -6,7 +6,7 @@
 
 **Design.** Four factors score each stock from 0 to 100 against the others: 12-month momentum, closeness to its 52-week high, smoothness of the climb, and money flowing in. The plain average is the score. Buy at 75, sell below 50. The fifth factor, market health, is our own, suggested by Claude from my engine-monitoring project: a check-up of the whole market from breadth, steadiness and independence. When health is low, each quarter of the money is cut to half at its own review. Below 25, nothing new is bought.
 
-**Limits.** When buying: 1% planned risk per stock, at most 8% in one stock, stop at 5 average daily ranges. A 20% fall from the peak sells everything and waits 13 weeks. Target: 1% a month.
+**Limits.** When buying: 1% planned risk of its quarter of the money, at most 8% of the total in one stock, stop at 5 average daily ranges. A 20% fall from the peak sells everything and waits 13 weeks. Target: 1% a month.
 
 **Result, 2023 to 2026, held back while designing, after costs.**
 
@@ -21,7 +21,7 @@ Our first run (18.1%, 1.26, 24.2%) passed two of three tests fixed beforehand an
 
 **Since the test ended.** The data stopped at 27 November. December was fetched after every rule was fixed. The 25 BUYs of that day averaged +3.1% by 24 December, before costs, and 13 of them rose. All 200 stocks averaged −1.5% and the NIFTY fell 2.0%. Four weeks is a good sign, not proof.
 
-**Stress test: the 2008 crash.** The same frozen rules on old prices, 2005 to 2014. From January 2008 to March 2009 the average stock lost 65% and the NIFTY 51%. Paanch lost 25%, and between 23% and 30% over 22 runs with tiny changes. It missed much of the 2009 rebound. This is extra evidence, not proof: companies that left the exchange are missing, and our first run repaired old prices with later ones until Codex caught it.
+**Stress test: the 2008 crash.** The same frozen rules on old prices, 2005 to 2014. From January 2008 to March 2009 the average stock lost 65% and the NIFTY 51%. Paanch lost 25%, and between 23% and 25% over 11 corrected runs with tiny changes. The first run, with faulty price repairs, lost 30%. It missed much of the 2009 rebound. This is extra evidence, not proof: companies that left the exchange are missing, and our first run repaired old prices with later ones until Codex caught it.
 
 **What went against us.** Momentum with market health beat all five factors at 11 of 11 settings in 2023 to 2026, after losing at 11 of 11 in 2016 to 2022. Switching after seeing the held-back years would be cheating. Volume conviction is our weakest factor.
 

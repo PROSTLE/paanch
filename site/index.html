@@ -1087,7 +1087,7 @@ const listed = () => live.side === "SELL" ? T.stocks.filter(r => r.owned === "SE
 function today() {
   if (!T) { $("todayword").textContent = "Run `python run.py today` once to get this week's answers."; return; }
   const n = a => T.stocks.filter(r => r.new === a).length, h = T.health.health;
-  $("todayword").innerHTML = `Five factors, the 200 most traded NSE stocks, at the close of <b>${day(T.day)}</b>. Prices are the latest.`;
+  $("todayword").innerHTML = `Five factors, the 200 most traded NSE stocks, at the close of <b>${day(T.day)}</b>. The latest prices and news are only for reading.`;
   $("side").innerHTML = [["BUY", `Buy ${n("BUY")}`], ["STAY OUT", `Stay out ${n("STAY OUT")}`], ["SELL", `Sell if you own it ${T.stocks.filter(r => r.owned === "SELL").length}`]].map(([k, v]) => `<button data-side="${k}" aria-pressed="${k === live.side}">${v}</button>`).join("");
   $("mood").innerHTML = `<div class="row" style="margin-top:12px"><div class="big">${Math.round(h)}<small> / 100</small></div>${h < D.rules.stop ? `<span class="badge bad">Stay out</span>` : h < D.rules.half ? `<span class="badge care">Careful</span>` : `<span class="badge good">Healthy</span>`}</div><div class="band"><i style="left:${h}%"></i></div><p class="cap">${h < D.rules.stop ? "No new buys this week." : h < D.rules.half ? "The money is cut to half, a quarter of it each week." : "Free to invest fully."}</p>`
     + meter("Breadth: stocks above their 200-day average", T.health.breadth) + meter("Steadiness: how quiet the market is", T.health.steadiness) + meter("Independence: stocks moving on their own", T.health.independence);
