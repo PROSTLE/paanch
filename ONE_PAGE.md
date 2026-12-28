@@ -21,9 +21,9 @@ Our first run (18.1%, 1.26, 24.2%) passed two of three tests fixed beforehand an
 
 **What this does not prove.** The lead over equal weight is within the range of luck. Failed companies are missing from the data; one hidden wipe-out a year would cut our return to about 15%.
 
-**Left out.** News: no reliable history. Company accounts: no record of when each number became public. Machine learning: harder to explain, easier to overfit. Low volatility, short-term reversal and rising volume: tested and rejected.
+**Left out.** News: exchange filings exist, but NSE's terms restrict automated collection and use in simulations. Company accounts: no record of when each number became public. Machine learning: tested on 2016 to 2022 only. XGBoost lost at every setting. Weights that learn won slightly, but the same weights given to the wrong factors did as well. Low volatility, short-term reversal and rising volume: tested and rejected.
 
-**AI log.** Claude wrote most of the code, tests and dashboard, did the research and suggested the market health factor. A second AI rebuilt the engine and got the same result. ChatGPT reviewed our summary, then the code twice.
+**AI log.** Claude wrote most of the code, tests and dashboard, did the research and suggested the market health factor. A second AI rebuilt the engine and got the same result. ChatGPT and Codex reviewed the work four times.
 
 | What AI got wrong | What we changed |
 | --- | --- |
