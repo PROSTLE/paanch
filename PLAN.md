@@ -196,3 +196,23 @@ ChatGPT proposed letting the factor weights learn from past outcomes. Codex and 
 Codex's best version returned 14.5% a year against 14.4% for equal weights, better at 7 of 11 slippage settings. Claude's returned 9.2%. We then gave Codex's learned weights to the wrong factors in all 23 possible ways, and 9 of those did better than the real one. So the small win is not learning. XGBoost lost at every setting.
 
 Nothing in Paanch changes. The code, every run and the reasons are in [`learning/`](learning/README.md).
+
+---
+## The brain (28 Dec 2026, 11:20 AM): written before it saw the held-back years
+Harshit asked for a part that learns from its own mistakes. This is what we built, how it did on 2016 to 2022, and what we will report from 2023 to 2026. It is an addition. The official system, its rules and its score of 2 of 3 do not change, whatever comes out.
+
+**What it is.** A brain that starts empty. It gets none of Paanch's rules, only the same four scores. Every week it stores all 200 stocks whose next 20 sessions have finished, bought or not. To judge a stock today it recalls the 2% most similar memories and expects the same again. It says BUY to as many stocks as Paanch does, so only the choice of stocks differs. It grades its own old guesses every week. Next to Paanch it gets a share of the vote in line with its grades over the last year.
+
+**What we tried first, all on 2016 to 2022.** About 75 versions of eight ideas. None of the first seven found anything that beat Paanch:
+1. Remember past BUYs and warn when a new one looks like the bad ones: no better than scrambled memories.
+2. The same with market conditions instead of stocks.
+3. Learn a list of 17 simple lessons, such as "jumpy stocks" or "too many from one sector".
+4. Predict which stocks will hit their stop.
+5. Boosted trees on 52 inputs from UpCrest: slightly better ranking, smaller falls, lower return.
+6. Cut the money invested when recent swings are large.
+7. Learn how wide the range of outcomes is. It did learn that our BUYs fall less and rise more than the textbook says, but the gain was tiny.
+8. Start empty and learn from every stock. This one learns, so we kept it. We tried recalling 200, 400 and 1,000 memories, then 1%, 2% and 5% of them. They gave 7.5% to 10.4% a year. We took 2%, the middle one.
+
+**Result on 2016 to 2022**, medians over 11 slippage settings: brain alone 9.2% a year, Sharpe 0.77, worst fall 26.4%. Team 13.1%, 1.06, 21.7%. Paanch 14.4%, 1.13, 24.8%. The brain beats 20 of 20 brains with scrambled memories on return and 19 of 20 on Sharpe. So it does learn, and it does not beat rules built on decades of research.
+
+**What happens next.** This text and the code are committed first. Then `python -m brain.study final` runs once on 2023 to 2026, the fifth use of those years. We report the brain and the team against Paanch at 11 settings and against 20 scrambled brains, and change nothing afterwards. We already know how Paanch and its simpler versions did in these years, so this is not a clean test. We expect the brain to stay behind Paanch and the team to end close to it.
