@@ -24,3 +24,13 @@ today's close / highest price of the last 252 sessions
 - **Why it might work.** Buyers hesitate near an old high, so good news gets into the price slowly. George and Hwang, *The 52-Week High and Momentum Investing*, Journal of Finance, 2004.
 - **Weakness.** It overlaps with momentum: the average correlation between the two scores is 0.43 in 2023 to 2026.
 - **What our tests say.** Close to nothing in 2016 to 2022, a little help in 2023 to 2026.
+
+## 3. Smoothness: is it climbing in small steps?
+
+```
+(up days - down days) / all days, over 12 months, leaving out the last month
+```
+
+- **Why it might work.** People notice one big jump. They miss a hundred small gains, so the price takes longer to catch up. Da, Gurun and Warachka, *Frog in the Pan: Continuous Information and Momentum*, Review of Financial Studies, 2014.
+- **Weakness.** The most overlap with momentum, 0.56 in 2023 to 2026.
+- **What our tests say.** Helped in both periods, more in 2016 to 2022.
