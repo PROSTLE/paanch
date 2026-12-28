@@ -65,7 +65,8 @@ def period(name):
     better = {w: [sum(r[w]["settings"][s][k] > ours[s][k] for s in ours) for k in measures] for w in WHO}
     alone, crowd = r["brain"]["as_run"], r["scrambled"]
     return {"middle": middle, "better": better, "dates": [str(d.date()) for d in weekly.index],
-            "curves": {w: weekly[w].tolist() for w in WHO}, "grade": r["grade"], "as_run": alone,
+            "curves": {w: weekly[w].tolist() for w in WHO}, "grade": r["grade"], "as_run": alone, "paanch_as_run": r["paanch"]["as_run"],
+            "behind": [f(ours[s]["return_per_year"] - r["brain"]["settings"][s]["return_per_year"] for s in ours) for f in (min, max)],
             "scrambled": [[round(x[k], 4) for k in (*measures, "grade")] for x in crowd],
             "beats": {k: sum(alone[k] > x[k] for x in crowd) for k in ("return_per_year", "sharpe")}}
 

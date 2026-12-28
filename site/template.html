@@ -235,15 +235,15 @@ footer { color: var(--soft); font-size: 12px; max-width: 80ch; margin-top: 8px; 
       </section>
 
       <section id="p-brain" hidden>
-        <div class="head"><div class="row"><h1>A brain that learns from its mistakes</h1><div class="switch" data-switch></div></div><p>It started empty in November 2016. Nobody gave it a rule. It sees the same four scores as Paanch, remembers what every stock did next, and expects more of the same.</p></div>
+        <div class="head"><div class="row"><h1>A brain that learns from what happened</h1><div class="switch" data-switch></div></div><p>It started empty in November 2016. We chose what it looks at, the same four scores Paanch uses. Which values are good it has to find out by itself, from what every stock did next, its own mistakes included.</p></div>
         <div class="stats" id="bstats"></div>
         <div class="mindgrid"><div class="card" id="view">
           <div class="row" style="flex-wrap:nowrap"><div><h2 id="bweekname"></h2><p class="cap" id="bknows"></p></div><span style="white-space:nowrap"><button class="step" id="bback" aria-label="One week earlier">&#8249;</button> <button class="step" id="bnext" aria-label="One week later">&#8250;</button></span></div>
           <input type="range" id="bweek" min="0" aria-label="Week">
           <div id="space"><canvas id="sky" role="img" aria-label="Three-dimensional picture of the brain's memory and of what it expects"></canvas><div class="say" id="bsay"></div></div>
-          <div class="legend"><span><i style="background:#10b981"></i>beat the average stock</span><span><i style="background:none;border:1.5px solid #e11d48"></i>did not</span><span>rays: memories it is recalling</span></div>
+          <div class="legend"><span><i style="background:#10b981"></i>beat the average stock</span><span><i style="background:none;border:1.5px solid #e11d48"></i>did not</span><span>rays: the 150 closest memories</span></div>
           <div class="tools"><button class="pill main" id="bplay">Watch it learn</button><button class="pill" data-pair="0" aria-pressed="true">Momentum and near high</button><button class="pill" data-pair="1" aria-pressed="false">Smoothness and conviction</button></div>
-          <p class="lead" style="margin:14px 0 0">The floor holds its memories, one dot for each stock in each week. The surface is what it has come to expect: high ground beat the average stock, low ground fell behind. Drag to turn it.</p>
+          <p class="lead" style="margin:14px 0 0">The floor holds its memories, one dot for a stock in a week. The surface is the smoothed average of those memories for two of the four scores: high ground beat the average stock, low ground fell behind. Drag to turn it.</p>
         </div>
         <div class="card">
           <div class="row"><h2>What it is thinking</h2><input type="search" id="bfind" placeholder="Find a stock" aria-label="Find a stock"></div>
@@ -253,7 +253,7 @@ footer { color: var(--soft); font-size: 12px; max-width: 80ch; margin-top: 8px; 
         </div></div>
         <div class="card"><h2 id="blessonhead"></h2><p class="lead" id="blesson"></p><div class="scroll"><table id="blessons"></table></div></div>
         <div class="card"><h2>Is it getting better?</h2><p class="lead">Each week it checks how well it had ordered the stocks. 0 is guessing, and even good investors are close to it. <span id="bbetter"></span> The lines are averages over the last 52 finished weeks.</p><div class="chart" id="breport"></div></div>
-        <div class="card"><h2>Does it make money? <span class="cap" id="byears"></span></h2><p class="lead" id="bmoneytext"></p><div class="chart" id="bgrowth"></div><div class="scroll" style="margin-top:10px"><table id="bmoney"></table></div><div class="tools"><button class="pill" data-bp="locked">2023 to 2026</button><button class="pill" data-bp="dev">2016 to 2022</button></div></div>
+        <div class="card"><h2>Does it make money? <span class="cap" id="byears"></span></h2><p class="lead" id="bmoneytext"></p><p class="cap" id="bmain"></p><div class="chart" id="bgrowth"></div><div class="scroll" style="margin-top:10px"><table id="bmoney"></table></div><div class="tools"><button class="pill" data-bp="locked">2023 to 2026</button><button class="pill" data-bp="dev">2016 to 2022</button></div></div>
         <div class="card"><h2>Is it really learning?</h2><p class="lead" id="bluck"></p><div class="chart" id="bstrip"></div></div>
       </section>
 
@@ -542,9 +542,9 @@ function quick() {
       + box("pulse", "Picks of its own", `${own} of ${buys.length}`, B.known[w] < B.rules.first ? "It has no opinion yet and copies Paanch" : openMarket(w) ? "It would buy these and Paanch would not" : "But the market is too unhealthy to buy");
   }
   $("bweekname").textContent = "Week ending " + day(B.weeks[w]);
-  $("bknows").textContent = B.known[w] ? `It knows how ${B.known[w]} past weeks turned out. The newest is the week of ${day(B.weeks[B.known[w] - 1])}.` : "It knows nothing yet. No week has finished.";
-  $("bsay").innerHTML = `<b>${whole(mind.M.count(w))} memories</b>${day(B.weeks[w])}`;
+  $("bknows").textContent = B.known[w] ? `It knows how ${B.known[w]} past ${B.known[w] === 1 ? "week" : "weeks"} turned out. The newest is the week of ${day(B.weeks[B.known[w] - 1])}.` : "It knows nothing yet. No week has finished.";
   sky();
+  const land = mind.land[mind.pair]?.(w); $("bsay").innerHTML = `<b>${whole(mind.M.count(w))} memories</b>${day(B.weeks[w])}${B.known[w] ? `<br>highest point ${plus(Math.max(...land), 1)}, lowest ${plus(Math.min(...land), 1)}` : ""}`;
 }
 function play() {
   const last = D.brain.weeks.length - 1, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -645,7 +645,7 @@ function think(slowly) {
   const mine = says(r.brain, w), rules = says(r.paanch, w), both = says(r.team, w), good = x => x === "BUY", step = [];
   const list = r.s.map((v, k) => `${nth(k).toLowerCase()} ${Math.round(v / 600)}`), age = i => { const n = w - M.week[i]; return n < 9 ? n + " weeks earlier" : day(B.weeks[M.week[i]]); };
   step.push(["It looks", `${r.name} scores ${list.slice(0, 3).join(", ")} and ${list[3]}, each out of 100. That is all it can see.`]);
-  if (!back) step.push(["It tries to remember", `It knows how ${B.known[w]} weeks turned out. That is too few to say anything, so every stock looks the same to it.`]);
+  if (!back) step.push(["It tries to remember", `It knows how ${B.known[w]} ${B.known[w] === 1 ? "week" : "weeks"} turned out. That is too few to say anything, so every stock looks the same to it.`]);
   else {
     const three = [], seen = new Set(); for (const i of back.found) { if (!seen.has(M.stock[i])) { seen.add(M.stock[i]); three.push(i); } if (three.length === 4) break; }
     step.push(["It remembers", `Out of ${whole(M.count(w))} memories, ${whole(back.found.length)} look most like this, from ${back.stocks} different stocks. The closest:`,
@@ -654,11 +654,11 @@ function think(slowly) {
   }
   step.push(["It decides", !openMarket(w) ? `Market health is ${Math.round(D.health[at(w)][3])}, below ${D.rules.stop}. Nobody buys, not even the brain.` : !back ? `It has no opinion yet, so it copies Paanch's order.` : `It may say BUY to as many stocks as Paanch does this week, its best ${mind.rows.filter(x => x.paanch >= D.rules.buy).length}. ${good(mine) ? "This one makes it." : "This one does not make it."}`, badge(mine)]);
   const v = B.vote[w];
-  step.push(["It is checked against Paanch", `Paanch's rules say ${rules} with a score of ${mark(r.paanch, [D.rules.buy])}. ${mine === rules ? "They agree." : "They disagree."} ` + (v ? `Over the last year the brain's grade was ${mark3(record(w, 0))} and Paanch's ${mark3(record(w, 1))}, so it has earned ${pct(v, 0)} of the vote. Together they say ${both}.` : `The brain has not earned a vote yet, so Paanch's answer would stand.`)]);
+  step.push(["It is checked against Paanch", `Paanch's rules say ${rules} with a score of ${mark(r.paanch, [D.rules.buy])}. ${mine === rules ? "They agree." : "They disagree."} ` + (v ? `Over the last year the brain's grade was ${mark3(record(w, 0))} and Paanch's ${mark3(record(w, 1))}, so it has earned ${pct(v, 0)} of the vote. Together they say ${both}.` : B.known[w] < 26 ? `The brain has less than half a year of grades, so it has no vote yet. Paanch's answer stands.` : `The brain's grade over the last year is ${mark3(record(w, 0))}. With a grade below zero it has no vote, so Paanch's answer stands.`)]);
   if (r.edge === null) step.push(["Then it waits", `The next 20 sessions are not in our data yet, so it cannot learn from this one.`]);
   else {
     const right = good(mine) === r.edge > 0, blocked = !openMarket(w) || !back;
-    step.push([blocked ? "Then it sees what happened" : right ? "Then it sees it was right" : good(mine) ? "Then it sees its mistake" : "Then it sees what it missed", `Over the next 20 sessions ${r.name} did ${plus(r.edge, 1)} against the average stock. ` + (later && back ? `That went into memory with everything else. A year later it expected ${plus(later.expected)} from the same four scores, ${Math.abs(later.expected - back.expected) < 5e-5 ? "the same as" : later.expected < back.expected ? "less than" : "more than"} before.` : "That goes into memory like everything else."),
+    step.push([blocked ? "Then it sees what happened" : right ? "Then it sees it was right" : good(mine) ? "Then it sees its mistake" : "Then it sees what it missed", `Over the next 20 sessions ${r.name} did ${plus(r.edge, 1)} against the average stock. ` + lasting(r, w, later),
       blocked ? "" : `<span class="badge ${right ? "good" : "bad"}">${right ? "Right" : good(mine) ? "Mistake" : "Missed"}</span>`]);
   }
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -667,13 +667,21 @@ function think(slowly) {
   if (slowly && !calm) { let i = 0; const next = () => { const li = $("bthink").children[i++]; if (li) { li.classList.remove("wait"); mind.stage = i; sky(); } else { clearInterval(mind.slow); mind.stage = 9; } }; next(); mind.slow = setInterval(next, 1100); }
   sky();
 }
+// What this one outcome did to the brain: its expectation for the same scores with and without this memory.
+function lasting(r, w, later) {
+  const B = D.brain, M = mind.M, v = B.known.findIndex(k => k > w), now = v < 0 ? null : M.recall(r.s, v), own = now?.found.find(i => M.week[i] === w && M.names[M.stock[i]] === r.name);
+  if (own === undefined) return "That goes into memory like everything else.";
+  const n = now.found.length, worth = Math.max(-B.rules.cap, Math.min(B.rules.cap, M.edge[own])), without = (now.expected * n - worth) / (n - 1);
+  return `Now it is one of ${whole(n)} similar memories. By itself it moved what the brain expects from such scores from ${plus(without, 3)} to ${plus(now.expected, 3)}.` + (later ? ` After a year of other memories on top it was ${plus(later.expected, 3)}.` : "");
+}
 function lesson(w) {
   const B = D.brain, M = mind.M, f = B.known[w] - 1, fresh = w > 0 && B.known[w] > B.known[w - 1];
   $("blessonhead").textContent = "What it learned this week";
   if (f < 0 || !fresh) { $("blesson").textContent = f < 0 ? "Nothing yet. A week counts only after its 20 sessions are over." : "Nothing new. No past week finished this week."; $("blessons").innerHTML = ""; return; }
   const rows = M.judge(f).filter(r => r.edge !== null), g = B.grades[f][0], bought = rows.filter(r => says(r.brain, f) === "BUY"), left = rows.filter(r => says(r.brain, f) !== "BUY");
   const worst = [...bought].sort((a, b) => a.edge - b.edge).slice(0, 2), missed = [...left].sort((a, b) => b.edge - a.edge).slice(0, 2), wins = bought.filter(r => r.edge > 0).length;
-  $("blesson").textContent = `The week ending ${day(B.weeks[f])} is now ${B.rules.sessions} sessions old. ${bought.length ? `${wins} of its ${bought.length} BUYs beat the average stock.` : "The market was too unhealthy to buy anything then."} Its grade for that week is ${mark3(g)}${g > .1 ? ", a good one" : g < -.1 ? ", a bad one" : ", close to guessing"}. All ${rows.length} outcomes go into memory.`;
+  const two = w > 0 && B.known[w] - B.known[w - 1] > 1;
+  $("blesson").textContent = `${two ? "Two weeks finished. The newer one is the week ending" : "This week it found out how one week went: the one ending"} ${day(B.weeks[f])}, ${B.rules.sessions} sessions ago. ${bought.length ? `${wins} of its ${bought.length} BUYs beat the average stock.` : "The market was too unhealthy to buy anything then."} Its grade for that week is ${mark3(g)}${g > .1 ? ", a good one" : g < -.1 ? ", a bad one" : ", close to guessing"}. All ${rows.length} outcomes go into memory.`;
   const line = (r, tag, tone) => { const now = M.recall(r.s, w); return `<tr><td><b>${r.name}</b><div class="cap">${tag}</div></td><td class="n">${plus(r.expected)}</td><td class="n"><span class="badge ${tone}">${plus(r.edge, 1)}</span></td><td class="n wide">${now ? plus(now.expected) : "\u2013"}</td></tr>`; };
   $("blessons").innerHTML = `<tr><th>Stock</th><th class="n">Expected</th><th class="n">Happened</th><th class="n wide">Expects now, same scores</th></tr>` + worst.map(r => line(r, "It said BUY", r.edge < 0 ? "bad" : "good")).join("") + missed.map(r => line(r, "It stayed out", "care")).join("");
 }
@@ -695,21 +703,22 @@ function report(w) {
   const B = D.brain, line = k => { mind.lines ??= [0, 1].map(j => B.weeks.map((_, i) => B.known[i] >= 26 ? record(i, j) : null)); return mind.lines[k]; };
   plot("breport", [{ name: "The brain", color: "--violet", values: line(0) }, { name: "Paanch's rules", color: "--us", values: line(1) }], B.weeks, { ticks: [0, .05, .1], text: v => v.toFixed(2), low: -.08, high: .165, mark: w, names: 128 });
   const years = (from, to, k) => { const g = B.grades.filter((x, i) => x && B.weeks[i] >= from && B.weeks[i] < to); return g.length ? mark3(g.reduce((t, x) => t + x[k], 0) / g.length) : "\u2013"; };
-  $("bbetter").textContent = `Until the end of 2018 its average grade was ${years("2016", "2019", 0)}, and Paanch's ${years("2016", "2019", 1)}. Since then it is ${years("2019", "2099", 0)} against ${years("2019", "2099", 1)}.`;
+  $("bbetter").textContent = "Its average grade: " + [["2016", "2019", "2016 to 2018"], ["2019", "2023", "2019 to 2022"], ["2023", "2099", "2023 to 2026"]].map(([a, b, n]) => `${years(a, b, 0)} in ${n} (Paanch ${years(a, b, 1)})`).join(", ") + ". It did better after its first two years, but swings of this size can also be chance.";
 }
 function money() {
   const P = D.brain.periods[mind.money], m = P.middle, b = P.better, held = mind.money === "locked", R = [["paanch", "Paanch's rules", "--us"], ["brain", "The brain alone", "--violet"], ["team", "Both, by vote", "--equal"]];
   document.querySelectorAll("[data-bp]").forEach(q => q.setAttribute("aria-pressed", q.dataset.bp === mind.money));
   $("byears").textContent = PERIOD[mind.money];
-  $("bmoneytext").textContent = (held ? "Run once, after the brain was frozen. " : "The years we designed it on. ") + `Same stops, costs and market health for all three. The brain alone made ${pct(m.brain.return_per_year)} a year and Paanch ${pct(m.paanch.return_per_year)}. Its worst fall was smaller at ${b.brain[2]} of 11 settings. `
+  $("bmoneytext").textContent = (held ? "Run once, after the brain was frozen. " : "The years we designed it on. ") + `Same stops, costs and market health for all three. Medians over 11 slippage settings: the brain alone ${pct(m.brain.return_per_year)} a year, Paanch ${pct(m.paanch.return_per_year)}. The brain was behind at ${11 - b.brain[0]} of 11 settings, by ${P.behind.map(x => (x * 100).toFixed(1)).join(" to ")} points. Its worst fall was smaller at ${b.brain[2]} of 11. `
     + (m.team.return_per_year < m.paanch.return_per_year ? "Letting it vote did not beat Paanch alone." : "Letting it vote beat Paanch alone.");
+  $("bmain").textContent = `The chart is the main run, at 0.10% slippage. There the brain made ${pct(P.as_run.return_per_year)} a year and Paanch ${pct(P.paanch_as_run.return_per_year)}.`;
   const all = R.flatMap(r => P.curves[r[0]]), low = Math.min(...all) * .97, high = Math.max(...all) * 1.03, step = high - low > 12e5 ? 5e5 : 2e5, ticks = []; for (let v = Math.ceil(low / step) * step; v < high; v += step) ticks.push(v);
   plot("bgrowth", R.map(([k, name, color]) => ({ name, color, values: P.curves[k], show: lakh })), P.dates, { ticks, text: v => (v / 1e5).toFixed(0) + " lakh", low, high, names: 134 });
   $("bmoney").innerHTML = `<tr><th>Median of 11 settings</th><th class="n">A year</th><th class="n">Sharpe</th><th class="n">Worst fall</th></tr>` + R.map(([k, name, color]) => `<tr><td><i class="key" style="background:var(${color})"></i>${name}</td><td class="n">${pct(m[k].return_per_year)}</td><td class="n">${m[k].sharpe.toFixed(2)}</td><td class="n">${pct(m[k].max_drawdown)}</td></tr>`).join("");
 }
 function luckBrain() {
   const all = ["locked", "dev"].filter(k => D.brain.periods[k]), n = D.brain.periods[all[0]].scrambled.length;
-  $("bluck").textContent = `We raised ${n} more brains on the same memories, with the outcomes mixed up. If ours only looked clever, they would do as well. ` + all.map(k => { const P = D.brain.periods[k]; return `In ${PERIOD[k]} it made ${pct(P.as_run.return_per_year)} a year and beat ${P.beats.return_per_year} of them. The luckiest made ${pct(Math.max(...P.scrambled.map(z => z[0])))}`; }).join(". ") + ".";
+  $("bluck").textContent = `We raised ${n} more brains on the same memories, with the outcomes mixed up. If ours only looked clever, they would do as well. ` + all.map(k => { const P = D.brain.periods[k]; return `In ${PERIOD[k]} it made ${pct(P.as_run.return_per_year)} a year in the main run. It beat ${P.beats.return_per_year} of them on return and ${P.beats.sharpe} on Sharpe ratio. The luckiest made ${pct(Math.max(...P.scrambled.map(z => z[0])))}`; }).join(". ") + ". That is good evidence that it learned something, not proof.";
   const W = Math.max(300, $("bstrip").clientWidth), H = 44 + all.length * 92, x = v => 14 + (W - 28) * (v + .005) / .165; let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Return of the brain and of brains with mixed-up memories">`;
   for (const v of [0, .05, .1, .15]) s += `<line x1="${x(v)}" x2="${x(v)}" y1="8" y2="${H - 30}" stroke="var(--hair)"/><text x="${x(v)}" y="${H - 10}" text-anchor="middle">${pct(v, 0)}</text>`;
   all.forEach((k, j) => {

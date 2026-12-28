@@ -14,7 +14,10 @@ from paanch.config import Config
 
 def think(name, date):
     cfg, market, scores, seen = load(Config().locked_end)
-    d = seen.reviews[np.searchsorted(seen.days[seen.reviews], pd.Timestamp(date), side="right") - 1]
+    before = np.searchsorted(seen.days[seen.reviews], pd.Timestamp(date), side="right")
+    if before == 0:
+        raise SystemExit(f"The brain was born on {seen.days[seen.reviews[0]].date()}. Choose a later day.")
+    d = seen.reviews[before - 1]
     n = seen.names.index(name)
     if not seen.there(d)[n]:
         raise SystemExit(f"{name} was not among the {cfg.universe_size} most traded stocks on {seen.days[d].date()}.")
