@@ -170,3 +170,9 @@ def test_no_sleeve_holds_more_than_its_limit(result, cfg):
 
 def test_every_trade_has_two_reasons(result):
     assert (result.trades.why_bought.str.len() > 10).all() and (result.trades.why_sold.str.len() > 5).all()
+
+
+def test_the_same_input_gives_the_same_result(market, scores, cfg):
+    days = market.close.index
+    a, b = (engine.run(market, scores, cfg, days[600], days[-1]).equity for _ in range(2))
+    assert a.equals(b)
