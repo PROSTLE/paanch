@@ -115,6 +115,34 @@ input::placeholder { color: var(--soft); }
 .pick tr[aria-selected="true"] td { background: var(--page); }
 .pick tr[aria-selected="true"] td:first-child { box-shadow: inset 3px 0 0 var(--ink); }
 .five td:first-child { font-weight: 600; white-space: nowrap; }
+/* brain page */
+#space { position: relative; margin: 10px -24px 0; background: radial-gradient(120% 90% at 50% 30%, #111c2e, #05080f 75%); height: 460px; overflow: hidden; }
+#space canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+#space canvas:active { cursor: grabbing; }
+#space .say { position: absolute; left: 20px; top: 16px; color: #e5e7eb; font-size: 13px; pointer-events: none; font-variant-numeric: tabular-nums; }
+#space .say b { display: block; font-size: 20px; letter-spacing: -.02em; }
+.legend { color: var(--soft); font-size: 12px; display: flex; gap: 4px 16px; flex-wrap: wrap; margin-top: 12px; }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 9px; margin-right: 6px; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+.pill { padding: 9px 16px; border-radius: 99px; background: var(--hair); font-weight: 600; font-size: 13px; }
+.pill:hover { background: var(--edge); }
+.pill.main { background: var(--ink); color: #fff; }
+.pill[aria-pressed="true"] { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.think { list-style: none; margin: 18px 0 0; padding: 0; position: relative; }
+.think li { position: relative; padding: 0 0 20px 44px; transition: opacity .35s, transform .35s; }
+.think li::before { content: attr(data-n); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; display: grid; place-items: center; }
+.think li:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 32px; bottom: 4px; width: 2px; background: var(--edge); }
+.think li.wait { opacity: 0; transform: translateY(6px); }
+.think h3 { font-size: 14px; font-weight: 600; margin: 3px 0 4px; }
+.think p { color: var(--mid); font-size: 13px; max-width: 70ch; }
+.think table { margin-top: 8px; font-size: 13px; }
+.think td, .think th { padding-top: 7px; padding-bottom: 7px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.chips button { padding: 7px 13px; border-radius: 99px; border: 1px solid var(--edge); font-size: 13px; font-weight: 500; text-align: left; }
+.chips button:hover { background: var(--page); }
+.chips button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.mindgrid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+#view { position: sticky; top: 84px; }
 footer { color: var(--soft); font-size: 12px; max-width: 80ch; margin-top: 8px; }
 
 @media (max-width: 1080px) { .stats { grid-template-columns: 1fr 1fr; } }
@@ -132,6 +160,9 @@ footer { color: var(--soft); font-size: 12px; max-width: 80ch; margin-top: 8px; 
   .stats { gap: 12px; margin-bottom: 14px; }
   .stats .card { padding: 16px; }
   .stats b { font-size: 24px; }
+  .mindgrid { display: block; }
+  #view { position: static; }
+  #space { margin: 10px -18px 0; height: 400px; }
 }
 @media (max-width: 600px) {
   .wide { display: none; }
@@ -203,8 +234,31 @@ footer { color: var(--soft); font-size: 12px; max-width: 80ch; margin-top: 8px; 
         <div class="card"><h2>What this does not prove</h2><p class="lead" id="notproof" style="margin-bottom:0"></p></div>
       </section>
 
+      <section id="p-brain" hidden>
+        <div class="head"><div class="row"><h1>A brain that learns from its mistakes</h1><div class="switch" data-switch></div></div><p>It started empty in November 2016. Nobody gave it a rule. It sees the same four scores as Paanch, remembers what every stock did next, and expects more of the same.</p></div>
+        <div class="stats" id="bstats"></div>
+        <div class="mindgrid"><div class="card" id="view">
+          <div class="row" style="flex-wrap:nowrap"><div><h2 id="bweekname"></h2><p class="cap" id="bknows"></p></div><span style="white-space:nowrap"><button class="step" id="bback" aria-label="One week earlier">&#8249;</button> <button class="step" id="bnext" aria-label="One week later">&#8250;</button></span></div>
+          <input type="range" id="bweek" min="0" aria-label="Week">
+          <div id="space"><canvas id="sky" role="img" aria-label="Three-dimensional picture of the brain's memory and of what it expects"></canvas><div class="say" id="bsay"></div></div>
+          <div class="legend"><span><i style="background:#10b981"></i>beat the average stock</span><span><i style="background:none;border:1.5px solid #e11d48"></i>did not</span><span>rays: memories it is recalling</span></div>
+          <div class="tools"><button class="pill main" id="bplay">Watch it learn</button><button class="pill" data-pair="0" aria-pressed="true">Momentum and near high</button><button class="pill" data-pair="1" aria-pressed="false">Smoothness and conviction</button></div>
+          <p class="lead" style="margin:14px 0 0">The floor holds its memories, one dot for each stock in each week. The surface is what it has come to expect: high ground beat the average stock, low ground fell behind. Drag to turn it.</p>
+        </div>
+        <div class="card">
+          <div class="row"><h2>What it is thinking</h2><input type="search" id="bfind" placeholder="Find a stock" aria-label="Find a stock"></div>
+          <div class="chips" id="bchips"></div>
+          <ol class="think" id="bthink" aria-live="polite"></ol>
+          <button class="pill" id="bagain">Think again, slowly</button>
+        </div></div>
+        <div class="card"><h2 id="blessonhead"></h2><p class="lead" id="blesson"></p><div class="scroll"><table id="blessons"></table></div></div>
+        <div class="card"><h2>Is it getting better?</h2><p class="lead">Each week it checks how well it had ordered the stocks. 0 is guessing, and even good investors are close to it. <span id="bbetter"></span> The lines are averages over the last 52 finished weeks.</p><div class="chart" id="breport"></div></div>
+        <div class="card"><h2>Does it make money? <span class="cap" id="byears"></span></h2><p class="lead" id="bmoneytext"></p><div class="chart" id="bgrowth"></div><div class="scroll" style="margin-top:10px"><table id="bmoney"></table></div><div class="tools"><button class="pill" data-bp="locked">2023 to 2026</button><button class="pill" data-bp="dev">2016 to 2022</button></div></div>
+        <div class="card"><h2>Is it really learning?</h2><p class="lead" id="bluck"></p><div class="chart" id="bstrip"></div></div>
+      </section>
+
       <section id="p-learning" hidden>
-        <div class="head"><h1>We tried to make it learn</h1><p>Every week this experiment checks which factors picked winners lately and moves the weights that way. It runs on 2016 to 2022 only. Paanch does not use it.</p></div>
+        <div class="head"><div class="row"><h1>We tried to make the weights learn</h1><div class="switch" data-switch></div></div><p>Every week this experiment checks which factors picked winners lately and moves the weights that way. It runs on 2016 to 2022 only. Paanch does not use it.</p></div>
         <div class="stats" id="learnstats"></div>
         <div class="card">
           <div class="row" style="flex-wrap:nowrap"><div><h2 id="lweekname"></h2><p class="cap" id="lweekknew"></p></div><span style="white-space:nowrap"><button class="step" id="lback" aria-label="One week earlier">&#8249;</button> <button class="step" id="lnext" aria-label="One week later">&#8250;</button></span></div>
@@ -248,22 +302,33 @@ const ICON = {
   sliders: svg('<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/>'),
   dice: svg('<rect width="12" height="12" x="2" y="10" rx="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6M6 18h.01M10 14h.01M15 6h.01M18 9h.01"/>'),
   list: svg('<path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>'),
+  brain: svg('<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4 4.5 4.5 0 0 0 3 4"/>'),
   loop: svg('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>'),
   gauge: svg('<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>'), cal: svg('<path d="M8 2v4M16 2v4M3 10h18"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="m9 16 2 2 4-4"/>') };
-const PAGES = [["results", "Results", "up"], ["decisions", "Decisions", "pulse"], ["factors", "Factors", "sliders"], ["luck", "Luck test", "dice"], ["learning", "Learning", "loop"], ["trades", "Trades", "list"]].filter(p => p[0] !== "learning" || D.learning);
+const PAGES = [["results", "Results", "up"], ["decisions", "Decisions", "pulse"], ["factors", "Factors", "sliders"], ["luck", "Luck test", "dice"], ["brain", "Brain", "brain"], ["trades", "Trades", "list"]].filter(p => p[0] !== "brain" || D.brain);
+const SECTIONS = [...PAGES.map(p => p[0]), "learning"];
 const MOMENTS = [["2020-03-20", null, "Covid crash"], ["2021-06-25", null, "2021 rally"], ["2023-01-06", "ADANIENT", "Adani, Jan 2023"], ["2025-04-04", null, "April 2025 fall"], [D.weeks[D.weeks.length - 1], null, "Last week in the data"]].filter(m => D.weeks.includes(m[0]));
+const BMOMENTS = [];
 let page = "results", period = D.periods.locked ? "locked" : "dev", rules = { ...D.rules }, chosen = null, own = false;
 
 // ---- pages and the black bar
 $("menu").innerHTML = PAGES.map(([k, n, i]) => `<button data-page="${k}">${ICON[i]}<span>${n}</span></button>`).join("");
 $("menu").onclick = e => { const b = e.target.closest("button"); if (b) { page = b.dataset.page; show(); scrollTo(0, 0); } };
-const DRAW = { results: () => { stats(); growth(); scoreTable(); }, decisions: () => drawWeek(), factors: () => { helped(); simple(); }, luck: () => luck(), learning: () => learning(), trades: () => trades() };
+document.querySelector("main").addEventListener("click", e => { const k = e.target.dataset?.go; if (k && k !== page) { page = k; show(); scrollTo(0, 0); } });
+const DRAW = { results: () => { stats(); growth(); scoreTable(); }, decisions: () => drawWeek(), factors: () => { helped(); simple(); }, luck: () => luck(), brain: () => brain(), learning: () => learning(), trades: () => trades() };
 function show() {
-  for (const [k] of PAGES) $("p-" + k).hidden = k !== page;
-  for (const b of $("menu").children) b.dataset.page === page ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
+  for (const k of SECTIONS) $("p-" + k).hidden = k !== page;
+  for (const b of document.querySelectorAll("[data-switch]")) b.innerHTML = [["brain", "The brain"], ["learning", "Learning weights"]].map(([k, n]) => `<button data-go="${k}" aria-pressed="${k === page}">${n}</button>`).join("");
+  if (page !== "brain" && typeof stopBrain === "function") stopBrain();
+  for (const b of $("menu").children) b.dataset.page === (page === "learning" ? "brain" : page) ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
   DRAW[page](); bar();
 }
 function bar() {
+  if (page === "brain") {
+    $("top").setAttribute("aria-label", "Jump to a week");
+    $("top").innerHTML = BMOMENTS.map(([d, , n], i) => `<button data-b="${i}" aria-pressed="${d === D.brain.weeks[$("bweek").value]}">${n}</button>`).join("");
+    return;
+  }
   if (page === "learning") {
     $("top").setAttribute("aria-label", "Jump to a week");
     $("top").innerHTML = LMOMENTS.map(([d, n]) => `<button data-l="${d}" aria-pressed="${d === D.learning.weeks[$("lweek").value].day}">${n}</button>`).join("");
@@ -275,7 +340,8 @@ function bar() {
     : Object.keys(D.periods).reverse().map(p => `<button data-p="${p}" aria-pressed="${p === period}">${PERIOD[p]}, ${ROLE[p]}</button>`).join("");
 }
 $("top").onclick = e => {
-  const { p, m, l } = e.target.dataset;
+  const { p, m, l, b } = e.target.dataset;
+  if (b) { halt(); $("bweek").value = D.brain.weeks.indexOf(BMOMENTS[b][0]); mind.pick = BMOMENTS[b][1]; brain(); bar(); }
   if (l) { $("lweek").value = D.learning.weeks.findIndex(w => w.day === l); learning(); bar(); }
   if (p) period = p;
   if (m) { $("week").value = D.weeks.indexOf(MOMENTS[m][0]); chosen = MOMENTS[m][1]; $("pickfind").value = ""; }
@@ -428,6 +494,229 @@ function luck() {
 
 // ---- trades
 $("find").oninput = trades;
+// ---- the brain
+const mind = { M: null, pick: null, pair: 0, money: "locked", yaw: -.65, pitch: .5, zoom: 1, playing: 0, land: [], rows: null, week: -1, stage: 9 };
+const PAIRS = [[0, 1], [2, 3]], plus = (x, d = 2) => (x < 0 ? "\u2212" : "+") + Math.abs(x * 100).toFixed(d) + "%", whole = n => n.toLocaleString("en-IN"), nth = f => NAME[D.factors[f]];
+if (D.brain) {
+  const B = D.brain, W = B.weeks, near = d => W.find(w => w >= d);
+  BMOMENTS.push([W[0], null, "Day one, empty"], [near("2018-01-01"), null, "One year old"], [near("2020-03-20"), null, "Covid crash"], [near("2023-01-06"), "ADANIENT", "Adani, Jan 2023"], [near("2025-04-04"), null, "April 2025 fall"], [W[W.length - 1], null, "Last week in the data"]);
+  for (let i = BMOMENTS.length - 1; i >= 0; i--) if (!BMOMENTS[i][0]) BMOMENTS.splice(i, 1);
+  const first = BMOMENTS.find(m => m[1]) ?? BMOMENTS[BMOMENTS.length - 1];
+  $("bweek").max = W.length - 1; $("bweek").value = W.indexOf(first[0]); mind.pick = first[1];
+  if (!B.periods.locked) mind.money = "dev";
+  const move = by => { halt(); $("bweek").value = +$("bweek").value + by; brain(); bar(); };
+  $("bweek").oninput = () => { halt(); clearTimeout(mind.later); quick(); mind.later = setTimeout(() => { brain(); bar(); }, 140); };
+  $("bback").onclick = () => move(-1); $("bnext").onclick = () => move(1);
+  $("bplay").onclick = () => mind.playing ? (halt(), brain(), bar()) : play();
+  $("bagain").onclick = () => think(true);
+  $("bfind").oninput = () => chips();
+  $("bchips").onclick = e => { const b = e.target.closest("button"); if (b) { halt(); mind.pick = b.dataset.s; $("bfind").value = ""; chips(); think(true); } };
+  document.querySelectorAll("[data-pair]").forEach(b => b.onclick = () => { mind.pair = +b.dataset.pair; document.querySelectorAll("[data-pair]").forEach(q => q.setAttribute("aria-pressed", q === b)); sky(); });
+  document.querySelectorAll("[data-bp]").forEach(b => { b.hidden = !B.periods[b.dataset.bp]; b.onclick = () => { mind.money = b.dataset.bp; money(); }; });
+  turning();
+}
+const record = (w, k) => { const known = D.brain.known[w], g = D.brain.grades.slice(Math.max(0, known - D.brain.rules.report), known).filter(Boolean); return g.length ? g.reduce((t, x) => t + x[k], 0) / g.length : null; };
+const mark3 = x => x === null ? "\u2013" : (x < 0 ? "\u2212" : "") + Math.abs(x).toFixed(3);
+const at = w => D.weeks.indexOf(D.brain.weeks[w]), openMarket = w => D.health[at(w)][3] >= D.rules.stop;
+const says = (score, w) => score >= D.rules.buy && openMarket(w) ? "BUY" : "STAY OUT";
+function halt() { if (mind.playing) { cancelAnimationFrame(mind.playing); clearTimeout(mind.playing); mind.playing = 0; } $("bplay").textContent = "Watch it learn"; mind.fall = 1; }
+function stopBrain() { if (D.brain) halt(); }
+
+function brain() {
+  if (!mind.M) mind.M = makeBrain(D, D.brain);
+  const w = +$("bweek").value, M = mind.M;
+  mind.rows = M.judge(w); mind.week = w;
+  if (!mind.rows.some(r => r.name === mind.pick)) mind.pick = [...mind.rows].sort((a, b) => a.brainPlace - b.brainPlace)[0].name;
+  quick(); chips(); think(false); lesson(w); report(w); money(); luckBrain();
+}
+// The cheap part, drawn on every step while it plays.
+function quick() {
+  if (!mind.M) mind.M = makeBrain(D, D.brain);
+  const w = +$("bweek").value, B = D.brain, box = (i, name, v, cap) => `<div class="card"><div class="name"><span>${ICON[i]}</span>${name}</div><b>${v}</b><div class="cap">${cap}</div></div>`;
+  const ours = record(w, 0), theirs = record(w, 1);
+  if (!mind.playing) {
+    const rows = mind.week === w ? mind.rows : mind.M.judge(w), buys = rows.filter(r => r.brain >= D.rules.buy), own = buys.filter(r => r.paanch < D.rules.buy).length;
+    $("bstats").innerHTML = box("brain", "Memories", whole(mind.M.count(w)), "Every stock of every finished week, bought or not")
+      + box("gauge", "Its grade, last year", mark3(ours), `Paanch's rules got ${mark3(theirs)}. 0 is guessing`)
+      + box("sliders", "Vote it has earned", pct(B.vote[w], 0), B.vote[w] ? "Its grade against Paanch's" : ours === null || B.known[w] < 26 ? "None before half a year of grades" : "None while its grade is below 0")
+      + box("pulse", "Picks of its own", `${own} of ${buys.length}`, openMarket(w) ? "It would buy these and Paanch would not" : "But the market is too unhealthy to buy");
+  }
+  $("bweekname").textContent = "Week ending " + day(B.weeks[w]);
+  $("bknows").textContent = B.known[w] ? `It knows how ${B.known[w]} past weeks turned out. The newest is the week of ${day(B.weeks[B.known[w] - 1])}.` : "It knows nothing yet. No week has finished.";
+  $("bsay").innerHTML = `<b>${whole(mind.M.count(w))} memories</b>${day(B.weeks[w])}`;
+  sky();
+}
+function play() {
+  const last = D.brain.weeks.length - 1, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let w = +$("bweek").value >= last - 5 ? 0 : 0, from = null;
+  $("bplay").textContent = "Pause"; $("space").scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
+  if (calm) { const step = () => { w = Math.min(last, w + 26); $("bweek").value = w; quick(); if (w < last) mind.playing = setTimeout(step, 600); else { halt(); brain(); bar(); } }; mind.playing = setTimeout(step, 10); return; }
+  const tick = t => {
+    from ??= t; const x = (t - from) / 1000 * 34; w = Math.min(last, Math.floor(x)); mind.fall = x - Math.floor(x); mind.yaw += .0035;
+    $("bweek").value = w; quick();
+    if (w < last) mind.playing = requestAnimationFrame(tick); else { halt(); brain(); bar(); }
+  };
+  mind.playing = requestAnimationFrame(tick);
+}
+
+// The three-dimensional picture: a floor of memories, and above it the surface of what the brain expects.
+function sky() {
+  const c = $("sky"), W = c.clientWidth, H = c.clientHeight; if (!W) return;
+  const px = Math.min(2, devicePixelRatio || 1); if (c.width !== Math.round(W * px)) { c.width = Math.round(W * px); c.height = Math.round(H * px); }
+  const g = c.getContext("2d"), M = mind.M, B = D.brain, w = +$("bweek").value, [a, b] = PAIRS[mind.pair], G = M.G;
+  g.setTransform(px, 0, 0, px, 0, 0); g.clearRect(0, 0, W, H);
+  const cy = Math.cos(mind.yaw), sy = Math.sin(mind.yaw), cp = Math.cos(mind.pitch), sp = Math.sin(mind.pitch), f = Math.min(W * 1.06, H * 1.42) * mind.zoom;
+  const P = (x, y, z) => { const X = x * cy + z * sy, Z = -x * sy + z * cy, Y = y * cp + Z * sp, q = Z * cp - y * sp + 3.6; return [W / 2 + X * f / q, H * .5 - (Y + .07) * f / q, q]; };
+  const FLOOR = -.66, UP = 34, high = v => .1 + Math.max(-.6, Math.min(.6, v * UP)), u = s => s / 30000 - 1;
+  const line = (p, q, col, wide = 1) => { g.strokeStyle = col; g.lineWidth = wide; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); };
+  for (let i = 0; i <= 4; i++) { const t = i / 2 - 1; line(P(t, FLOOR, -1), P(t, FLOOR, 1), "rgba(148,163,184,.16)"); line(P(-1, FLOOR, t), P(1, FLOOR, t), "rgba(148,163,184,.16)"); }
+  // memories: about one in forty, and all of the newest week, which falls to the floor while it plays
+  const all = M.count(w), newest = B.known[w] - 1, dot = (i, y, big, alpha) => {
+    const p = P(u(M.S[a][i]), y, u(M.S[b][i])), r = big * 3.6 / p[2] * (W < 600 ? .85 : 1);
+    g.globalAlpha = alpha; g.beginPath(); g.arc(p[0], p[1], r, 0, 7);
+    if (M.edge[i] > 0) { g.fillStyle = "#34d399"; g.fill(); } else { g.strokeStyle = "#fb7185"; g.lineWidth = 1.1; g.stroke(); }
+  };
+  for (let i = 0; i < all; i += 41) dot(i, FLOOR, 1.9, .5);
+  if (mind.playing) for (let i = all - 1; i >= 0 && M.week[i] === newest; i -= 2) dot(i, FLOOR + (1 - (mind.fall ?? 1)) * 1.5, 2, .9);
+  g.globalAlpha = 1;
+  // the chosen stock and what it reminds the brain of
+  const r = !mind.playing && mind.week === w ? mind.rows.find(x => x.name === mind.pick) : null, back = r && mind.recalled?.for === r.name + w ? mind.recalled : null;
+  const land = (mind.land[mind.pair] ??= M.landscape(a, b))(w), here = r && [u(r.s[a]), u(r.s[b])];
+  // surface, far parts first
+  const at3 = (x, z) => P(x / (G - 1) * 2 - 1, high(land[x * G + z]), z / (G - 1) * 2 - 1), tiles = [];
+  for (let x = 0; x < G - 1; x++) for (let z = 0; z < G - 1; z++) {
+    const q = [at3(x, z), at3(x + 1, z), at3(x + 1, z + 1), at3(x, z + 1)], v = (land[x * G + z] + land[(x + 1) * G + z] + land[(x + 1) * G + z + 1] + land[x * G + z + 1]) / 4;
+    const slope = (land[(x + 1) * G + z] - land[x * G + z] + land[x * G + z + 1] - land[x * G + z]) * UP * 2.2;
+    tiles.push([q[0][2] + q[1][2] + q[2][2] + q[3][2], q, v, slope]);
+  }
+  tiles.sort((p, q) => q[0] - p[0]);
+  const mix = (p, q, t) => p.map((v, i) => Math.round(v + (q[i] - v) * t));
+  for (const [, q, v, slope] of tiles) {
+    const t = Math.min(1, Math.abs(v) * 110), col = mix([71, 85, 105], v > 0 ? [52, 211, 153] : [251, 113, 133], t), lit = Math.max(.62, Math.min(1.18, .92 - slope));
+    g.beginPath(); q.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath();
+    g.fillStyle = `rgba(${col.map(x => Math.min(255, Math.round(x * lit)))},.74)`; g.fill(); g.strokeStyle = "rgba(255,255,255,.13)"; g.lineWidth = .7; g.stroke();
+  }
+  if (here && mind.stage > 0) {
+    const gx = (here[0] + 1) / 2 * (G - 1), gz = (here[1] + 1) / 2 * (G - 1), top = high(land[Math.min(G - 1, Math.round(gx)) * G + Math.min(G - 1, Math.round(gz))]), p = P(here[0], top + .16, here[1]);
+    if (back && mind.stage > 1) back.found.slice(0, 150).forEach(i => { line(p, P(u(M.S[a][i]), FLOOR, u(M.S[b][i])), "rgba(226,232,240,.12)"); dot(i, FLOOR, 2.7, 1); g.globalAlpha = 1; });
+    line(P(here[0], FLOOR, here[1]), p, "rgba(255,255,255,.75)", 1.4);
+    g.fillStyle = "#fff"; g.shadowColor = "#fff"; g.shadowBlur = 14; g.beginPath(); g.arc(p[0], p[1], 5.5, 0, 7); g.fill(); g.shadowBlur = 0;
+    label(r.name, p[0], p[1] - 13, "600 13px", "#fff");
+  }
+  const A = Math.cos(mind.yaw) > 0 ? -1.12 : 1.12, E = Math.sin(mind.yaw) > 0 ? 1.12 : -1.12;     // names go on the two near sides
+  for (const [words, x, z, bold] of [[nth(a), 0, A, 1], ["0", -.94, A], ["100", .94, A], [nth(b), E, 0, 1], ["0", E, -.94], ["100", E, .94]]) { const p = P(x, FLOOR, z); label(words, p[0], p[1] + 8, bold ? "600 12px" : "400 11px", bold ? "#e2e8f0" : "#94a3b8"); }
+  function label(words, x, y, font, col) {
+    g.font = font + " ui-sans-serif, system-ui, sans-serif"; g.textAlign = "center"; const half = g.measureText(words).width / 2; x = Math.max(half + 8, Math.min(W - half - 8, x));
+    g.lineWidth = 4; g.strokeStyle = "rgba(5,8,15,.85)"; g.lineJoin = "round"; g.strokeText(words, x, y); g.fillStyle = col; g.fillText(words, x, y);
+  }
+}
+function turning() {
+  const c = $("sky"); let from = null, pinch = null; const down = new Map();
+  c.onpointerdown = e => { down.set(e.pointerId, e); c.setPointerCapture(e.pointerId); from = [e.clientX, e.clientY, mind.yaw, mind.pitch]; pinch = null; };
+  c.onpointermove = e => {
+    if (!down.has(e.pointerId)) return; down.set(e.pointerId, e);
+    if (down.size === 2) { const [p, q] = [...down.values()], far = Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY); pinch ??= [far, mind.zoom]; mind.zoom = Math.max(.7, Math.min(2.4, pinch[1] * far / pinch[0])); }
+    else if (from) { mind.yaw = from[2] - (e.clientX - from[0]) * .008; if (e.pointerType === "mouse") mind.pitch = Math.max(.12, Math.min(1.3, from[3] + (e.clientY - from[1]) * .006)); }
+    if (!mind.playing) sky();
+  };
+  c.onpointerup = c.onpointercancel = e => { down.delete(e.pointerId); from = pinch = null; };
+  c.addEventListener("wheel", e => { if (!e.ctrlKey) return; e.preventDefault(); mind.zoom = Math.max(.7, Math.min(2.4, mind.zoom * (1 - e.deltaY * .004))); sky(); }, { passive: false });
+}
+
+function chips() {
+  const w = mind.week, R = mind.rows, q = $("bfind").value.trim().toUpperCase().replace(/[<&]/g, "");
+  let list;
+  if (q) list = R.filter(r => r.name.includes(q)).slice(0, 8).map(r => [r.name, ""]);
+  else {
+    const most = f => R.reduce((a, b) => f(b) > f(a) ? b : a), now = R.find(r => r.name === mind.pick);
+    list = [[most(r => -r.brainPlace).name, "its favourite"], [most(r => r.paanchPlace ? 0 : (r.paanch < D.rules.buy ? r.brain - r.paanch : -99)).name, "it likes, Paanch does not"], [most(r => r.brain < D.rules.buy ? r.paanch - r.brain : -99).name, "Paanch likes, it does not"]];
+    const bad = R.filter(r => r.edge !== null && r.brain >= D.rules.buy); if (bad.length) list.push([bad.reduce((a, b) => b.edge < a.edge ? b : a).name, "its worst pick"]);
+    if (!list.some(x => x[0] === now.name)) list.unshift([now.name, "chosen"]);
+    list = list.filter((x, i) => list.findIndex(y => y[0] === x[0]) === i);
+  }
+  $("bchips").innerHTML = list.length ? list.map(([n, why]) => `<button data-s="${n}" aria-pressed="${n === mind.pick}">${n}${why ? ` <span class="cap">${why}</span>` : ""}</button>`).join("") : `<span class="cap">No such stock among the 200 this week.</span>`;
+}
+function think(slowly) {
+  const w = mind.week, M = mind.M, B = D.brain, r = mind.rows.find(x => x.name === mind.pick), back = M.recall(r.s, w), later = w + 52 < B.weeks.length ? M.recall(r.s, w + 52) : null;
+  mind.recalled = back && { ...back, for: r.name + w };
+  const mine = says(r.brain, w), rules = says(r.paanch, w), both = says(r.team, w), good = x => x === "BUY", step = [];
+  const list = r.s.map((v, k) => `${nth(k).toLowerCase()} ${Math.round(v / 600)}`), age = i => { const n = w - M.week[i]; return n < 9 ? n + " weeks earlier" : day(B.weeks[M.week[i]]); };
+  step.push(["It looks", `${r.name} scores ${list.slice(0, 3).join(", ")} and ${list[3]}, each out of 100. That is all it can see.`]);
+  if (!back) step.push(["It tries to remember", `It knows how ${B.known[w]} weeks turned out. That is too few to say anything, so every stock looks the same to it.`]);
+  else {
+    const three = [], seen = new Set(); for (const i of back.found) { if (!seen.has(M.stock[i])) { seen.add(M.stock[i]); three.push(i); } if (three.length === 4) break; }
+    step.push(["It remembers", `Out of ${whole(M.count(w))} memories, ${whole(back.found.length)} look most like this, from ${back.stocks} different stocks. The closest:`,
+      `<div class="scroll"><table><tr><th>Memory</th><th>When</th><th class="n">20 sessions later</th></tr>${three.map(i => `<tr><td><b>${M.names[M.stock[i]]}</b></td><td>${age(i)}</td><td class="n">${plus(M.edge[i], 1)}</td></tr>`).join("")}</table></div><p class="cap" style="margin-top:6px">Against the average of all 200 stocks. A single stock counts as 30% at most.</p>`]);
+    step.push(["It expects the same again", `${pct(back.beat, 0)} of those memories beat the average stock. Together they averaged ${plus(back.expected)}. So it expects ${plus(back.expected)} here. That puts ${r.name} in place ${r.brainPlace} of ${mind.rows.length}.`]);
+  }
+  step.push(["It decides", !openMarket(w) ? `Market health is ${Math.round(D.health[at(w)][3])}, below ${D.rules.stop}. Nobody buys, not even the brain.` : `It may say BUY to as many stocks as Paanch does this week, its best ${mind.rows.filter(x => x.paanch >= D.rules.buy).length}. ${good(mine) ? "This one makes it." : "This one does not make it."}`, badge(mine)]);
+  const v = B.vote[w];
+  step.push(["It is checked against Paanch", `Paanch's rules say ${rules} with a score of ${mark(r.paanch, [D.rules.buy])}. ${mine === rules ? "They agree." : "They disagree."} ` + (v ? `Over the last year the brain's grade was ${mark3(record(w, 0))} and Paanch's ${mark3(record(w, 1))}, so it has earned ${pct(v, 0)} of the vote. Together they say ${both}.` : `The brain has not earned a vote yet, so Paanch's answer would stand.`)]);
+  if (r.edge === null) step.push(["Then it waits", `The next 20 sessions are not in our data yet, so it cannot learn from this one.`]);
+  else {
+    const right = good(mine) === r.edge > 0, blocked = !openMarket(w);
+    step.push([blocked ? "Then it sees what happened" : right ? "Then it sees it was right" : good(mine) ? "Then it sees its mistake" : "Then it sees what it missed", `Over the next 20 sessions ${r.name} did ${plus(r.edge, 1)} against the average stock. ` + (later && back ? `That went into memory with everything else. A year later it expected ${plus(later.expected)} from the same four scores, ${Math.abs(later.expected - back.expected) < 5e-5 ? "the same as" : later.expected < back.expected ? "less than" : "more than"} before.` : "That goes into memory like everything else."),
+      blocked ? "" : `<span class="badge ${right ? "good" : "bad"}">${right ? "Right" : good(mine) ? "Mistake" : "Missed"}</span>`]);
+  }
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("bthink").innerHTML = step.map(([h, p, more], i) => `<li data-n="${i + 1}"${slowly && !calm ? ' class="wait"' : ""}><h3>${h}</h3><p>${p}</p>${more ? `<div style="margin-top:8px">${more}</div>` : ""}</li>`).join("");
+  clearInterval(mind.slow); mind.stage = 9;
+  if (slowly && !calm) { let i = 0; const next = () => { const li = $("bthink").children[i++]; if (li) { li.classList.remove("wait"); mind.stage = i; sky(); } else { clearInterval(mind.slow); mind.stage = 9; } }; next(); mind.slow = setInterval(next, 1100); }
+  sky();
+}
+function lesson(w) {
+  const B = D.brain, M = mind.M, f = B.known[w] - 1, fresh = w > 0 && B.known[w] > B.known[w - 1];
+  $("blessonhead").textContent = "What it learned this week";
+  if (f < 0 || !fresh) { $("blesson").textContent = f < 0 ? "Nothing yet. A week counts only after its 20 sessions are over." : "Nothing new. No past week finished this week."; $("blessons").innerHTML = ""; return; }
+  const rows = M.judge(f).filter(r => r.edge !== null), g = B.grades[f][0], bought = rows.filter(r => says(r.brain, f) === "BUY"), left = rows.filter(r => says(r.brain, f) !== "BUY");
+  const worst = [...bought].sort((a, b) => a.edge - b.edge).slice(0, 2), missed = [...left].sort((a, b) => b.edge - a.edge).slice(0, 2), wins = bought.filter(r => r.edge > 0).length;
+  $("blesson").textContent = `The week ending ${day(B.weeks[f])} is now ${B.rules.sessions} sessions old. ${bought.length ? `${wins} of its ${bought.length} BUYs beat the average stock.` : "The market was too unhealthy to buy anything then."} Its grade for that week is ${mark3(g)}${g > .1 ? ", a good one" : g < -.1 ? ", a bad one" : ", close to guessing"}. All ${rows.length} outcomes go into memory.`;
+  const line = (r, tag, tone) => { const now = M.recall(r.s, w); return `<tr><td><b>${r.name}</b><div class="cap">${tag}</div></td><td class="n">${plus(r.expected)}</td><td class="n"><span class="badge ${tone}">${plus(r.edge, 1)}</span></td><td class="n wide">${now ? plus(now.expected) : "\u2013"}</td></tr>`; };
+  $("blessons").innerHTML = `<tr><th>Stock</th><th class="n">Expected</th><th class="n">Happened</th><th class="n wide">Expects now, same scores</th></tr>` + worst.map(r => line(r, "It said BUY", r.edge < 0 ? "bad" : "good")).join("") + missed.map(r => line(r, "It stayed out", "care")).join("");
+}
+// One line chart for several series. x runs over dates, mark is an index to point at.
+function plot(id, series, dates, { ticks, text, mark: now, low, high, tall = 260, names = 118 }) {
+  const el = $(id), W = Math.max(300, el.clientWidth), H = W < 600 ? tall - 40 : tall, R = W < 600 ? 8 : names, L = 44, T = 12, Q = 26, n = dates.length, x = i => L + (W - L - R) * i / (n - 1), y = v => T + (H - T - Q) * (high - v) / (high - low);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${series.map(q => q.name).join(", ")}">`, last = "", px = -99;
+  for (const v of ticks) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(${v === 0 ? "--faint" : "--hair"})"/><text x="0" y="${y(v) + 4}">${text(v)}</text>`;
+  dates.forEach((d, i) => { const q = d.slice(0, 4); if (q !== last) { if (last && x(i) - px > 44) { s += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${q}</text>`; px = x(i); } last = q; } });
+  if (now >= 0) s += `<line x1="${x(now)}" x2="${x(now)}" y1="${T}" y2="${H - Q}" stroke="var(--ink)" stroke-dasharray="3 3"/>`;
+  for (const q of series) { let on = false, d = ""; q.values.forEach((v, i) => { if (v === null) { on = false; return; } d += (on ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); on = true; }); s += `<path fill="none" stroke="var(${q.color})" stroke-width="2" stroke-linejoin="round" d="${d}"/>`; }
+  if (R > 20) { const e = series.map(q => ({ ...q, y: y(q.values.findLast(v => v !== null)) })).sort((a, b) => a.y - b.y); for (let i = 1; i < e.length; i++) e[i].y = Math.max(e[i].y, e[i - 1].y + 17); for (const q of e) s += `<rect x="${W - R + 6}" y="${q.y - 2}" width="10" height="4" rx="2" fill="var(${q.color})"/><text x="${W - R + 21}" y="${q.y + 4}" style="fill:var(--ink);font-weight:600">${q.name}</text>`; }
+  el.innerHTML = s + `</svg><div class="tip"></div>` + (R > 20 ? "" : `<div class="cap" style="margin-top:8px">${series.map(q => `<span style="margin-right:14px;white-space:nowrap"><i class="key" style="background:var(${q.color})"></i>${q.name}</span>`).join(" ")}</div>`);
+  const tip = el.querySelector(".tip");
+  el.onpointermove = e => { const r = el.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round(((e.clientX - r.left) * W / r.width - L) / (W - L - R) * (n - 1)))); tip.innerHTML = `<div>${day(dates[i])}</div>` + series.map(q => `<div><i class="key" style="background:var(${q.color})"></i>${q.name} <b>${q.values[i] === null ? "\u2013" : (q.show ?? text)(q.values[i])}</b></div>`).join(""); tip.style.display = "block"; tip.style.left = Math.min(r.width - tip.offsetWidth - 4, Math.max(4, x(i) * r.width / W + 12)) + "px"; tip.style.top = "8px"; };
+  el.onpointerleave = () => { tip.style.display = "none"; };
+}
+function report(w) {
+  const B = D.brain, line = k => { mind.lines ??= [0, 1].map(j => B.weeks.map((_, i) => B.known[i] >= 26 ? record(i, j) : null)); return mind.lines[k]; };
+  plot("breport", [{ name: "The brain", color: "--violet", values: line(0) }, { name: "Paanch's rules", color: "--us", values: line(1) }], B.weeks, { ticks: [0, .05, .1], text: v => v.toFixed(2), low: -.08, high: .165, mark: w, names: 128 });
+  const years = (from, to, k) => { const g = B.grades.filter((x, i) => x && B.weeks[i] >= from && B.weeks[i] < to); return g.length ? mark3(g.reduce((t, x) => t + x[k], 0) / g.length) : "\u2013"; };
+  $("bbetter").textContent = `Until the end of 2018 its average grade was ${years("2016", "2019", 0)}, and Paanch's ${years("2016", "2019", 1)}. Since then it is ${years("2019", "2099", 0)} against ${years("2019", "2099", 1)}.`;
+}
+function money() {
+  const P = D.brain.periods[mind.money], m = P.middle, b = P.better, held = mind.money === "locked", R = [["paanch", "Paanch's rules", "--us"], ["brain", "The brain alone", "--violet"], ["team", "Both, by vote", "--equal"]];
+  document.querySelectorAll("[data-bp]").forEach(q => q.setAttribute("aria-pressed", q.dataset.bp === mind.money));
+  $("byears").textContent = PERIOD[mind.money];
+  $("bmoneytext").textContent = (held ? "Run once, after the brain was frozen. " : "The years we designed it on. ") + `Same stops, costs and market health for all three. The brain alone made ${pct(m.brain.return_per_year)} a year and Paanch ${pct(m.paanch.return_per_year)}. Its worst fall was smaller at ${b.brain[2]} of 11 settings. `
+    + (m.team.return_per_year < m.paanch.return_per_year ? "Letting it vote did not beat Paanch alone." : "Letting it vote beat Paanch alone.");
+  const all = R.flatMap(r => P.curves[r[0]]), low = Math.min(...all) * .97, high = Math.max(...all) * 1.03, step = high - low > 12e5 ? 5e5 : 2e5, ticks = []; for (let v = Math.ceil(low / step) * step; v < high; v += step) ticks.push(v);
+  plot("bgrowth", R.map(([k, name, color]) => ({ name, color, values: P.curves[k], show: lakh })), P.dates, { ticks, text: v => (v / 1e5).toFixed(0) + " lakh", low, high, names: 134 });
+  $("bmoney").innerHTML = `<tr><th>Median of 11 settings</th><th class="n">A year</th><th class="n">Sharpe</th><th class="n">Worst fall</th></tr>` + R.map(([k, name, color]) => `<tr><td><i class="key" style="background:var(${color})"></i>${name}</td><td class="n">${pct(m[k].return_per_year)}</td><td class="n">${m[k].sharpe.toFixed(2)}</td><td class="n">${pct(m[k].max_drawdown)}</td></tr>`).join("");
+}
+function luckBrain() {
+  const all = ["locked", "dev"].filter(k => D.brain.periods[k]), n = D.brain.periods[all[0]].scrambled.length;
+  $("bluck").textContent = `We raised ${n} more brains on the same memories, with the outcomes mixed up. If ours only looked clever, they would do as well. ` + all.map(k => { const P = D.brain.periods[k]; return `In ${PERIOD[k]} it made ${pct(P.as_run.return_per_year)} a year and beat ${P.beats.return_per_year} of them. The luckiest made ${pct(Math.max(...P.scrambled.map(z => z[0])))}`; }).join(". ") + ".";
+  const W = Math.max(300, $("bstrip").clientWidth), H = 60 + all.length * 74, x = v => 14 + (W - 28) * (v + .005) / .165; let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Return of the brain and of brains with mixed-up memories">`;
+  for (const v of [0, .05, .1, .15]) s += `<line x1="${x(v)}" x2="${x(v)}" y1="8" y2="${H - 30}" stroke="var(--hair)"/><text x="${x(v)}" y="${H - 10}" text-anchor="middle">${pct(v, 0)}</text>`;
+  all.forEach((k, j) => {
+    const P = D.brain.periods[k], base = 62 + j * 74, put = []; s += `<text x="14" y="${base - 40}">${PERIOD[k]}</text>`;
+    for (const q of P.scrambled.map(z => z[0]).sort((a, b) => a - b)) { let row = 0; while (put.some(p => p[1] === row && Math.abs(p[0] - x(q)) < 12)) row++; put.push([x(q), row]); s += `<circle cx="${x(q)}" cy="${base - row * 12}" r="5" fill="var(--faint)"/>`; }
+    s += `<circle cx="${x(P.as_run.return_per_year)}" cy="${base}" r="9" fill="none" stroke="var(--violet)" stroke-width="3"/><text x="${x(P.as_run.return_per_year)}" y="${base - 16}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${pct(P.as_run.return_per_year)}</text>`;
+  });
+  $("bstrip").innerHTML = s + `</svg><div class="cap" style="margin-top:4px">Return a year in the main run. The purple ring is our brain. Each grey dot is a brain with mixed-up memories.</div>`;
+}
+
 // ---- the learning experiment
 const LCOLOR = ["--us", "--nifty", "--equal", "--violet"];
 const LMOMENTS = [];

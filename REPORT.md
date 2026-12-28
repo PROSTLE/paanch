@@ -16,7 +16,7 @@ We set the first two tests before the first backtest. The third was made stricte
 
 ## First run and corrected results
 
-The locked years were run once with the frozen rules. Outside reviews then led us to errors in the price data and the order rules (Change 6 in PLAN.md) and in how share counts were worked out (Change 7). A last fix to the order rules changed nothing (Change 8). No factor, weight, threshold or limit changed at any point. We ran again each time, so the locked years have been used four times. The differences between the versions are no larger than the noise described below.
+The locked years were run once with the frozen rules. Outside reviews then led us to errors in the price data and the order rules (Change 6 in PLAN.md) and in how share counts were worked out (Change 7). A last fix to the order rules changed nothing (Change 8). No factor, weight, threshold or limit changed at any point. We ran again each time, so Paanch has used the locked years four times. The brain in `brain/` used them once more. The differences between the versions are no larger than the noise described below.
 
 | Years | Version | Paanch a year | Sharpe | Largest drawdown | Equal weight a year | Sharpe | Largest drawdown |
 | --- | --- | --- | --- | --- | --- | --- | --- |

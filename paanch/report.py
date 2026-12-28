@@ -19,7 +19,7 @@ def write_all(home, cfg):
     scores = factors.compute_all(market, cfg)
     (home / "REPORT.md").write_text(markdown(results, home, cfg), encoding="utf-8")
     page = (home / "site" / "template.html").read_text(encoding="utf-8")
-    page = page.replace("/*DECIDE*/", (home / "site" / "decide.js").read_text(encoding="utf-8"))
+    page = page.replace("/*DECIDE*/", "".join((home / "site" / f).read_text(encoding="utf-8") for f in ("decide.js", "brain.js")))
     page = page.replace("/*DATA*/null", json.dumps(page_data(results, home, cfg, market, scores), default=float).replace("</", "<\\/"))
     (home / "site" / "index.html").write_text(page, encoding="utf-8")
     print("Wrote REPORT.md and site/index.html")
@@ -169,7 +169,7 @@ def before_and_after(results, home):
     return ("\n## First run and corrected results\n\nThe locked years were run once with the frozen rules. Outside reviews then "
             "led us to errors in the price data and the order rules (Change 6 in PLAN.md) and in how share counts were worked out "
             "(Change 7). A last fix to the order rules changed nothing (Change 8). No factor, weight, threshold or limit changed at any "
-            "point. We ran again each time, so the locked years have been used four times. "
+            "point. We ran again each time, so Paanch has used the locked years four times. The brain in `brain/` used them once more. "
             "The differences between the versions are no larger than the noise described below.\n\n"
             + table(["Years", "Version", "Paanch a year", "Sharpe", "Largest drawdown", "Equal weight a year", "Sharpe",
                      "Largest drawdown"], rows) + "\n")
@@ -243,8 +243,14 @@ def page_data(results, home, cfg, market, scores):
             "typical": {n: middle(r["tiny_changes"]) for n, r in results.items()},
             "simpler": {n: [[name, middle(runs), sum(runs[s]["sharpe"] > r["tiny_changes"][s]["sharpe"] for s in runs)]
                             for name, runs in r["simpler_across_costs"].items()] for n, r in results.items()},
-            "learning": learning_data(home), "original": json.loads((home / "results" / "original" / "locked.json").read_text()),
+            "learning": learning_data(home), "brain": brain_data(home), "original": json.loads((home / "results" / "original" / "locked.json").read_text()),
             "tests": success_rows(json.loads((home / "results" / "original" / "locked.json").read_text())), "capital": cfg.capital, "target": cfg.monthly_target, "periods": periods}
+
+
+def brain_data(home):
+    """The saved brain, if it was run. It has its own page and changes nothing else."""
+    saved = home / "brain" / "results" / "page.json"
+    return json.loads(saved.read_text()) if saved.exists() else None
 
 
 def learning_data(home):
