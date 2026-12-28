@@ -44,3 +44,9 @@ def test_a_curve_has_no_edge_over_itself():
     c = curve(0.01 * np.random.default_rng(3).standard_normal(400))
     d = evaluate.sharpe_difference_interval(c, c, rounds=200)
     assert d["low"] == d["high"] == 0
+
+
+def test_a_clearly_better_curve_is_recognised():
+    noise = 0.01 * np.random.default_rng(3).standard_normal(1000)
+    d = evaluate.sharpe_difference_interval(curve(noise + 0.002), curve(noise), rounds=300)
+    assert d["low"] > 0 and d["chance_better"] == 1
