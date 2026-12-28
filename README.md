@@ -51,18 +51,7 @@ The first four rank each stock from 0 to 100 against the other 199, and the plai
 
 ## How it decides
 
-```mermaid
-flowchart TD
-    S["Average of the 4 scores"] --> O{"Do we own it?"}
-    O -->|no| B{"Score 75 or more?"}
-    B -->|no| X["STAY OUT"]
-    B -->|yes| H{"Market health<br>25 or more?"}
-    H -->|no| Y["STAY OUT<br>good stock, unhealthy market"]
-    H -->|yes| BUY["BUY"]
-    O -->|yes| K{"Score below 50?"}
-    K -->|yes| SELL["SELL"]
-    K -->|no| HOLD["HOLD"]
-```
+<img src="docs/img/rule.svg" alt="The decision rule as a tree: STAY OUT, BUY, SELL or HOLD" width="100%">
 
 The gap between 75 and 50 is on purpose. With one line for both, a stock hovering around it would be bought and sold again and again, and every trade costs money. This is the whole of [`paanch/decision.py`](paanch/decision.py).
 
