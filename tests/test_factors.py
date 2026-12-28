@@ -39,3 +39,9 @@ def test_equal_stocks_share_a_rank():
     raw = pd.DataFrame([[5.0, 5.0, 1.0]], columns=list("ABC"))
     ranks = factors.rank_in_universe(raw, raw > 0).iloc[0]
     assert ranks["A"] == ranks["B"] > ranks["C"]
+
+
+def test_momentum_prefers_the_stock_that_rose(cfg):
+    m = toy({"UP": grow(0.001, 0.01), "DOWN": grow(-0.001, 0.01)})
+    last = factors.momentum(m, cfg).iloc[-1]
+    assert last["UP"] > last["DOWN"]
