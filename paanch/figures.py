@@ -291,3 +291,21 @@ def settings(results, **_):
                 c.dot(x(q), y, color, 5)
             c.line(x(median(runs)), y - 11, x(median(runs)), y + 11, INK, 2)
     return c.svg()
+
+
+@figure("sleeves")
+def sleeves(cfg, **_):
+    """The money is in four parts. Each week one of them is reviewed."""
+    c = Canvas(300, "Four sleeves, one review a week", "Rs 10 lakh in four parts. Each decides once in four weeks, so one lucky or unlucky week matters less.")
+    for w in range(8):
+        c.text(203 + w * 79, 92, f"Week {w + 1}", color=SOFT, anchor="middle")
+    for s in range(cfg.sleeves):
+        y = 104 + s * 40
+        c.text(28, y + 20, f"Sleeve {s + 1}", size=13, weight=600)
+        for w in range(8):
+            mine = w % cfg.sleeves == s
+            c.box(168 + w * 79, y, 71, 30, GREEN if mine else FILL, 8)
+            if mine:
+                c.text(203 + w * 79, y + 19, "review", color="#fff", anchor="middle", weight=600)
+    c.text(28, 286, "Shared by all four: the cash, the 8% limit for one stock, and the 20% circuit breaker.", size=13)
+    return c.svg()
