@@ -152,6 +152,22 @@ Momentum does most of the work. Market health lowers the risk. Volume conviction
 
 We gave the same engine random scores 1,000 times. Few did as well. That is encouraging, not proof: our lead over simply holding all 200 stocks could be anywhere from 0.31 worse to 0.74 better in Sharpe ratio, and that range includes zero.
 
+## How we stop it from seeing the future
+
+The most common way to fool yourself in a backtest is to use something nobody knew yet. Our check is simple: delete the future and see whether the past changes.
+
+```mermaid
+flowchart LR
+    A["All prices<br>2015 to 2026"] --> B["Run until<br>31 Dec 2024"]
+    C["Prices after<br>31 Dec 2024 deleted"] --> D["Run until<br>31 Dec 2024"]
+    B --> E{"Same trades?<br>Same money?"}
+    D --> E
+    E -->|"no"| F["Something is<br>peeking"]
+    E -->|"yes, to the rupee"| G["Good"]
+```
+
+`python run.py check` does this at six dates. All six match share for share, with a difference of Rs 0: [`results/future_check.csv`](results/future_check.csv). An earlier version failed it by Rs 5,266, because later stock splits had changed how many whole shares it thought it could buy.
+
 ## Run it
 
 Needs Python 3.11 or newer.
