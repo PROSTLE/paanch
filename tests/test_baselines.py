@@ -21,3 +21,10 @@ def test_no_money_invested_means_a_flat_line():
     assert baselines.same_cash_level(equal, pd.Series(0.0, days)).nunique() == 1
     full = baselines.same_cash_level(equal, pd.Series(1.0, days))
     assert full.iloc[-1] == pytest.approx(equal.iloc[-1])
+
+
+def test_the_equal_weight_rival_pays_costs(market, cfg):
+    days = market.close.index
+    free = replace(cfg, stt=0, exchange_fee=0, sebi_fee=0, stamp_duty=0, dp_fee=0, slippage=0)
+    paid, unpaid = (baselines.equal_weight(market, c, days[600], days[-1]).iloc[-1] for c in (cfg, free))
+    assert paid < unpaid
