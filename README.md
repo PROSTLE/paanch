@@ -38,7 +38,7 @@ Results for 2023 to 2026, after all costs. We held these years back while design
 | All 200 stocks equally | 18.1% | 1.07 | 22.7% |
 | NIFTY 50 fund | 10.3% | 0.92 | 15.2% |
 
-- **Since the test ended.** Our data stopped at 27 November 2026. We fetched December only after every rule was fixed. The 25 stocks marked BUY that day rose 3.1% on average by 24 December. All 200 stocks fell 1.5% and the NIFTY 50 fell 2.0%. This is before costs, 13 of the 25 rose, and it is only four weeks: a good sign, not proof.
+- **Since the test ended.** Our data stopped at 27 November 2026. We fetched December only after every rule was fixed. The 25 stocks marked BUY that day averaged +3.1% by 24 December. All 200 stocks averaged −1.5% and the NIFTY 50 fell 2.0%. This is before costs, 13 of the 25 rose, and it is only four weeks: a good sign, not proof.
 - **What went well.** A better Sharpe ratio than holding all 200 stocks, and better than 98% of 1,000 runs with random scores.
 - **What did not.** The return is about the same as holding all 200 stocks. The lead in Sharpe ratio is within the range of luck. In these years a simpler version with two factors did better.
 - **In the 2008 crash.** A stress test of the same frozen rules on old prices: from January 2008 to March 2009 the average stock lost 65%. Paanch lost 25%, and between 23% and 30% over all runs. [How far to trust that](#a-stress-test-the-2008-crash).
