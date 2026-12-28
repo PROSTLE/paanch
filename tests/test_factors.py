@@ -119,3 +119,12 @@ def test_market_health_stays_in_range(scores):
 def test_market_health_is_the_average_of_three_signs(scores):
     h = scores["health"].dropna()
     assert np.allclose(h["health"], h[["breadth", "steadiness", "independence"]].mean(axis=1))
+
+
+def test_health_collapses_when_everything_falls_together(cfg):
+    rng = np.random.default_rng(2)
+    r = 0.0008 + 0.01 * rng.standard_normal((len(DAYS), 30))
+    r[-25:] = -0.03 + 0.03 * rng.standard_normal((25, 1)) + 0.005 * rng.standard_normal((25, 30))     # one shared shock
+    m = toy(dict(enumerate((100 * np.cumprod(1 + r, axis=0)).T)))
+    h = factors.market_health(m, cfg)
+    assert h["health"].iloc[-1] < 15 < 40 < h["health"].iloc[-40]
