@@ -34,3 +34,15 @@ today's close / highest price of the last 252 sessions
 - **Why it might work.** People notice one big jump. They miss a hundred small gains, so the price takes longer to catch up. Da, Gurun and Warachka, *Frog in the Pan: Continuous Information and Momentum*, Review of Financial Studies, 2014.
 - **Weakness.** The most overlap with momentum, 0.56 in 2023 to 2026.
 - **What our tests say.** Helped in both periods, more in 2016 to 2022.
+
+## 4. Volume conviction: is money flowing in?
+
+```
+rupees traded on up days - rupees traded on down days
+-----------------------------------------------------    over 63 sessions
+all rupees traded
+```
+
+- **Why it might work.** A rise with heavy trading is harder to fake than a quiet one. This is an old idea among traders. We do not know of strong academic evidence for it.
+- **What our tests say.** Our weakest factor. At 11 slippage settings it did not clearly help in 2016 to 2022, and it hurt in 2023 to 2026. In a next version it would be the first to go.
+- **Why it is still here.** We chose it before looking at 2023 to 2026. Dropping it now would be choosing a rule by looking at the answers.
