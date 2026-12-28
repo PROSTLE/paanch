@@ -50,3 +50,10 @@ def test_a_clearly_better_curve_is_recognised():
     noise = 0.01 * np.random.default_rng(3).standard_normal(1000)
     d = evaluate.sharpe_difference_interval(curve(noise + 0.002), curve(noise), rounds=300)
     assert d["low"] > 0 and d["chance_better"] == 1
+
+
+def test_more_tries_make_a_result_less_convincing():
+    c = curve(0.0008 + 0.01 * np.random.default_rng(5).standard_normal(1000))
+    tried = [0.4, 0.7, 1.0, 1.2]
+    chances = [evaluate.deflated_sharpe(c, tried, n) for n in (5, 50, 500)]
+    assert chances == sorted(chances, reverse=True)
