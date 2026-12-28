@@ -27,6 +27,13 @@ LARGEST = 0.5                                  # an overnight move above this is
 REAL = {("2008-10-27", "UNITECH")}             # ... except here: down 51% on 24 October 2008 (Tribune, Business Standard)
 
 
+def without_thin_days(long):
+    """Four Saturdays with special trading, for which Yahoo has 27 stocks or fewer. No day to trade the top 200 on."""
+    count = long.groupby("date").size()
+    thin = count.index[count < 0.5 * count.rolling(21, center=True, min_periods=5).median()]
+    return long[~long.date.isin(thin)]
+
+
 def broken_prices(long):
     """Rows with a price that cannot be: a spike that is gone again days later, or a price that moves
     more than half within one day. Removed before anything else is worked out."""
@@ -71,7 +78,7 @@ def repairs(long, cfg):
 
 def load():
     cfg = replace(Config(), dev_start=START, dev_end=END)
-    long = pd.read_parquet(PRICES, filters=[("date", "<=", pd.Timestamp(END))])
+    long = without_thin_days(pd.read_parquet(PRICES, filters=[("date", "<=", pd.Timestamp(END))]))
     actions = repairs(long, cfg)
     market = data.build(long, cfg, actions, pd.read_csv(SPLITS, parse_dates=["date"]))
     index = long[long.ticker == "^NSEI"].set_index("date").close.reindex(market.close.index).ffill()

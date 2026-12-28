@@ -248,5 +248,6 @@ Nothing will be changed because of the result.
 2. A fall of more than 25% overnight that matches a simple split ratio and is still there a week later is a split, as planned.
 3. Any other overnight move above 50%, up or down, is a demerger or a fault. Nobody gains or loses from it. One exception, because the newspapers confirm it: Unitech, down 51% on 24 October 2008.
 4. A fall that such a move undoes within two weeks belongs to the same fault.
+5. Four Saturdays with special trading (one in 2010, three in 2012) are removed: Yahoo has 27 stocks or fewer for them. We found these at 12:52, because the first attempt stopped with an error on one of them before it had worked out any result.
 
 Everything else stays, crashes included. After this, every daily move above 30% that is left was read through once. The big ones we recognised are real: the crash days of January and October 2008, IGL in April 2012, United Spirits in November 2012.
