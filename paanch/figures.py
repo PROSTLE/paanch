@@ -83,3 +83,16 @@ def percent(x, digits=0):
 
 def scale(low, high, start, end):
     return lambda v: start + (end - start) * (v - low) / (high - low)
+
+
+@figure("banner")
+def banner(cfg, **_):
+    parts = [f'<rect width="{WIDTH}" height="230" rx="20" fill="#001f3f"/>',
+             '<text x="44" y="112" font-size="72" font-weight="800" letter-spacing="-3" fill="#fff">Paanch'
+             '<tspan fill="#2ecc40">.</tspan></text>',
+             '<text x="46" y="152" font-size="20" fill="#cbd5e1">Buy, sell, or stay out. Five factors, 200 NSE stocks,</text>',
+             '<text x="46" y="180" font-size="20" fill="#cbd5e1">and a reason for every answer.</text>']
+    for i, (h, on) in enumerate(((62, 1), (92, 1), (120, 1), (84, 1), (140, 0))):
+        parts.append(f'<rect x="{610 + i * 42}" y="{190 - h}" width="28" height="{h}" rx="8" fill="{"#2ecc40" if on else "#fff"}"/>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} 230" width="{WIDTH}" role="img" aria-label="Paanch" '
+            f'font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">' + "".join(parts) + "</svg>\n")
