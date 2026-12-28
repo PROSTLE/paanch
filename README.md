@@ -120,11 +120,11 @@ We gave the same engine random scores 1,000 times. Few did as well. That is enco
 
 ## Can it learn from its mistakes?
 
-Yes, and here is what that is worth. The [brain](brain/README.md) starts with no memories and no rules. Every week it stores how all 200 stocks turned out, bought or not. For a new stock it recalls the 2% most similar cases and expects the same again. Then it grades itself.
+A little. The [brain](brain/README.md) starts with no memories. We chose what it looks at, the same four scores as the rules. Every week it stores how all 200 stocks turned out, bought or not, its own mistakes included. For a new stock it recalls the 2% most similar cases and expects the same again. Then it grades itself.
 
 <img src="docs/img/brain-grows.png" alt="What the brain expects, on day one, at the end of 2018 and in January 2023. The surface starts flat and grows a hill where momentum and near high are both strong" width="100%">
 
-Nobody told it that strong momentum is good. It found that out from its own memories. The dashboard shows it thinking, step by step, for any stock in any week:
+The surface shows what its memories say about two of the scores. That high momentum is better than low momentum, it found out by itself. The dashboard shows it thinking, step by step, for any stock in any week:
 
 <img src="docs/img/brain-page.png" alt="Brain page: a three-dimensional view of its memories next to its reasoning about Adani Enterprises in January 2023" width="100%">
 
@@ -134,7 +134,7 @@ Nobody told it that strong momentum is good. It found that out from its own memo
 | The brain alone | 9.2%, 0.77, 26.4% | 16.6%, 1.19, 19.8% |
 | Both, by vote | 13.1%, 1.06, 21.7% | 16.5%, 1.13, 24.3% |
 
-It learned: it beat all 20 brains that were given the same memories with the outcomes mixed up, in both periods, though only just in the first. It got better with age. It did not beat rules built on decades of research, so the rules stay in charge.
+It learned something. In both periods it beat all 20 brains that got the same memories with the outcomes mixed up on return, and 19 of them on Sharpe ratio. In the first period it was close. It did not beat the rules: in 2023 to 2026 it earned less at all 11 settings, by 0.3 to 5.0 points a year, with a smaller worst fall. So the rules stay in charge.
 
 ### Learning the weights instead
 
@@ -172,7 +172,7 @@ flowchart TD
 
 <img src="docs/img/runs.svg" alt="Four runs on 2023 to 2026, with what was corrected before each and the result" width="100%">
 
-No factor, weight, threshold or limit changed in between. All four results are in the [report](REPORT.md). The brain used these years once more, a fifth time, after it was frozen and committed. `python run.py final` refuses to run on uncommitted code and writes down every use in [`results/final_runs.json`](results/final_runs.json).
+No factor, weight, threshold or limit changed in between. All four results are in the [report](REPORT.md). The brain used these years once more, a fifth time, after it was frozen and committed. `python run.py final` refuses to run on uncommitted code and writes down each of its runs in [`results/final_runs.json`](results/final_runs.json). The brain's run is in [`brain/results/final.json`](brain/results/final.json).
 
 ## Dashboard
 
@@ -214,6 +214,8 @@ Want to try your own idea? [Change it and see](docs/change-it.md).
 ## Where things are
 
 <img src="docs/img/modules.svg" alt="Map of the code files" width="100%">
+
+The two learning experiments live in their own folders, [`brain/`](brain/README.md) and [`learning/`](learning/README.md). Nothing in `paanch/` uses them.
 
 Reading it for the first time? Start with `decision.py`, then `factors.py`, then `engine.py`. [Words we use](docs/glossary.md).
 

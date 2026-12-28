@@ -223,3 +223,7 @@ Medians over 11 slippage settings: brain alone 16.6% a year, Sharpe 1.19, worst 
 Against 20 scrambled brains it won 20 on return and 19 on Sharpe. Their best made 13.2%, ours 14.2% in the main run. In 2016 to 2022 that was much closer: 9.1% against 9.2%.
 
 We expected the brain to stay behind, and it did, by less than before. We expected the team to end close to Paanch. It was 1.3 points behind, so the vote did not help. Adding the later years changed none of the 317 grades from before 2023. Nothing was changed after this run.
+
+An independent check afterwards found no look-ahead and no wrong number, but claims in our documents that were too strong, and three deliberate bugs that our tests let through. We rewrote the claims and added tests. The brain itself did not change.
+
+One line above was also too neat. We wrote that none of the first seven ideas beat Paanch. One version of idea 6 did on two of three measures: with market health taken out and the money cut when swings are large, it made 16.3% a year on 2016 to 2022, with a better return and a smaller worst fall at 11 of 11 settings, and a better Sharpe ratio at 4. We did not keep it. It was one of eight versions, the seven others did worse, and it would have replaced our own fifth factor. (The heading above says 11:20 AM. The commit that froze the brain is from 11:14, before the run.)

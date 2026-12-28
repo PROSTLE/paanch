@@ -9,6 +9,7 @@ AI did most of the typing in this project. This page says what it did, where it 
 | Harshit | Chose the problem, gave his earlier NSE project as the reference, set the direction, brought in outside reviews and decided what to do with them, asked for the interface to follow his earlier project UpCrest |
 | Claude | Research, most of the code, tests, dashboard and documents. Suggested the market health factor, borrowing from an engine-monitoring project of Harshit's |
 | A second Claude, which had not seen the reasoning | Wrote its own version of the engine from the rules and compared. It matched to the rupee and found six problems |
+| A third Claude, which had not seen the work | Checked the brain: wrote its own version, matched all 104,918 decisions, and found claims that were too strong |
 | ChatGPT and Codex | Reviewed the project four times: the summary once, the code twice, and the case for machine learning, with its own experiment |
 
 No AI makes a trading decision in the official results. The rules are fixed and written in plain Python. The brain is an experiment beside them.
@@ -28,6 +29,8 @@ No AI makes a trading decision in the official results. The rules are fixed and 
 | The luck test and the equal-weight rival were too easy to beat | The second Claude | Both made harder |
 | "News: no reliable history" | Checking ChatGPT's proposal to add news | False: NSE has filings with exact times. Its terms restrict automated collection and use in simulations. The one-page now says that |
 | First plan for the brain: remember bad BUYs and warn about similar ones | Testing it against scrambled memories | It was no better than them. Seven ideas failed before one learned something |
+| "It got better with age", "within 1.2 points of the rules", "nobody gave it a rule" | A third Claude that had not seen the work | All three claimed too much. Rewritten with the full numbers |
+| Three deliberate bugs in the brain passed all our tests | The same check | Two tests added, worked out by hand |
 | "The luckiest scrambled brain made 7.1%." It was read off a chart where our own dot hid the best one | Checking the text against the saved file | It made 9.1%, against our 9.2%. Text and chart corrected |
 | "Weights that learn do worse", from one version of the idea | Codex wrote its own version and got a small win | Both are kept. A further test showed neither had learned anything |
 
