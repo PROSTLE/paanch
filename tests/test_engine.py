@@ -150,3 +150,12 @@ def test_circuit_breaker_sells_everything_and_waits(market, scores, cfg):
     assert r.pauses
     pause = r.equity.index.get_loc(pd.Timestamp(r.pauses[0]))
     assert (r.invested.iloc[pause + 2: pause + 60] == 0).all()
+
+
+def test_we_never_take_more_than_one_percent_of_the_trading(result, market, cfg):
+    days = market.close.index
+    for t in result.trades.itertuples():
+        before = days[days.get_loc(t.bought) - 1]
+        most = cfg.max_volume_share * market.traded_value.at[before, t.ticker]
+        # sized from the evening's close, so allow for the open being a little different
+        assert t.shares * market.close.at[before, t.ticker] * market.to_quoted.at[before, t.ticker] <= most * 1.15
