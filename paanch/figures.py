@@ -96,3 +96,35 @@ def banner(cfg, **_):
         parts.append(f'<rect x="{610 + i * 42}" y="{190 - h}" width="28" height="{h}" rx="8" fill="{"#2ecc40" if on else "#fff"}"/>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} 230" width="{WIDTH}" role="img" aria-label="Paanch" '
             f'font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">' + "".join(parts) + "</svg>\n")
+
+
+RIVALS = (("paanch", "Paanch", GREEN), ("equal_weight", "All 200 equally", AMBER), ("nifty_fund", "NIFTY 50 fund", BLUE))
+
+
+def year_marks(c, dates, x, y):
+    first = pd.Series(range(len(dates)), dates).groupby(dates.year).first()
+    for year, i in first.iloc[1:].items():
+        c.text(x(i), y, year, color=SOFT, anchor="middle")
+
+
+@figure("growth")
+def growth(curves, **_):
+    """What Rs 10 lakh became in the held-back years."""
+    c = Canvas(400, "What Rs 10 lakh became, 2023 to 2026", "After all costs. These years were held back while designing.")
+    t = curves["locked"].iloc[::-5].iloc[::-1] / 1e5
+    top, low = t.max().max() * 1.04, t[[k for k, *_ in RIVALS]].min().min() * 0.97
+    x, y = scale(0, len(t) - 1, 70, 700), scale(math.log(low), math.log(top), 350, 84)
+    for v in (10, 12, 15, 20):
+        c.line(70, y(math.log(v)), 700, y(math.log(v)))
+        c.text(28, y(math.log(v)) + 4, f"{v} lakh", color=SOFT)
+    year_marks(c, t.index, x, 376)
+    ends = []
+    for key, name, color in reversed(RIVALS):
+        c.path([(x(i), y(math.log(v))) for i, v in enumerate(t[key])], color, 2.5 if key == "paanch" else 1.8)
+        ends.append([y(math.log(t[key].iloc[-1])), name, color])
+    ends.sort()
+    for i, (height, name, color) in enumerate(ends):
+        height = ends[i][0] = max(height, ends[i - 1][0] + 18) if i else height
+        c.box(708, height - 3, 10, 5, color, 2)
+        c.text(724, height + 4, name, weight=600)
+    return c.svg()
