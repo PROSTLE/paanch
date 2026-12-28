@@ -122,15 +122,7 @@ We gave the same engine random scores 1,000 times. Few did as well. That is enco
 
 The most common way to fool yourself in a backtest is to use something nobody knew yet. Our check is simple: delete the future and see whether the past changes.
 
-```mermaid
-flowchart LR
-    A["All prices<br>2015 to 2026"] --> B["Run until<br>31 Dec 2024"]
-    C["Prices after<br>31 Dec 2024 deleted"] --> D["Run until<br>31 Dec 2024"]
-    B --> E{"Same trades?<br>Same money?"}
-    D --> E
-    E -->|"no"| F["Something is<br>peeking"]
-    E -->|"yes, to the rupee"| G["Good"]
-```
+<img src="docs/img/peek.svg" alt="Run with and without the future, then compare every trade" width="100%">
 
 `python run.py check` does this at six dates. All six match share for share, with a difference of Rs 0: [`results/future_check.csv`](results/future_check.csv). An earlier version failed it by Rs 5,266, because later stock splits had changed how many whole shares it thought it could buy.
 
