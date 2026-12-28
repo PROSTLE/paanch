@@ -76,3 +76,10 @@ def test_near_high_looks_at_the_days_high(cfg):
     m.high.iloc[-50, 1] *= 1.5          # it touched a much higher price once
     last = factors.near_high(m, cfg).iloc[-1]
     assert last["A"] > last["SPIKE"]
+
+
+def test_small_steps_beat_one_jump(cfg):
+    steps = np.linspace(100, 150, len(DAYS))
+    jump = np.where(np.arange(len(DAYS)) < 250, 100.0, 150.0)
+    last = factors.smoothness(toy({"STEPS": steps, "JUMP": jump}), cfg).iloc[-1]
+    assert last["STEPS"] > last["JUMP"]
