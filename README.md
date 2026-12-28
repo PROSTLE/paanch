@@ -59,14 +59,7 @@ The gap between 75 and 50 is on purpose. With one line for both, a stock hoverin
 
 Our own factor, borrowed from engine monitoring: you do not need to know which part will fail to notice that the machine sounds wrong.
 
-```mermaid
-flowchart LR
-    A["Breadth<br>How many stocks are above<br>their 200-day average?"] --> M["Average<br>0 to 100"]
-    B["Steadiness<br>How quiet is the market,<br>against its own past?"] --> M
-    C["Independence<br>Do stocks move on their<br>own news, or together?"] --> M
-    M -->|"below 50"| P["Each sleeve is cut to half<br>at its own review"]
-    M -->|"below 25"| Q["Nothing new is bought"]
-```
+<img src="docs/img/signs.svg" alt="Market health is the average of breadth, steadiness and independence" width="100%">
 
 <img src="docs/img/health.svg" alt="Market health from 2016 to 2026, with its lowest point in March 2020" width="100%">
 
