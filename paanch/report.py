@@ -20,6 +20,7 @@ def write_all(home, cfg):
     (home / "REPORT.md").write_text(markdown(results, home, cfg), encoding="utf-8")
     page = (home / "site" / "template.html").read_text(encoding="utf-8")
     page = page.replace("/*DECIDE*/", "".join((home / "site" / f).read_text(encoding="utf-8") for f in ("decide.js", "brain.js")))
+    page = page.replace("/*LIVE*/", (home / "site" / "live.js").read_text(encoding="utf-8"))
     page = page.replace("/*DATA*/null", json.dumps(page_data(results, home, cfg, market, scores), default=float).replace("</", "<\\/"))
     (home / "site" / "index.html").write_text(page, encoding="utf-8")
     print("Wrote REPORT.md and site/index.html")

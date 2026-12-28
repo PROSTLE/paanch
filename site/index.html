@@ -115,6 +115,29 @@ input::placeholder { color: var(--soft); }
 .pick tr[aria-selected="true"] td { background: var(--page); }
 .pick tr[aria-selected="true"] td:first-child { box-shadow: inset 3px 0 0 var(--ink); }
 .five td:first-child { font-weight: 600; white-space: nowrap; }
+/* today, stock and news */
+.three { grid-template-columns: repeat(3, 1fr); }
+.home { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.tall { max-height: 760px; }
+.finder { position: relative; margin-bottom: 20px; }
+.finder input { width: 100%; padding: 14px 20px; border: 1px solid var(--edge); border-radius: 99px; background: var(--card); font-size: 16px; box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
+.hits { position: absolute; z-index: 6; left: 0; right: 0; top: calc(100% + 6px); background: var(--card); border: 1px solid var(--edge); border-radius: 16px; box-shadow: 0 12px 32px rgb(0 0 0 / .14); padding: 6px; max-height: 420px; overflow: auto; }
+.hits button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; text-align: left; padding: 9px 14px; border-radius: 10px; }
+.hits button:hover, .hits button[aria-selected="true"] { background: var(--hair); }
+.hits small { display: block; color: var(--soft); font-size: 12px; }
+.hits p { padding: 10px 14px; }
+.spark, .stats .spark { display: inline-block; vertical-align: middle; width: 84px; height: 26px; }
+.move { font-weight: 600; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.move.up { color: var(--good); } .move.dn { color: var(--bad); }
+.price { margin-top: 10px; } .price > b { font-size: 30px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-right: 8px; } .price > .cap { margin-left: 10px; }
+.reach { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; } .reach .track { width: 180px; margin: 0; position: relative; overflow: visible; } .reach .track i { position: absolute; width: 4px; height: 16px; top: -4px; background: var(--ink); transform: translateX(-50%); }
+#canvas { height: 430px; margin: 6px -8px 0; } #canvas .wait { padding: 190px 0; text-align: center; }
+.readout { font-size: 12.5px; color: var(--mid); margin-top: 14px; min-height: 20px; display: flex; flex-wrap: wrap; gap: 2px 14px; font-variant-numeric: tabular-nums; } .readout b { color: var(--ink); }
+.news { list-style: none; margin: 10px 0 0; padding: 0; } .news li { padding: 11px 0; border-bottom: 1px solid var(--hair); } .news li:last-child { border-bottom: 0; padding-bottom: 0; }
+.news a { color: var(--ink); font-weight: 500; text-decoration: none; } .news a:hover { text-decoration: underline; } .news .cap { margin-top: 2px; }
+.wide2 { columns: 2; column-gap: 40px; } .wide2 li { break-inside: avoid; }
+.bars div { display: grid; grid-template-columns: 118px 1fr 58px; align-items: center; gap: 10px; padding: 5px 0; font-size: 13px; } .bars b { text-align: right; font-variant-numeric: tabular-nums; }
+.bars i { position: relative; height: 16px; } .bars i::before { content: ""; position: absolute; left: var(--zero); top: -5px; bottom: -5px; width: 1px; background: var(--edge); } .bars u { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
 /* brain page */
 #space { position: relative; margin: 10px -24px 0; background: radial-gradient(120% 90% at 50% 30%, #111c2e, #05080f 75%); height: 460px; overflow: hidden; }
 #space canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
@@ -154,13 +177,16 @@ footer { color: var(--soft); font-size: 12px; max-width: 80ch; margin-top: 8px; 
   #rules { order: 1; }
   .rail { position: fixed; z-index: 10; inset: auto 0 0 0; width: auto; height: auto; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--edge); }
   .rail .mark, .rail p { display: none; }
-  .menu { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; }
+  .menu { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(62px, 1fr); scrollbar-width: none; }
   .menu button { flex-direction: column; gap: 3px; padding: 7px 1px; font-size: 10.5px; text-align: center; }
   .card { padding: 18px; margin-bottom: 14px; }
   .stats { gap: 12px; margin-bottom: 14px; }
   .stats .card { padding: 16px; }
   .stats b { font-size: 24px; }
-  .mindgrid { display: block; }
+  .home, .mindgrid { display: block; }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .three .spark { display: none; } .three .card { padding: 12px; } .three b { font-size: 17px; }
+  .wide2 { columns: 1; } #canvas { height: 340px; } #canvas .wait { padding: 150px 0; }
+  .menu { overflow-x: auto; } .menu button { white-space: nowrap; }
   #view { position: static; }
   #space { margin: 10px -18px 0; height: 400px; }
 }
@@ -181,13 +207,47 @@ footer { color: var(--soft); font-size: 12px; max-width: 80ch; margin-top: 8px; 
   <nav class="rail" aria-label="Pages">
     <div class="mark">Paanch<i>.</i></div>
     <div class="menu" id="menu"></div>
-    <p>A backtest on past prices. No real money. Not investment advice.</p>
+    <p>Prices may be delayed. No real money. Not investment advice.</p>
   </nav>
   <div class="body">
     <div class="top"><div id="top" role="group"></div></div>
     <main>
 
-      <section id="p-results">
+      <section id="p-today">
+        <div class="head"><h1>What to buy this week</h1><p id="todayword"></p></div>
+        <div class="finder"><input type="text" id="find1" placeholder="Search any NSE stock, for example Titan" aria-label="Search any NSE stock" role="combobox" aria-expanded="false" aria-controls="hits1" autocomplete="off" spellcheck="false"><div class="hits" id="hits1" role="listbox" hidden></div></div>
+        <div class="stats three" id="indices"></div>
+        <div class="home">
+          <div class="card"><div class="row"><div class="switch" id="side" role="group" aria-label="Which answers"></div></div><p class="cap" id="asof" style="margin-top:10px" aria-live="polite">&nbsp;</p><div class="list tall"><table id="todaylist" class="pick"></table></div></div>
+          <div>
+            <div class="card" id="sincecard" hidden><h2>Since the test ended</h2><p class="lead" id="sinceword"></p><div id="since"></div><p class="cap" id="sincecare" style="margin-top:12px"></p></div>
+            <div class="card"><h2>Market health</h2><div id="mood"></div></div>
+            <div class="card"><div class="row"><h2>Market news</h2><button class="link" data-go="news" style="padding:0">All news</button></div><ul class="news" id="todaynews"></ul></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="p-stock" hidden>
+        <div class="finder" style="margin-top:4px"><input type="text" id="find2" placeholder="Search any NSE stock" aria-label="Search any NSE stock" role="combobox" aria-expanded="false" aria-controls="hits2" autocomplete="off" spellcheck="false"><div class="hits" id="hits2" role="listbox" hidden></div></div>
+        <div class="card" id="stockhead"></div>
+        <div class="card" id="stockbar">
+          <div class="row"><div class="switch" id="spans" role="group" aria-label="How far back"></div><div class="switch" id="kinds" role="group" aria-label="Kind of chart"></div></div>
+          <div class="readout" id="readout">&nbsp;</div>
+          <div id="canvas"></div>
+          <div class="tools" id="layers"></div>
+        </div>
+        <div class="home">
+          <div><div class="card" id="stockwhy"></div><div class="card" id="stocktrades"></div></div>
+          <div class="card"><h2>News about it</h2><ul class="news" id="stocknews"></ul><p class="cap" style="margin-top:12px">For reading only. News does not change the score.</p></div>
+        </div>
+      </section>
+
+      <section id="p-news" hidden>
+        <div class="head"><h1>Market news</h1><p>Headlines about the Indian market, newest first. For reading only: news does not change a score.</p></div>
+        <div class="card"><div class="row"><div class="switch" id="newsfrom" role="group" aria-label="Source"></div><input type="search" id="newsfind" placeholder="Find a word" aria-label="Find a word in the headlines"></div><ul class="news wide2" id="newslist"></ul></div>
+      </section>
+
+      <section id="p-results" hidden>
         <div class="head"><h1>Buy, sell, or stay out</h1><p>Paanch asks five questions about every large NSE stock. Four are about the stock. The fifth asks whether the market itself is healthy enough to trade.</p></div>
         <div class="stats" id="stats"></div>
         <div class="card"><h2>What Rs 10 lakh became</h2><p class="lead">After all costs.</p><div class="chart" id="growth"></div></div>
@@ -286,10 +346,12 @@ footer { color: var(--soft); font-size: 12px; max-width: 80ch; margin-top: 8px; 
         <div class="card"><div class="row"><p id="tradecount"></p><input type="search" id="find" placeholder="Find a stock" aria-label="Find a stock"></div><div class="list" style="max-height:640px"><table id="trades" class="stack"></table></div></div>
       </section>
 
-      <footer>Companies that failed and left the exchange are missing from the data. That probably flatters every line here, including the rivals.</footer>
+      <footer id="foot">Companies that failed and left the exchange are missing from the data. That probably flatters every line here, including the rivals.</footer>
     </main>
   </div>
 </div>
+<script src="names.js"></script>
+<script src="today.js"></script>
 <script>
 // The same rule as paanch/decision.py, so the page can answer "what if" questions.
 // tests/test_dashboard.py checks that both give identical answers.
@@ -397,6 +459,8 @@ const PERIOD = { dev: "2016 to 2022", locked: "2023 to 2026" }, ROLE = { dev: "d
 const TONE = { BUY: "good", HOLD: "good", SELL: "bad", "STAY OUT": "" };
 const svg = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const ICON = {
+  home: svg('<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'), candle: svg('<path d="M9 5v4M9 15v2M17 3v2M17 13v5M3 3v18h18"/><rect width="4" height="6" x="7" y="9" rx="1"/><rect width="4" height="8" x="15" y="5" rx="1"/>'),
+  paper: svg('<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/>'),
   up: svg('<path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>'), down: svg('<path d="M22 17l-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/>'),
   pulse: svg('<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>'),
   sliders: svg('<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/>'),
@@ -406,15 +470,15 @@ const ICON = {
   bolt: svg('<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>'),
   loop: svg('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>'),
   gauge: svg('<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>'), cal: svg('<path d="M8 2v4M16 2v4M3 10h18"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="m9 16 2 2 4-4"/>') };
-const PAGES = [["results", "Results", "up"], ["decisions", "Decisions", "pulse"], ["factors", "Factors", "sliders"], ["luck", "Luck test", "dice"], ["brain", "Brain", "brain"], ["events", "Events", "bolt"], ["trades", "Trades", "list"]].filter(p => p[0] !== "brain" || D.brain);
+const PAGES = [["today", "Today", "home"], ["stock", "Stock", "candle"], ["news", "News", "paper"], ["results", "Results", "up"], ["decisions", "Decisions", "pulse"], ["factors", "Factors", "sliders"], ["luck", "Luck test", "dice"], ["brain", "Brain", "brain"], ["events", "Events", "bolt"], ["trades", "Trades", "list"]].filter(p => p[0] !== "brain" || D.brain);
 const SECTIONS = [...PAGES.map(p => p[0]), "learning"];
 const MOMENTS = [["2016-11-11", null, "Demonetisation"], ["2018-09-21", null, "IL&FS default"], ["2020-03-20", null, "Covid crash"], ["2021-06-25", null, "2021 rally"], ["2022-02-25", null, "Ukraine war"], ["2023-01-06", "ADANIENT", "Adani, Jan 2023"], ["2024-06-07", null, "2024 election"], ["2025-04-04", null, "Tariffs, April 2025"], ["2026-03-20", null, "West Asia war, 2026"], [D.weeks[D.weeks.length - 1], null, "Last week in the data"]].filter(m => D.weeks.includes(m[0]));
 const BMOMENTS = [];
-let page = "results", period = D.periods.locked ? "locked" : "dev", rules = { ...D.rules }, chosen = null, own = false;
+let page = "today", period = D.periods.locked ? "locked" : "dev", rules = { ...D.rules }, chosen = null, own = false;
 
 // ---- pages and the black bar
 $("menu").innerHTML = PAGES.map(([k, n, i]) => `<button data-page="${k}">${ICON[i]}<span>${n}</span></button>`).join("");
-$("menu").onclick = e => { const b = e.target.closest("button"); if (b) { page = b.dataset.page; show(); scrollTo(0, 0); } };
+$("menu").onclick = e => { const b = e.target.closest("button"); if (b) { page = b.dataset.page; if (page !== "stock") history.replaceState(null, "", "#" + page); show(); scrollTo(0, 0); } };
 document.querySelector("main").addEventListener("click", e => { const k = e.target.dataset?.go; if (k && k !== page) { page = k; show(); scrollTo(0, 0); } });
 const DRAW = { results: () => { stats(); growth(); scoreTable(); }, decisions: () => drawWeek(), factors: () => { helped(); simple(); }, luck: () => luck(), brain: () => brain(), learning: () => learning(), events: () => events(), trades: () => trades() };
 function show() {
@@ -425,6 +489,11 @@ function show() {
   DRAW[page](); bar();
 }
 function bar() {
+  if (["today", "stock", "news"].includes(page)) {
+    $("top").setAttribute("aria-label", "Open a stock");
+    $("top").innerHTML = (window.TODAY?.stocks ?? []).filter(r => r.new === "BUY").slice(0, 14).map(r => `<button data-t="${r.t}" aria-pressed="${page === "stock" && live.stock === r.t}">${r.t}</button>`).join("") || `<button data-t="TITAN">TITAN</button>`;
+    return;
+  }
   if (page === "brain") {
     $("top").setAttribute("aria-label", "Jump to a week");
     $("top").innerHTML = BMOMENTS.map(([d, , n], i) => `<button data-b="${i}" aria-pressed="${d === D.brain.weeks[$("bweek").value]}">${n}</button>`).join("");
@@ -442,7 +511,8 @@ function bar() {
     : Object.keys(D.periods).reverse().map(p => `<button data-p="${p}" aria-pressed="${p === period}">${PERIOD[p]}, ${ROLE[p]}</button>`).join("");
 }
 $("top").onclick = e => {
-  const { p, m, l, b, e: spot } = e.target.dataset;
+  const { p, m, l, b, t, e: spot } = e.target.dataset;
+  if (t) return openStock(t);
   if (spot) scrollTo({ top: $(spot).offsetTop - 80, behavior: "smooth" });
   if (b) { halt(); $("bweek").value = D.brain.weeks.indexOf(BMOMENTS[b][0]); mind.pick = BMOMENTS[b][1]; brain(); bar(); }
   if (l) { $("lweek").value = D.learning.weeks.findIndex(w => w.day === l); learning(); bar(); }
@@ -953,6 +1023,225 @@ function trades() {
   $("trades").innerHTML = `<tr class="hd"><th>Stock</th><th>Why bought</th><th>Why sold</th><th class="n">Result</th></tr>` + (t.length ? t.map(r =>
     `<tr><td><b>${r[0]}</b></td><td><div class="cap">Bought ${day(r[1])}</div>${r[4]}</td><td><div class="cap">Sold ${day(r[2])}</div>${r[5]}</td><td class="n"><span class="badge ${r[3] > 0 ? "good" : "bad"}">${r[3] > 0 ? "+" : ""}${pct(r[3])}</span></td></tr>`).join("") : `<tr><td colspan="4" class="cap">No trades in ${q} in these years. Try another stock or the other years.</td></tr>`);
 }
+// The pages Today, Stock and News: latest prices, charts and headlines from api/live.py.
+// They only show things. The answers come from today.js, written by `python run.py today` with the frozen rules.
+const API = (location.protocol === "file:" ? "https://paanch.vercel.app" : "") + "/api/live?";
+const T = window.TODAY ?? null, NAMES = window.NAMES ?? {}, INDEX = ["NIFTY 50", "SENSEX", "BANK NIFTY"];
+const live = { quotes: {}, side: "BUY", stock: null, span: "1Y", kind: "candles", on: new Set(["volume", "average", "trades"]), chart: null, bars: null, news: null, filter: "", source: "" };
+const LIMITS = [D.rules.buy, D.rules.sell];
+const LAYERS = [["volume", "Volume"], ["average", "200-day average"], ["high", "52-week high"], ["score", "Paanch score"], ["trades", "Paanch's trades"]];
+const SPANS = { "1M": 31, "6M": 183, "1Y": 366, "3Y": 1096, "5Y": 1830 };
+const safe = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const rupee = v => v == null ? "" : "\u20b9" + v.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const move1 = x => x == null ? "" : `<span class="move ${x < 0 ? "dn" : "up"}">${x < 0 ? "\u25bc" : "\u25b2"} ${Math.abs(x * 100).toFixed(2)}%</span>`;
+const company = t => NAMES[t] || t;
+const row = t => T?.stocks.find(r => r.t === t);
+const kept = new Map();
+async function ask(query, keep = 60) {
+  const old = kept.get(query);
+  if (old && Date.now() - old.at < keep * 1000) return old.body;
+  const r = await fetch(API + new URLSearchParams(query)), body = await r.json();
+  if (!r.ok) throw new Error(body.error || "No answer");
+  kept.set(query, { at: Date.now(), body });
+  return body;
+}
+function ago(s) {
+  const m = Math.max(1, Math.round((Date.now() / 1000 - s) / 60));
+  return m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : day(new Date(s * 1000 + 19800000).toISOString().slice(0, 10));
+}
+const clock = s => new Date(s * 1000).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+function spark(line, change) {
+  if (!line || line.length < 3) return "";
+  const lo = Math.min(...line), hi = Math.max(...line), W = 84, H = 26;
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline fill="none" stroke="${change < 0 ? "#e11d48" : "var(--us)"}" stroke-width="1.6" stroke-linejoin="round" points="${line.map((v, i) => (i / (line.length - 1) * W).toFixed(1) + "," + (H - 2 - (v - lo) / (hi - lo || 1) * (H - 4)).toFixed(1)).join(" ")}"/></svg>`;
+}
+
+// ---- search, on both pages
+function finder(input, list) {
+  let at = 0, hits = [];
+  const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); };
+  const go = t => { input.value = ""; close(); input.blur(); openStock(t); };
+  const draw = () => {
+    const q = input.value.trim().toUpperCase();
+    hits = !q ? [] : Object.keys(NAMES).map(t => [t, t === q ? 0 : t.startsWith(q) ? 1 : NAMES[t].toUpperCase().startsWith(q) ? 2 : (t + " " + NAMES[t].toUpperCase()).includes(q) ? 3 : 9])
+      .filter(h => h[1] < 9).sort((a, b) => a[1] - b[1] || !!row(b[0]) - !!row(a[0]) || a[0].length - b[0].length).slice(0, 8).map(h => h[0]);
+    at = Math.min(at, Math.max(0, hits.length - 1)); list.hidden = !q; input.setAttribute("aria-expanded", String(!!q));
+    list.innerHTML = hits.map((t, i) => `<button role="option" aria-selected="${i === at}" data-t="${safe(t)}"><span><b>${safe(t)}</b><small>${safe(NAMES[t])}</small></span>${row(t) ? badge(row(t).new) : ""}</button>`).join("") || `<p class="cap">No NSE stock with that name.</p>`;
+  };
+  input.oninput = () => { at = 0; draw(); };
+  input.onfocus = draw;
+  input.onkeydown = e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); at = Math.max(0, Math.min(hits.length - 1, at + (e.key === "ArrowDown" ? 1 : -1))); draw(); }
+    if (e.key === "Enter" && hits[at]) go(hits[at]);
+    if (e.key === "Escape") close();
+  };
+  list.onpointerdown = e => { const b = e.target.closest("button"); if (b) { e.preventDefault(); go(b.dataset.t); } };
+  input.onblur = close;
+}
+finder($("find1"), $("hits1")); finder($("find2"), $("hits2"));
+function openStock(t) { live.stock = t; page = "stock"; show(); scrollTo(0, 0); }
+
+// ---- today
+const listed = () => live.side === "SELL" ? T.stocks.filter(r => r.owned === "SELL").reverse() : T.stocks.filter(r => r.new === live.side);
+function today() {
+  if (!T) { $("todayword").textContent = "Run `python run.py today` once to get this week's answers."; return; }
+  const n = a => T.stocks.filter(r => r.new === a).length, h = T.health.health;
+  $("todayword").innerHTML = `Five factors, the 200 most traded NSE stocks, at the close of <b>${day(T.day)}</b>. Prices are the latest.`;
+  $("side").innerHTML = [["BUY", `Buy ${n("BUY")}`], ["STAY OUT", `Stay out ${n("STAY OUT")}`], ["SELL", `Sell if you own it ${T.stocks.filter(r => r.owned === "SELL").length}`]].map(([k, v]) => `<button data-side="${k}" aria-pressed="${k === live.side}">${v}</button>`).join("");
+  $("mood").innerHTML = `<div class="row" style="margin-top:12px"><div class="big">${Math.round(h)}<small> / 100</small></div>${h < D.rules.stop ? `<span class="badge bad">Stay out</span>` : h < D.rules.half ? `<span class="badge care">Careful</span>` : `<span class="badge good">Healthy</span>`}</div><div class="band"><i style="left:${h}%"></i></div><p class="cap">${h < D.rules.stop ? "No new buys this week." : h < D.rules.half ? "The money is cut to half, a quarter of it each week." : "Free to invest fully."}</p>`
+    + meter("Breadth: stocks above their 200-day average", T.health.breadth) + meter("Steadiness: how quiet the market is", T.health.steadiness) + meter("Independence: stocks moving on their own", T.health.independence);
+  const q = T.since;
+  if (q) {
+    const rows = [[`Paanch's ${q.buys} BUYs`, q.paanch, "var(--us)"], ["All 200 stocks", q.all, "var(--equal)"], ["NIFTY 50", q.nifty, "var(--nifty)"]], lo = Math.min(0, ...rows.map(r => r[1])), hi = Math.max(0, ...rows.map(r => r[1])), at = v => (v - lo) / (hi - lo || 1) * 100;
+    $("sincecard").hidden = false;
+    $("sinceword").textContent = `The backtest stops on ${day(q.start)}. This is what its BUYs of that day did by ${day(q.end)}.`;
+    $("since").className = "bars"; $("since").style.setProperty("--zero", at(0) + "%");
+    $("since").innerHTML = rows.map(([n, v, c]) => `<div><span>${n}</span><i><u style="left:${Math.min(at(0), at(v))}%;width:${Math.abs(at(v) - at(0))}%;background:${c}"></u></i><b>${v > 0 ? "+" : ""}${pct(v)}</b></div>`).join("");
+    $("sincecare").textContent = `Average of each group, bought at the next open, before costs. ${q.up} of the ${q.buys} rose. A few weeks is a good sign, not proof.`;
+  }
+  prices(); indices(); feed($("todaynews"), 7);
+}
+function prices() {
+  const rows = listed(), seen = rows.slice(0, 60);
+  const draw = () => $("todaylist").innerHTML = `<tr><th>Stock</th><th class="n">Score</th><th class="n wide">Today's move</th><th class="n">Price</th></tr>` + seen.map(r => {
+    const q = live.quotes[r.t];
+    return `<tr tabindex="0" data-n="${safe(r.t)}"><td><b>${safe(r.t)}</b> ${badge(live.side === "SELL" ? "SELL" : r.new)}<div class="cap">${safe(company(r.t))}</div></td><td class="n"><b>${r.score == null ? "\u2013" : mark(r.score, LIMITS)}</b></td><td class="n wide">${spark(q?.line, q?.change)}</td><td class="n">${q ? rupee(q.price) + "<br>" + move1(q.change) : `<span class="cap">${live.down ? "\u2013" : "loading"}</span>`}</td></tr>`;
+  }).join("") + (rows.length > seen.length ? `<tr><td colspan="4" class="cap">The first 60 of ${rows.length}. Search for any other stock above.</td></tr>` : "");
+  draw();
+  const need = seen.map(r => r.t);
+  ask({ quotes: need.join(",") }).then(q => { Object.assign(live.quotes, q); live.down = false; draw(); const last = Math.max(...Object.values(q).map(x => x.time)); $("asof").textContent = last > 0 ? `Prices of ${clock(last)}, from Yahoo Finance` : ""; })
+    .catch(e => { live.down = true; draw(); $("asof").textContent = offline(e); });
+}
+const offline = e => location.protocol === "file:" || !navigator.onLine ? "Latest prices and news need the internet." : e.message;
+function indices() {
+  const draw = q => $("indices").innerHTML = INDEX.map(n => { const x = q?.[n]; return `<div class="card"><div class="name">${n}</div><div class="row" style="flex-wrap:nowrap"><b>${x ? x.price.toLocaleString("en-IN", { maximumFractionDigits: 0 }) : "\u2013"}</b>${x ? spark(x.line, x.change) : ""}</div>${x ? move1(x.change) : ""}</div>`; }).join("");
+  draw(live.index);
+  ask({ quotes: INDEX.join(",") }).then(q => draw(live.index = q)).catch(() => {});
+}
+$("side").onclick = e => { const b = e.target.closest("button"); if (b) { live.side = b.dataset.side; today(); } };
+const openRow = e => { const r = e.target.closest("tr[data-n]"); if (r && (e.type === "click" || e.key === "Enter")) openStock(r.dataset.n); };
+$("todaylist").onclick = openRow; $("todaylist").onkeydown = openRow;
+
+// ---- news
+const headline = r => `<li><a href="${safe(r.link)}" target="_blank" rel="noopener noreferrer">${safe(r.title)}</a><div class="cap">${safe(r.source)} \u00b7 ${ago(r.time)}</div></li>`;
+function feed(box, most) {
+  const draw = () => box.innerHTML = live.news.slice(0, most).map(headline).join("");
+  if (live.news) draw(); else box.innerHTML = `<li class="cap">Loading headlines</li>`;
+  return ask({ news: "market" }, 300).then(n => { live.news = n; draw(); }).catch(e => { if (!live.news) box.innerHTML = `<li class="cap">${safe(offline(e))}</li>`; });
+}
+function news() {
+  const draw = () => {
+    const all = live.news ?? [], q = live.filter.toLowerCase(), from = [...new Set(all.map(r => r.source))], rows = all.filter(r => (!live.source || r.source === live.source) && r.title.toLowerCase().includes(q));
+    $("newsfrom").innerHTML = ["", ...from].map(s => `<button data-s="${safe(s)}" aria-pressed="${s === live.source}">${safe(s || "All")}</button>`).join("");
+    $("newslist").innerHTML = rows.map(headline).join("") || `<li class="cap">No headline with that word.</li>`;
+  };
+  $("newsfind").oninput = e => { live.filter = e.target.value.trim(); draw(); };
+  $("newsfrom").onclick = e => { const b = e.target.closest("button"); if (b) { live.source = b.dataset.s; draw(); } };
+  feed($("newslist"), 40).then(() => live.news && draw());
+}
+
+// ---- one stock
+let library;
+const charts = () => library ??= new Promise((ok, no) => { const s = document.createElement("script"); s.src = "vendor/lightweight-charts.js"; s.onload = () => ok(window.LightweightCharts); s.onerror = no; document.head.append(s); });
+function lots(t) {
+  const out = Object.values(D.periods).flatMap(p => p.trades).filter(r => r[0] === t).sort((a, b) => a[1] < b[1] ? -1 : 1);
+  return out.map(r => ({ from: r[1], to: r[2], gain: r[3], open: r[5].startsWith("still open"), why: r[4], end: r[5] }));
+}
+// Its score in every week it was among the 200, from November 2016 to the newest answers
+function scoreLine(t) {
+  weekStocks(D, 0, D.rules, false);
+  const id = D.tickers.indexOf(t), F = D.factors.length, out = [];
+  if (id >= 0) for (let w = 0; w < D.weeks.length; w++) for (let i = 0; i < D.size; i++) {
+    const k = w * D.size + i, s = D.scoreList.subarray(k * F, k * F + F);
+    if (D.whoList[k] === id && s.every(v => v !== 65535)) { out.push({ time: D.weeks[w], value: s.reduce((a, b) => a + b, 0) / F / 600 }); break; }
+  }
+  const now = row(t); if (now?.score != null && T.day > (out.at(-1)?.time ?? "")) out.push({ time: T.day, value: now.score });
+  return out;
+}
+function stock() {
+  const t = live.stock ??= T?.stocks[0]?.t ?? "TITAN", r = row(t), mine = lots(t);
+  location.hash = "stock=" + encodeURIComponent(t);
+  const score = r?.score ?? 0, C = 2 * Math.PI * 30, col = { good: "var(--us)", bad: "#e11d48", "": "var(--faint)" }[TONE[r?.new] ?? ""];
+  $("stockhead").innerHTML = `<div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div><div class="row" style="justify-content:flex-start;gap:8px 12px"><h1>${safe(company(t))}</h1>${r ? badge(r.new) : ""}</div><p class="cap">${safe(t)}, NSE</p><div class="price" id="stockprice">&nbsp;</div></div>
+    ${r ? `<div class="ring" role="img" aria-label="Score ${score.toFixed(0)} of 100"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="var(--hair)" stroke-width="7"/><circle cx="36" cy="36" r="30" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - score / 100)}"/></svg><span>${mark(score, LIMITS)}</span></div>` : ""}</div>`;
+  $("stockwhy").innerHTML = r ? `<h2>Why ${r.new}?</h2><p class="lead">${safe(r.why[0].toUpperCase() + r.why.slice(1))}. If you already own it: <b>${r.owned}</b>.</p><div class="pair">${T.factors.map((f, i) => meter(QUESTION[f], r.s[i])).join("")}${meter(QUESTION.market_health, T.health.health)}</div><p class="cap" style="margin-top:14px">Scores compare it with the other 199 stocks at the close of ${day(T.day)}.</p>`
+    : `<h2>No answer for this one</h2><p class="lead">Paanch judges only the 200 most traded stocks of the week, and this one is not among them. The chart and the news still work.</p>`;
+  $("stocktrades").innerHTML = mine.length ? `<h2>What Paanch did with it</h2><p class="lead">In the test, November 2016 to November 2026.</p><div class="list" style="max-height:300px"><table>${`<tr><th>Bought</th><th>Sold</th><th class="n">Result</th></tr>` + [...mine].reverse().map(l => `<tr><td>${day(l.from)}<div class="cap">${safe(l.why)}</div></td><td>${l.open ? "Still open" : day(l.to)}<div class="cap">${safe(l.end)}</div></td><td class="n"><span class="badge ${l.gain > 0 ? "good" : "bad"}">${l.gain > 0 ? "+" : ""}${pct(l.gain)}</span></td></tr>`).join("")}</table></div>`
+    : `<h2>What Paanch did with it</h2><p class="lead" style="margin-bottom:0">It never bought this stock in the test.</p>`;
+  $("spans").innerHTML = Object.keys(SPANS).map(s => `<button data-span="${s}" aria-pressed="${s === live.span}">${s}</button>`).join("");
+  $("kinds").innerHTML = [["candles", "Candles"], ["line", "Line"]].map(([k, n]) => `<button data-kind="${k}" aria-pressed="${k === live.kind}">${n}</button>`).join("");
+  $("layers").innerHTML = LAYERS.map(([k, n]) => `<button class="pill" data-layer="${k}" aria-pressed="${live.on.has(k)}">${n}</button>`).join("");
+  $("stocknews").innerHTML = `<li class="cap">Loading headlines</li>`;
+  ask({ news: t, name: NAMES[t] ?? "" }, 900).then(n => { if (live.stock === t) $("stocknews").innerHTML = n.slice(0, 8).map(headline).join("") || `<li class="cap">No headlines about it in the last 30 days.</li>`; }).catch(e => { if (live.stock === t) $("stocknews").innerHTML = `<li class="cap">${safe(offline(e))}</li>`; });
+  live.bars = null; $("canvas").innerHTML = `<p class="cap wait">Loading prices</p>`; $("readout").innerHTML = "&nbsp;";
+  Promise.all([ask({ chart: t, range: "5y" }, 300), charts()]).then(([c]) => { if (live.stock !== t) return; live.bars = c; priceline(); picture(); })
+    .catch(e => { if (live.stock === t) $("canvas").innerHTML = `<p class="cap wait">${safe(offline(e))}</p>`; });
+  ask({ quotes: t }).then(q => { if (live.stock === t && q[t]) { live.quotes[t] = q[t]; priceline(); } }).catch(() => {});
+}
+function priceline() {
+  const q = live.quotes[live.stock], c = live.bars, p = q?.price ?? c?.price; if (p == null) return;
+  const hi = c && Math.max(c.high52 ?? 0, p), lo = c?.low52;
+  $("stockprice").innerHTML = `<b>${rupee(p)}</b> ${q ? move1(q.change) : ""}<span class="cap">${clock(q?.time ?? c.time)}</span>` + (hi && lo ? `<div class="reach"><span class="cap">52-week low ${rupee(lo)}</span><span class="track"><i style="left:${Math.max(0, Math.min(100, (p - lo) / (hi - lo) * 100))}%"></i></span><span class="cap">high ${rupee(hi)}</span></div>` : "");
+}
+function picture() {
+  const L = window.LightweightCharts, box = $("canvas"), b = live.bars.bars; live.chart?.remove(); live.chart = null; box.innerHTML = "";
+  if (!b.length) { box.innerHTML = `<p class="cap wait">No prices for this stock.</p>`; return; }
+  const has = k => live.on.has(k), score = has("score") ? scoreLine(live.stock).filter(p => p.time >= b[0][0]) : [];
+  const c = live.chart = L.createChart(box, { autoSize: true, layout: { background: { color: "transparent" }, textColor: "#6b7280", fontFamily: getComputedStyle(document.body).fontFamily, fontSize: 12 },
+    grid: { vertLines: { color: "#f3f4f6" }, horzLines: { color: "#f3f4f6" } }, rightPriceScale: { borderVisible: false, scaleMargins: { top: .08, bottom: has("volume") || score.length ? .28 : .06 } },
+    timeScale: { borderVisible: false, rightOffset: 4 }, crosshair: { mode: 0 }, localization: { priceFormatter: v => v < 0 ? "" : v.toLocaleString("en-IN", { maximumFractionDigits: 2 }) } });
+  const main = live.kind === "candles" ? c.addCandlestickSeries({ upColor: "#059669", downColor: "#e11d48", wickUpColor: "#059669", wickDownColor: "#e11d48", borderVisible: false }) : c.addAreaSeries({ lineColor: "#059669", topColor: "rgba(5,150,105,.22)", bottomColor: "rgba(5,150,105,0)", lineWidth: 2 });
+  main.setData(b.map(([time, open, high, low, close]) => live.kind === "candles" ? { time, open, high, low, close } : { time, value: close }));
+  if (has("volume")) {
+    const v = c.addHistogramSeries({ priceScaleId: "vol", priceFormat: { type: "volume" }, lastValueVisible: false, priceLineVisible: false });
+    c.priceScale("vol").applyOptions({ scaleMargins: { top: .8, bottom: 0 } });
+    v.setData(b.map(x => ({ time: x[0], value: x[5], color: x[4] >= x[1] ? "rgba(5,150,105,.28)" : "rgba(225,29,72,.25)" })));
+  }
+  if (has("average")) {
+    let sum = 0; const pts = []; b.forEach((x, i) => { sum += x[4]; if (i >= 200) sum -= b[i - 200][4]; if (i >= 199) pts.push({ time: x[0], value: sum / 200 }); });
+    c.addLineSeries({ color: "#2563eb", lineWidth: 1.5, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false }).setData(pts);
+  }
+  if (has("high")) c.addLineSeries({ color: "#d97706", lineWidth: 1.5, lineStyle: 2, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false })
+    .setData(b.map((x, i) => ({ time: x[0], value: Math.max(...b.slice(Math.max(0, i - 251), i + 1).map(y => y[2])) })).slice(251));
+  if (score.length) {
+    const days = new Set(b.map(x => x[0])), s = c.addLineSeries({ color: "#7c3aed", lineWidth: 2, priceScaleId: "score", lastValueVisible: false, priceLineVisible: false, autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 100 } }) });
+    c.priceScale("score").applyOptions({ scaleMargins: { top: .76, bottom: .02 } });
+    s.setData(score.filter(p => days.has(p.time)));
+    s.createPriceLine({ price: D.rules.buy, color: "#a78bfa", lineStyle: 2, lineWidth: 1, axisLabelVisible: false, title: "buy at 75" });
+  }
+  if (has("trades")) {
+    // the money is in four parts, so one idea is often bought in several weeks. Show one arrow for each group.
+    const days = b.map(x => x[0]), all = lots(live.stock), marks = [];
+    for (const side of ["B", "S"]) for (const d of all.filter(l => side === "B" || !l.open).map(l => side === "B" ? l.from : l.to).filter(d => d >= days[0]).sort()) {
+      const last = marks.at(-1), time = days.find(x => x >= d);
+      if (time && !(last?.side === side && Date.parse(time) - Date.parse(last.until) < 40 * 864e5)) marks.push({ side, time, until: time }); else if (last) last.until = time;
+    }
+    main.setMarkers(marks.sort((x, y) => x.time < y.time ? -1 : x.time > y.time ? 1 : 0).map(m => ({ time: m.time, position: m.side === "B" ? "belowBar" : "aboveBar", color: m.side === "B" ? "#047857" : "#111827", shape: m.side === "B" ? "arrowUp" : "arrowDown", text: m.side === "B" ? "Buy" : "Sell" })));
+  }
+  const scores = scoreLine(live.stock), read = i => { const x = b[i], s = scores.filter(p => p.time <= x[0]).at(-1), then = b[i - 1]?.[4];
+    $("readout").innerHTML = `<b>${day(x[0])}</b> <span>Open ${rupee(x[1])}</span><span>High ${rupee(x[2])}</span><span>Low ${rupee(x[3])}</span><span>Close ${rupee(x[4])}</span>${then ? move1(x[4] / then - 1) : ""}<span>Volume ${x[5].toLocaleString("en-IN", { notation: "compact" })}</span>${s ? `<span>Score ${mark(s.value, LIMITS)}</span>` : ""}`; };
+  const place = new Map(b.map((x, i) => [x[0], i]));
+  c.subscribeCrosshairMove(e => read(place.get(typeof e.time === "string" ? e.time : "") ?? b.length - 1)); read(b.length - 1); zoom();
+}
+function zoom() {
+  const b = live.bars?.bars; if (!b?.length || !live.chart) return;
+  const from = new Date(Date.parse(b.at(-1)[0]) - SPANS[live.span] * 864e5).toISOString().slice(0, 10), i = b.findIndex(x => x[0] >= from);
+  live.chart.timeScale().setVisibleLogicalRange({ from: i, to: b.length + 3 });
+}
+$("stockbar").onclick = e => {
+  const { span, kind, layer } = e.target.dataset;
+  if (span) live.span = span; if (kind) live.kind = kind;
+  if (layer) live.on.has(layer) ? live.on.delete(layer) : live.on.add(layer);
+  for (const b of $("stockbar").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.span ? b.dataset.span === live.span : b.dataset.kind ? b.dataset.kind === live.kind : live.on.has(b.dataset.layer)));
+  if (span) zoom(); else if ((kind || layer) && live.bars) picture();
+};
+DRAW.today = today; DRAW.stock = stock; DRAW.news = news;
+// a link can open one stock or one page: #stock=TITAN, #news
+function fromLink() { const [p, t] = decodeURIComponent(location.hash.slice(1)).split("="); if (p === "stock" && NAMES[t] !== undefined) { live.stock = t; page = "stock"; return true; } if (SECTIONS.includes(p)) { page = p; return true; } }
+fromLink();
+addEventListener("hashchange", () => { const was = page + live.stock; if (fromLink() && was !== page + live.stock) show(); });
+setInterval(() => { if (document.hidden) return; if (page === "today") { kept.clear(); prices(); indices(); } }, 90000);
+
 show();
 let timer, wide = innerWidth;
 addEventListener("resize", () => { if (innerWidth === wide) return; wide = innerWidth; clearTimeout(timer); timer = setTimeout(() => DRAW[page](), 120); });

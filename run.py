@@ -6,6 +6,8 @@
   python run.py explain TITAN 2022-06-24  why the system said BUY, SELL or STAY OUT
   python run.py check                     delete the future at six dates and see that the past does not change
   python run.py report                    write REPORT.md and the dashboard from saved results
+  python run.py today                     fetch the newest prices and write this week's answers
+  python run.py live                      open the dashboard with latest prices, charts and news
 """
 import argparse
 import hashlib
@@ -189,7 +191,7 @@ def demo(cfg):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["demo", "dev", "final", "explain", "check", "report"])
+    ap.add_argument("command", choices=["demo", "dev", "final", "explain", "check", "report", "today", "live"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--again", action="store_true")
     ap.add_argument("--note", default="", help="why the locked years are being run again")
@@ -212,6 +214,12 @@ def main():
         explain(cfg, a.args[0].upper(), a.args[1])
     elif a.command == "check":
         check(cfg)
+    elif a.command == "today":
+        from paanch import today
+        today.write(HERE, cfg)
+    elif a.command == "live":
+        import runpy
+        runpy.run_path(str(HERE / "site" / "api" / "live.py"), run_name="__main__")
     else:
         from paanch.report import write_all
         write_all(HERE, cfg)

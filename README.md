@@ -43,7 +43,13 @@ Results for 2023 to 2026, after all costs. We held these years back while design
 
 ## See it
 
-Open [`site/index.html`](site/index.html) in a browser. It is one file and works offline. Go to any week since 2016, see the answer for all 200 stocks, and change the rules to ask "what if?".
+**Live dashboard: [paanch.vercel.app](https://paanch.vercel.app)**, or `python run.py live` on your own computer.
+
+- **Today:** what to buy, stay out of or sell this week, with latest prices, market health and market news.
+- **Stock:** search any NSE stock. Interactive price graph with volume, 200-day average, 52-week high, its Paanch score over the years and every trade Paanch made in it. Beside it, the reason for the answer and news about the company.
+- **The test:** go to any week since 2016, see the answer for all 200 stocks, and change the rules to ask "what if?".
+
+Prices and news are for reading. The answers come only from the five factors and closing prices. `python run.py today` fetches new prices and applies the same frozen rules. The backtest files stay as they are.
 
 <table>
 <tr>
