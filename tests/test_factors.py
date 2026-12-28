@@ -33,3 +33,9 @@ def test_stocks_we_cannot_trade_are_not_ranked():
     raw = pd.DataFrame([[1.0, 2.0, 99.0]], columns=list("ABC"))
     ranks = factors.rank_in_universe(raw, pd.DataFrame([[True, True, False]], columns=list("ABC"))).iloc[0]
     assert ranks["B"] == 100 and np.isnan(ranks["C"])
+
+
+def test_equal_stocks_share_a_rank():
+    raw = pd.DataFrame([[5.0, 5.0, 1.0]], columns=list("ABC"))
+    ranks = factors.rank_in_universe(raw, raw > 0).iloc[0]
+    assert ranks["A"] == ranks["B"] > ranks["C"]
