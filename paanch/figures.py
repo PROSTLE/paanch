@@ -28,7 +28,7 @@ def draw_all(home, cfg, market, scores):
     results = {n: json.loads((home / "results" / f"{n}.json").read_text()) for n in ("dev", "locked")}
     curves = {n: pd.read_csv(home / "results" / f"{n}_equity.csv", index_col=0, parse_dates=True) for n in results}
     trades = {n: pd.read_csv(home / "results" / f"{n}_trades.csv", parse_dates=["bought", "sold"]) for n in results}
-    given = {"results": results, "curves": curves, "trades": trades, "cfg": cfg, "market": market, "scores": scores}
+    given = {"home": home, "results": results, "curves": curves, "trades": trades, "cfg": cfg, "market": market, "scores": scores}
     folder = home / "docs" / "img"
     folder.mkdir(parents=True, exist_ok=True)
     for name, draw in FIGURES.items():
@@ -445,4 +445,24 @@ def modules(**_):
     c.arrow([(434, 283), (396, 283)])
     c.arrow([(790, 314), (790, 336), (316, 336), (316, 314)])
     c.arrow([(108, 252), (108, 186), (694, 186), (694, 154)])
+    return c.svg()
+
+
+@figure("runs")
+def runs(results, home, **_):
+    """Every use of the held-back years, with the result it gave."""
+    c = Canvas(250, "Every use of the held-back years", "The rules were frozen on 27 December 2026. After that we fixed errors, never a rule.")
+    steps = (("original", "First run", "rules frozen"), ("second", "Second run", "price data corrected"),
+             ("third", "Third run", "whole shares, real prices"), ("", "Fourth run", "unfilled orders fixed"))
+    c.line(130, 104, 730, 104, GREY, 2)
+    for i, (folder, name, change) in enumerate(steps):
+        r = json.loads((home / "results" / folder / "locked.json").read_text())["paanch"] if folder else results["locked"]["paanch"]
+        x = 130 + i * 200
+        c.dot(x, 104, GREEN, 9)
+        c.text(x, 140, name, size=14, anchor="middle", weight=700)
+        c.text(x, 160, change, color=SOFT, anchor="middle")
+        c.text(x, 188, f"{percent(r['return_per_year'], 1)} a year", size=13, anchor="middle", weight=600)
+        c.text(x, 208, f"Sharpe {r['sharpe']:.2f}", size=13, anchor="middle")
+    c.text(130, 232, "passed 2 of 3 tests", color=GREEN, anchor="middle", weight=600)
+    c.text(730, 232, "nothing changed", color=SOFT, anchor="middle")
     return c.svg()
