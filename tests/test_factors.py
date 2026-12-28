@@ -68,3 +68,11 @@ def test_a_stock_at_its_high_scores_best(cfg):
     fell[-30:] *= 0.8
     last = factors.near_high(toy({"HIGH": grow(0.001), "FELL": fell}), cfg).iloc[-1]
     assert last["HIGH"] == 100 and last["FELL"] == 50
+
+
+def test_near_high_looks_at_the_days_high(cfg):
+    m = toy({"A": grow(0.001), "SPIKE": grow(0.001)})
+    m.high = m.close.copy()
+    m.high.iloc[-50, 1] *= 1.5          # it touched a much higher price once
+    last = factors.near_high(m, cfg).iloc[-1]
+    assert last["A"] > last["SPIKE"]
