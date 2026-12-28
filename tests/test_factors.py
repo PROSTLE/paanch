@@ -27,3 +27,9 @@ def grow(rate, noise=0.0, seed=0):
 def test_ranks_go_up_to_100_and_never_reach_zero():
     raw = pd.DataFrame([[1.0, 2.0, 3.0, 4.0]], columns=list("ABCD"))
     assert factors.rank_in_universe(raw, raw > 0).iloc[0].tolist() == [25, 50, 75, 100]
+
+
+def test_stocks_we_cannot_trade_are_not_ranked():
+    raw = pd.DataFrame([[1.0, 2.0, 99.0]], columns=list("ABC"))
+    ranks = factors.rank_in_universe(raw, pd.DataFrame([[True, True, False]], columns=list("ABC"))).iloc[0]
+    assert ranks["B"] == 100 and np.isnan(ranks["C"])
