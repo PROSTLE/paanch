@@ -93,7 +93,7 @@ def rebuild_session(daily, day):
     return pd.concat([daily[~replaced], new], ignore_index=True)
 
 
-def fetch_splits(names, tries=4):
+def fetch_splits(names, tries=4, start="2015-01-01"):
     """Every split and bonus up to today, as date, ticker, ratio.
 
     Up to today and not up to the end of the test, because a split next month
@@ -102,7 +102,7 @@ def fetch_splits(names, tries=4):
     def one(name):
         for attempt in range(tries):
             try:
-                h = yf.Ticker(name + ".NS").history(start="2015-01-01", auto_adjust=False, actions=True)
+                h = yf.Ticker(name + ".NS").history(start=start, auto_adjust=False, actions=True)
                 s = h["Stock Splits"]
                 return [(d.date(), name, r) for d, r in s[s != 0].items()]
             except Exception as e:
