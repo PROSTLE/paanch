@@ -1,0 +1,4 @@
+site/index.html linguist-generated
+*.svg linguist-generated
+* text=auto eol=lf
+*.png binary
