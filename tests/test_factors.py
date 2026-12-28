@@ -114,3 +114,8 @@ def test_the_rejected_factors_point_the_right_way(cfg):
 def test_market_health_stays_in_range(scores):
     h = scores["health"].dropna()
     assert len(h) > 500 and h.min().min() >= 0 and h.max().max() <= 100
+
+
+def test_market_health_is_the_average_of_three_signs(scores):
+    h = scores["health"].dropna()
+    assert np.allclose(h["health"], h[["breadth", "steadiness", "independence"]].mean(axis=1))
