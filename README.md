@@ -192,19 +192,7 @@ Want to try your own idea? [Change it and see](docs/change-it.md).
 
 ## Where things are
 
-```mermaid
-flowchart LR
-    data["data.py<br>clean prices"] --> factors["factors.py<br>five factors"]
-    factors --> decision["decision.py<br>one answer, one reason"]
-    decision --> engine["engine.py<br>day by day"]
-    costs["costs.py<br>NSE charges"] --> engine
-    config["config.py<br>every number"] --> engine
-    engine --> evaluate["evaluate.py<br>Sharpe, falls"]
-    baselines["baselines.py<br>rivals, luck test"] --> evaluate
-    engine --> experiments["experiments.py<br>try to break it"]
-    evaluate --> report["report.py, figures.py<br>report, pictures, dashboard"]
-    experiments --> report
-```
+<img src="docs/img/modules.svg" alt="Map of the code files" width="100%">
 
 Reading it for the first time? Start with `decision.py`, then `factors.py`, then `engine.py`. [Words we use](docs/glossary.md).
 
