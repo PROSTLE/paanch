@@ -26,3 +26,13 @@ No AI makes a trading decision here. The rules are fixed and written in plain Py
 | The dashboard rounded scores before deciding: 475 wrong answers in 210,000 | Codex | Exact scores, and a test on every week |
 | "At most half invested when health is low" | Codex | False: it was 95% once. The text now says what the code does |
 | The luck test and the equal-weight rival were too easy to beat | The second Claude | Both made harder |
+
+## What we did not accept
+
+- Raising the health limit to 60 because it looked better in 2023 to 2026. That would be choosing a rule from the answers.
+- Switching to momentum alone, for the same reason.
+- Using a review's suggestion that volume conviction "helped during design". Across 11 settings it did not clearly help.
+
+## What we learned
+
+Every serious mistake was found by trying to break the system, not by reading the code again. The most useful test was the simplest: delete the future and see whether the past changes. `python run.py check` does that.
