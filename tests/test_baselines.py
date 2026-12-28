@@ -13,3 +13,11 @@ def test_the_index_fund_starts_with_our_money(market, cfg):
     fund = pd.Series(np.linspace(50, 100, len(days)), days)
     c = baselines.index_fund(replace(market, index_fund=fund), cfg, days[600], days[-1])
     assert c.iloc[0] == cfg.capital and c.iloc[-1] / c.iloc[0] == pytest.approx(fund.iloc[-1] / fund.iloc[600])
+
+
+def test_no_money_invested_means_a_flat_line():
+    days = pd.bdate_range("2024-01-01", periods=50)
+    equal = pd.Series(np.linspace(100, 150, 50), days)
+    assert baselines.same_cash_level(equal, pd.Series(0.0, days)).nunique() == 1
+    full = baselines.same_cash_level(equal, pd.Series(1.0, days))
+    assert full.iloc[-1] == pytest.approx(equal.iloc[-1])
