@@ -132,13 +132,13 @@ Our main data starts in 2015. So we downloaded real NSE prices from 2003, wrote 
 | All 200 stocks equally | −64.5% | 16.0% | 0.70 | 71.1% |
 | NIFTY 50 index | −50.8% | | | |
 
-The 20% limit sold everything after 11 February 2008, and low market health then kept most of the money in cash. The price: in 2009 the average stock came back 131% and Paanch 45%. The worst fall was 34%, well past the 20% limit, because some money went back to work in June 2008 and lost again.
+In January 2008 the stops cut the money at work from 65% to 39%. The 20% limit sold the rest after 11 February. A 13-week wait, low market health and more stops then kept most of it in cash. The price: in 2009 the average stock came back 131% and Paanch 45%. The worst fall was 34%, well past the 20% limit, because some money went back to work in June 2008 and lost again.
 
 Read it with care. Companies that 2008 killed cannot be downloaded any more, so every line looks better than it was, and the old prices needed repairs. [How we did it, and how we tried to break it](before2015/README.md).
 
 ## Every crash and every new stock
 
-The dashboard is not about a few chosen events. A rule finds them: each time the average stock fell 10% or more, the 12 worst days of each test, and all 116 stocks that were new on the NSE since June 2015 and grew big enough to trade. Most were IPOs, some were split off from a parent or came over from the BSE. News headlines are only the labels, with a source for each in [`data/events.csv`](data/events.csv).
+The dashboard is not about a few chosen events. A rule finds them: each time during our two tests that the average stock fell 10% or more, the 12 worst days of each test, and all 116 stocks that were new on the NSE since June 2015 and grew big enough to trade. Most were IPOs, some were split off from a parent or came over from the BSE. News headlines are only the labels, with a source for each in [`data/events.csv`](data/events.csv).
 
 | Peak to bottom | What was in the news | Average stock | Paanch | NIFTY 50 |
 | --- | --- | --- | --- | --- |
@@ -157,7 +157,7 @@ The dashboard is not about a few chosen events. A rule finds them: each time the
 
 <img src="docs/img/dashboard-events.png" alt="Events page of the dashboard: the 2008 test and the list of big falls" width="100%">
 
-Paanch never buys at an IPO. A new stock needs about a year of prices first. It bought 53 of the 116 later on, in 221 orders: 51% made money, against 47% for all other stocks.
+Paanch never buys at an IPO. A new stock needs about a year of prices first. It bought 53 of the 116 later on, in 221 orders. 51% made money, against 47% for all other stocks, a difference that can be chance.
 
 ## Can it learn from its mistakes?
 

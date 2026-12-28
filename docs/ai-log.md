@@ -10,6 +10,7 @@ AI did most of the typing in this project. This page says what it did, where it 
 | Claude | Research, most of the code, tests, dashboard and documents. Suggested the market health factor, borrowing from an engine-monitoring project of Harshit's |
 | A second Claude, which had not seen the reasoning | Wrote its own version of the engine from the rules and compared. It matched to the rupee and found six problems |
 | A third Claude, which had not seen the work | Checked the brain: wrote its own version, matched all 104,918 decisions, and found claims that were too strong |
+| A fourth Claude, which had not seen the work | Checked the 2008 test against the raw prices |
 | ChatGPT and Codex | Reviewed the project four times: the summary once, the code twice, and the case for machine learning, with its own experiment |
 
 No AI makes a trading decision in the official results. The rules are fixed and written in plain Python. The brain is an experiment beside them.
@@ -34,6 +35,8 @@ No AI makes a trading decision in the official results. The rules are fixed and 
 | "The luckiest scrambled brain made 7.1%." It was read off a chart where our own dot hid the best one | Checking the text against the saved file | It made 9.1%, against our 9.2%. Text and chart corrected |
 | "Weights that learn do worse", from one version of the idea | Codex wrote its own version and got a small win | Both are kept. A further test showed neither had learned anything |
 | "Every other jump is left alone" was our plan for the old prices. It would have handed out profits that never existed: a rise of 5,502% in one night | Reading the list of jumps before running anything | A stricter rule, fixed before the run |
+| "The 20% limit sold everything and low market health kept it in cash", about 2008 | A fourth Claude that had not seen the work | Only half the story: stops had sold part of it before, and a 13-week wait came after. Rewritten |
+| One repair of an old price took a probable real crash for a split (HUBTOWN, March 2009) | The same check | The result stays as it came out. The effect, about half a point, is written next to it |
 
 ## What we did not accept
 

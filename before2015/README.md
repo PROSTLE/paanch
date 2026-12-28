@@ -12,9 +12,9 @@ Our main data starts in 2015, so it holds no crash as deep as 2008. This folder 
 | All 200 stocks equally | −64.5% | 16.0% | 0.70 | 71.1% |
 | NIFTY 50 index | −50.8% | | | |
 
-The last three columns are medians over 11 slippage settings. The NIFTY index starts on 17 September 2007 in our data and leaves out dividends.
+The first column is the main run, at 0.10% slippage. The other three are medians over 11 slippage settings, so the two do not always fit together. The NIFTY index starts on 17 September 2007 in our data and leaves out dividends.
 
-**What helped.** The 20% limit sold everything after 11 February 2008. After that, low market health kept most of the money in cash: 13% was invested on average until March 2009.
+**What helped.** In January 2008 the stops cut the money at work from 65% to 39%. The 20% limit sold the rest after 11 February. A 13-week wait, low market health and more stops then kept most of it in cash: 13% was invested on average until March 2009.
 
 **What it cost.** The market came back fast in 2009. The average stock made 131%, Paanch 45%.
 
@@ -23,15 +23,18 @@ The last three columns are medians over 11 slippage settings. The NIFTY index st
 ## Read it with care
 
 - **The companies that 2008 killed are missing.** Only stocks that are still listed can be downloaded. Satyam, for example, is not here. Every line looks better than it was, the rivals too. So the gap between the lines says more than their height.
-- **The old prices had faults**, such as a rise of 5,502% in one night. [The rule for repairing them](../PLAN.md) was fixed before the run. [`results/corrected.csv`](results/corrected.csv) lists every repair.
+- **The old prices had faults**, such as a rise of 5,502% in one night. [The rule for repairing them](../PLAN.md) was fixed before the run. [`results/corrected.csv`](results/corrected.csv) lists every repair. To see that a price is wrong, the rule looks at later prices too. No trading decision does.
+- **One repair looks wrong.** The rule took the fall of HUBTOWN on 26 March 2009 for a split into two. No split is on record, so it was probably a real crash. Paanch held 22 shares. With the real loss, its −29.9% would be about −30.5%. We left the result as it came out.
 - **Costs are today's.** Trading was dearer then.
 - **It is one crash.** The next one may look different.
 
 ## We tried to break it
 
-- **Is it luck?** We gave the same engine random scores 100 times. Paanch beat all 100 on return and on Sharpe ratio. The middle one made 11.2% a year with a worst fall of 35%. So much of the protection in 2008 comes from the stops, the 20% limit and market health, which the random versions have too. The better return comes from which stocks it picks.
-- **Is the lead over equal weight real?** Its lead in Sharpe ratio could be anywhere from 0.33 to 1.38. Here zero is outside the range. In 2023 to 2026 it was inside.
+- **Is it luck?** We gave the same engine random scores 100 times. Paanch beat all 100 on return and on Sharpe ratio, and 68 of them on worst fall. The middle one made 11.2% a year with a worst fall of 35%. So much of the protection in 2008 comes from the stops, the 20% limit and market health, which the random versions have too. The better return comes from which stocks it picks.
+- **Is the lead over equal weight real?** The 90% range for its lead in Sharpe ratio is 0.33 to 1.38. Here zero is outside the range. In 2023 to 2026 it was inside.
 - **Did the repaired prices do it?** We threw out every stock that ever needed a repair, 157 of 517. Paanch then makes 16.2% a year, Sharpe 1.26, worst fall 36%, and all stocks 14.0%, 0.65 and 74%. The return shrinks a lot. The smaller fall and the better Sharpe ratio stay.
+
+- **A second pair of eyes.** Another Claude, which had not seen the work, compared the 15 most profitable trades with the raw prices and found no made-up profit. It also worked out the average stock itself: −64.7% in the crash, against our −64.5%.
 
 These checks were added after the result was known. Nothing was changed because of them.
 
