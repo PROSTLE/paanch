@@ -268,3 +268,26 @@ def luck(results, **_):
     c.text(x(ours * 10) + 8, 94, f"Paanch {ours:.2f}", size=14, weight=700)
     c.text(x(middle_run * 10) - 8, 116, f"median of 11 settings {middle_run:.2f}", color=SOFT, anchor="end")
     return c.svg()
+
+
+@figure("settings")
+def settings(results, **_):
+    """Our system against simpler versions of itself, at 11 slippage settings each."""
+    names = {"all five": "All five factors", "momentum and market health": "Momentum and health", "momentum only": "Momentum only",
+             "without volume conviction": "Without conviction", "without market health": "Without health"}
+    c = Canvas(470, "Do we need all five? The answer flips", "Sharpe ratio. Each dot is one of 11 slippage settings, 0.01% apart. The line is their median.")
+    x = scale(0.75, 1.55, 200, 832)
+    for row, period in enumerate(("dev", "locked")):
+        r, top = results[period], 98 + row * 190
+        c.text(28, top, YEARS[period][0].upper() + YEARS[period][1:], size=13, weight=600)
+        for v in (0.8, 1.0, 1.2, 1.4):
+            c.line(x(v), top + 10, x(v), top + 146)
+            c.text(x(v), top + 160, f"{v:.1f}", color=SOFT, anchor="middle")
+        for i, (key, name) in enumerate(names.items()):
+            runs = [q["sharpe"] for q in (r["tiny_changes"] if key == "all five" else r["simpler_across_costs"][key]).values()]
+            y, color = top + 26 + i * 27, GREEN if key == "all five" else GREY
+            c.text(28, y + 4, name, size=13, weight=600 if key == "all five" else 400)
+            for q in runs:
+                c.dot(x(q), y, color, 5)
+            c.line(x(median(runs)), y - 11, x(median(runs)), y + 11, INK, 2)
+    return c.svg()
