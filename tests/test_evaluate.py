@@ -33,3 +33,8 @@ def test_years_multiply_back_to_the_total():
     c = curve(0.001 * np.random.default_rng(1).standard_normal(700))
     years = evaluate.by_year(c)
     assert list(years.index) == [2020, 2021, 2022] and (1 + years).prod() == pytest.approx(c.iloc[-1] / c.iloc[0])
+
+
+def test_doubling_in_two_years_is_41_percent_a_year():
+    c = pd.Series([100.0, 150.0, 200.0], pd.to_datetime(["2020-01-01", "2021-01-01", "2022-01-01"]))
+    assert evaluate.summary(c)["return_per_year"] == pytest.approx(2 ** 0.5 - 1, abs=0.001)
