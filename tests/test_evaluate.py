@@ -22,3 +22,8 @@ def test_a_flat_line_has_no_sharpe():
 
 def test_drawdown_is_measured_from_the_last_peak():
     assert evaluate.drawdown(pd.Series([100, 120, 90, 130])).round(4).tolist() == [0, 0, -0.25, 0]
+
+
+def test_months_multiply_back_to_the_total():
+    c = curve(0.001 * np.random.default_rng(1).standard_normal(300))
+    assert (1 + evaluate.monthly_returns(c)).prod() == pytest.approx(c.iloc[-1] / c.iloc[0])
