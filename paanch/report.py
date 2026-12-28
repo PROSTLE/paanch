@@ -243,5 +243,19 @@ def page_data(results, home, cfg, market, scores):
             "typical": {n: middle(r["tiny_changes"]) for n, r in results.items()},
             "simpler": {n: [[name, middle(runs), sum(runs[s]["sharpe"] > r["tiny_changes"][s]["sharpe"] for s in runs)]
                             for name, runs in r["simpler_across_costs"].items()] for n, r in results.items()},
-            "original": json.loads((home / "results" / "original" / "locked.json").read_text()),
+            "learning": learning_data(home), "original": json.loads((home / "results" / "original" / "locked.json").read_text()),
             "tests": success_rows(json.loads((home / "results" / "original" / "locked.json").read_text())), "capital": cfg.capital, "target": cfg.monthly_target, "periods": periods}
+
+
+def learning_data(home):
+    """The saved learning experiment, if it was run. It is shown on its own page and changes nothing else."""
+    saved, trees = home / "learning" / "results" / "page.json", home / "learning" / "first_tries" / "codex_medians.csv"
+    if not saved.exists():
+        return None
+    t = pd.read_csv(trees).query("model.str.startswith('xgb')")
+    rows = [{"group": "XGBoost, by Codex", "version": f"Trees, {m.split()[-1]} sessions, " + ("same number of BUYs" if "matched" in m else "scores 0 to 100"),
+             "return_per_year": r / 100, "sharpe": s, "max_drawdown": d / 100, "better_return": int(w)}
+            for m, r, s, d, w in zip(t.model, t.cagr_pct, t.sharpe, t.drawdown_pct, t.wins_CAGR)]
+    rows += [{"group": "XGBoost, by Claude", "version": f"Trees, {n} sessions, same number of BUYs", **v}
+             for n, v in json.loads((home / "learning" / "first_tries" / "claude_trees.json").read_text()).items()]
+    return {**json.loads(saved.read_text()), "trees": rows}

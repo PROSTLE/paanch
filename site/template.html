@@ -10,7 +10,7 @@
 :root {
   color-scheme: light;
   --page: #f9fafb; --card: #fff; --hair: #f3f4f6; --edge: #e5e7eb; --faint: #9ca3af; --soft: #6b7280; --mid: #4b5563; --ink: #111827; --navy: #001f3f;
-  --us: #059669; --nifty: #2563eb; --equal: #d97706;
+  --us: #059669; --nifty: #2563eb; --equal: #d97706; --violet: #7c3aed;
   --good-bg: #ecfdf5; --good: #047857; --bad-bg: #fff1f2; --bad: #be123c; --care-bg: #fffbeb; --care: #b45309;
 }
 * { box-sizing: border-box; }
@@ -126,7 +126,7 @@ footer { color: var(--soft); font-size: 12px; max-width: 80ch; margin-top: 8px; 
   #rules { order: 1; }
   .rail { position: fixed; z-index: 10; inset: auto 0 0 0; width: auto; height: auto; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--edge); }
   .rail .mark, .rail p { display: none; }
-  .menu { grid-template-columns: repeat(5, 1fr); }
+  .menu { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; }
   .menu button { flex-direction: column; gap: 3px; padding: 7px 2px; font-size: 11px; text-align: center; }
   .card { padding: 18px; margin-bottom: 14px; }
   .stats { gap: 12px; margin-bottom: 14px; }
@@ -203,6 +203,22 @@ footer { color: var(--soft); font-size: 12px; max-width: 80ch; margin-top: 8px; 
         <div class="card"><h2>What this does not prove</h2><p class="lead" id="notproof" style="margin-bottom:0"></p></div>
       </section>
 
+      <section id="p-learning" hidden>
+        <div class="head"><h1>We tried to make it learn</h1><p>Every week this experiment checks which factors picked winners lately and moves the weights that way. It runs on 2016 to 2022 only. Paanch does not use it.</p></div>
+        <div class="stats" id="learnstats"></div>
+        <div class="card">
+          <div class="row" style="flex-wrap:nowrap"><div><h2 id="lweekname"></h2><p class="cap" id="lweekknew"></p></div><span style="white-space:nowrap"><button class="step" id="lback" aria-label="One week earlier">&#8249;</button> <button class="step" id="lnext" aria-label="One week later">&#8250;</button></span></div>
+          <input type="range" id="lweek" min="0" aria-label="Week">
+          <p class="lead" id="lwhy" style="margin-top:8px"></p>
+          <div class="scroll"><table id="lfactors"></table></div>
+        </div>
+        <div class="card"><h2>The weights over time</h2><p class="lead">Equal weights would be 25% each. The line marks the chosen week.</p><div class="chart" id="lweights"></div></div>
+        <div class="card"><h2>Where it disagreed with Paanch that week</h2><p class="lead" id="lswaptext"></p><div class="scroll"><table id="lswaps"></table></div></div>
+        <div class="card"><h2 id="lwronghead"></h2><p class="lead" id="lwrongtext"></p><div class="chart" id="lwrong"></div></div>
+        <div class="card"><h2>Why it won at some settings and lost at others</h2><p class="lead">When the money falls 20% from its peak, the engine sells everything and waits 13 weeks. Every run that hit this in 2019 finished behind every run that did not. A hundredth of a percent of slippage decides which ones do. That is luck, not learning.</p><div class="scroll"><table id="lside"></table></div></div>
+        <div class="card"><h2>Everything we tried</h2><p class="lead">Medians over the same 11 slippage settings, and how often each version beat the plain average. Nothing is left out. XGBoost's numbers move with the version of the library, but it won 0 of 11 each time.</p><div class="list"><table id="ltried"></table></div></div>
+      </section>
+
       <section id="p-trades" hidden>
         <div class="head"><h1>Trades</h1><p>Every trade it made, with its reason.</p></div>
         <div class="card"><div class="row"><p id="tradecount"></p><input type="search" id="find" placeholder="Find a stock" aria-label="Find a stock"></div><div class="list" style="max-height:640px"><table id="trades" class="stack"></table></div></div>
@@ -232,28 +248,35 @@ const ICON = {
   sliders: svg('<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/>'),
   dice: svg('<rect width="12" height="12" x="2" y="10" rx="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6M6 18h.01M10 14h.01M15 6h.01M18 9h.01"/>'),
   list: svg('<path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>'),
+  loop: svg('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>'),
   gauge: svg('<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>'), cal: svg('<path d="M8 2v4M16 2v4M3 10h18"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="m9 16 2 2 4-4"/>') };
-const PAGES = [["results", "Results", "up"], ["decisions", "Decisions", "pulse"], ["factors", "Factors", "sliders"], ["luck", "Luck test", "dice"], ["trades", "Trades", "list"]];
+const PAGES = [["results", "Results", "up"], ["decisions", "Decisions", "pulse"], ["factors", "Factors", "sliders"], ["luck", "Luck test", "dice"], ["learning", "Learning", "loop"], ["trades", "Trades", "list"]].filter(p => p[0] !== "learning" || D.learning);
 const MOMENTS = [["2020-03-20", null, "Covid crash"], ["2021-06-25", null, "2021 rally"], ["2023-01-06", "ADANIENT", "Adani, Jan 2023"], ["2025-04-04", null, "April 2025 fall"], [D.weeks[D.weeks.length - 1], null, "Last week in the data"]].filter(m => D.weeks.includes(m[0]));
 let page = "results", period = D.periods.locked ? "locked" : "dev", rules = { ...D.rules }, chosen = null, own = false;
 
 // ---- pages and the black bar
 $("menu").innerHTML = PAGES.map(([k, n, i]) => `<button data-page="${k}">${ICON[i]}<span>${n}</span></button>`).join("");
 $("menu").onclick = e => { const b = e.target.closest("button"); if (b) { page = b.dataset.page; show(); scrollTo(0, 0); } };
-const DRAW = { results: () => { stats(); growth(); scoreTable(); }, decisions: () => drawWeek(), factors: () => { helped(); simple(); }, luck: () => luck(), trades: () => trades() };
+const DRAW = { results: () => { stats(); growth(); scoreTable(); }, decisions: () => drawWeek(), factors: () => { helped(); simple(); }, luck: () => luck(), learning: () => learning(), trades: () => trades() };
 function show() {
   for (const [k] of PAGES) $("p-" + k).hidden = k !== page;
   for (const b of $("menu").children) b.dataset.page === page ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
   DRAW[page](); bar();
 }
 function bar() {
+  if (page === "learning") {
+    $("top").setAttribute("aria-label", "Jump to a week");
+    $("top").innerHTML = LMOMENTS.map(([d, n]) => `<button data-l="${d}" aria-pressed="${d === D.learning.weeks[$("lweek").value].day}">${n}</button>`).join("");
+    return;
+  }
   const weeks = page === "decisions", now = D.weeks[$("week").value];
   $("top").setAttribute("aria-label", weeks ? "Jump to a week" : "Which years");
   $("top").innerHTML = weeks ? MOMENTS.map((m, i) => `<button data-m="${i}" aria-pressed="${m[0] === now}">${m[2]}</button>`).join("")
     : Object.keys(D.periods).reverse().map(p => `<button data-p="${p}" aria-pressed="${p === period}">${PERIOD[p]}, ${ROLE[p]}</button>`).join("");
 }
 $("top").onclick = e => {
-  const { p, m } = e.target.dataset;
+  const { p, m, l } = e.target.dataset;
+  if (l) { $("lweek").value = D.learning.weeks.findIndex(w => w.day === l); learning(); bar(); }
   if (p) period = p;
   if (m) { $("week").value = D.weeks.indexOf(MOMENTS[m][0]); chosen = MOMENTS[m][1]; $("pickfind").value = ""; }
   if (p || m) { DRAW[page](); bar(); }
@@ -405,6 +428,89 @@ function luck() {
 
 // ---- trades
 $("find").oninput = trades;
+// ---- the learning experiment
+const LCOLOR = ["--us", "--nifty", "--equal", "--violet"];
+const LMOMENTS = [];
+if (D.learning) {
+  const W = D.learning.weeks, tilt = w => Math.max(...w.weights) - Math.min(...w.weights);
+  const at = d => W.find(w => w.day >= d).day, most = W.reduce((a, b) => tilt(b) > tilt(a) ? b : a).day;
+  LMOMENTS.push([most, "Strongest lean"], [W.find(w => w.used).day, "First lesson"], [at("2020-03-20"), "Covid crash"], [at("2021-06-25"), "2021 rally"], [W[W.length - 1].day, "End of 2022"]);
+  $("lweek").max = W.length - 1;
+  $("lweek").value = W.findIndex(w => w.day === most);
+  const step = by => { $("lweek").value = +$("lweek").value + by; learning(); bar(); };
+  $("lweek").oninput = () => step(0); $("lback").onclick = () => step(-1); $("lnext").onclick = () => step(1);
+}
+function learning() {
+  const L = D.learning, w = L.weeks[+$("lweek").value], names = L.factors.map(f => NAME[f]), signed = x => (x < 0 ? "\u2212" : "+") + Math.abs(x * 100).toFixed(2) + "%";
+  const rows = L.summary, plain = rows[0], ours = rows[1], wrong = rows.filter(r => r.group === "Weights given to the wrong factors"), beat = wrong.filter(r => r.return_per_year > ours.return_per_year).length;
+  const box = (i, name, v, cap) => `<div class="card"><div class="name"><span>${ICON[i]}</span>${name}</div><b>${v}</b><div class="cap">${cap}</div></div>`;
+  $("learnstats").innerHTML = box("up", "Return a year, learning", pct(ours.return_per_year), `Paanch ${pct(plain.return_per_year)}. Medians of 11 runs`)
+    + box("cal", "Settings where it won", `${ours.better_return} of 11`, "They share the same prices, so they are not 11 separate tests")
+    + box("pulse", "Paanch BUYs it agreed with", pct(L.same_buys / L.our_buys, 0), `${L.same_buys.toLocaleString("en-IN")} of ${L.our_buys.toLocaleString("en-IN")}`)
+    + box("dice", "Wrong weights that did better", `${beat} of ${wrong.length}`, "The same weights, given to the wrong factors");
+
+  $("lweekname").textContent = "Week ending " + day(w.day);
+  const kind = w.health >= 50 ? "healthy" : "unhealthy", best = w.used ? w.useful.indexOf(Math.max(...w.useful)) : 0, worst = w.used ? w.useful.indexOf(Math.min(...w.useful)) : 0;
+  $("lweekknew").textContent = w.used ? `Market health ${w.health.toFixed(0)}. It learned from ${w.used} past weeks in ${kind} markets. The newest outcome it knew was from ${day(w.newest)}.` : `Market health ${w.health.toFixed(0)}. Not enough finished weeks like this one yet, so the weights stay equal.`;
+  const share = k => (w.weights[k] * 100).toFixed(1) + "%", moved = k => w.weights[k] > .25 ? "rose" : "fell";
+  $("lwhy").textContent = w.used ? `${names[best]} ranked later winners best in those weeks, so its weight ${moved(best)} to ${share(best)}. ${names[worst]} ranked them worst, so its weight ${moved(worst)} to ${share(worst)}.` : "";
+  $("lfactors").innerHTML = `<tr><th>Factor</th><th class="n" style="white-space:normal">How well it ranked winners</th><th class="n">Weight</th><th class="n wide">Paanch</th></tr>` + names.map((n, k) => `<tr><td style="white-space:nowrap"><i class="key" style="background:var(${LCOLOR[k]})"></i>${n}</td><td class="n">${w.used ? (w.useful[k] < 0 ? "\u2212" : "") + Math.abs(w.useful[k]).toFixed(3) : "\u2013"}</td><td class="n">${share(k)}</td><td class="n wide">25%</td></tr>`).join("");
+  lweights(+$("lweek").value);
+
+  const s = w.swaps, tag = learned => learned ? badge("BUY") : badge("STAY OUT");
+  $("lswaptext").textContent = !(w.health >= L.stop) ? "None. The market was too unhealthy for either to buy anything."
+    : (s.length ? `${s.length} of 200 stocks. ` : "None. Both said the same about all 200 stocks. ")
+      + (s.length ? "The last column is how each did against the average stock. " : "")
+      + `Over all years, the extra stocks it chose beat the average by ${signed(L.added.after).slice(1)} after 20 sessions. The ones it dropped beat it by ${signed(L.dropped.after).slice(1)}. So its changes did not help.`;
+  // the last column is the stock's return minus the average of all 200
+  $("lswaps").innerHTML = s.length ? `<tr><th>Stock</th><th class="wide">Paanch</th><th>Learning</th><th class="n">20 sessions later</th></tr>` + s.map(([n, a, b, r]) =>
+    `<tr><td><b>${n}</b></td><td class="wide">${tag(a >= L.buy)} <span class="cap">${a.toFixed(1)}</span></td><td>${tag(b >= L.buy)} <span class="cap wide">${b.toFixed(1)}</span></td><td class="n">${r === null ? "after our data" : signed(r)}</td></tr>`).join("") : "";
+
+  $("lwronghead").textContent = `Wrong weights did just as well`;
+  $("lwrongtext").textContent = `If learning worked, giving momentum's weight to smoothness, and so on, should ruin it. We tried all ${wrong.length} wrong ways to hand out the same weights. ${beat} did better than the real one.`;
+  strip(wrong, ours, plain);
+  const early = z => z.split(" ").filter(d => d < "2020").map(d => `<div class="cap" style="font-weight:400;white-space:normal">sold out in ${new Date(d + "T00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" })}</div>`).join("");
+  $("lside").innerHTML = `<tr><th>Slippage</th><th class="n">Paanch</th><th class="n">Learning</th></tr>` + L.side_by_side.map(([c, a, x, b, y]) =>
+    `<tr><td>${(c * 100).toFixed(2)}%</td>${[[a, b, x], [b, a, y]].map(([me, other, z]) => `<td class="n"${me > other ? ' style="font-weight:700"' : ""}>${pct(me)}${early(z)}</td>`).join("")}</tr>`).join("");
+  let group = "";
+  $("ltried").innerHTML = `<tr><th>Version</th><th class="n">A year</th><th class="n">Sharpe</th><th class="n wide">Worst fall</th><th class="n">Won</th></tr>` + rows.concat(L.trees).map(r =>
+    (r.group !== group ? `<tr><td colspan="5" style="padding-top:18px"><b>${group = r.group}</b></td></tr>` : "") + `<tr><td>${r.version}</td><td class="n">${pct(r.return_per_year)}</td><td class="n">${r.sharpe.toFixed(2)}</td><td class="n wide">${pct(r.max_drawdown)}</td><td class="n">${r.group === "Paanch" ? "" : r.better_return + " of 11"}</td></tr>`).join("");
+}
+function lweights(now) {
+  const L = D.learning, n = L.weeks.length, W = Math.max(300, $("lweights").clientWidth), H = W < 600 ? 230 : 290, R = W < 600 ? 8 : 132, T = 12, B = 26, lo = .17, hi = .32;
+  const x = i => 36 + (W - 36 - R) * i / (n - 1), y = v => T + (H - T - B) * (hi - v) / (hi - lo), names = L.factors.map(f => NAME[f]);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Learned weights of four factors, 2016 to 2022">`, last = "";
+  for (const v of [.2, .25, .3]) s += `<line x1="36" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(${v === .25 ? "--faint" : "--hair"})" ${v === .25 ? 'stroke-dasharray="4 4"' : ""}/><text x="0" y="${y(v) + 4}">${v * 100}%</text>`;
+  L.weeks.forEach((w, i) => { const q = w.day.slice(0, 4); if (q !== last) { if (i > 20) s += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${q}</text>`; last = q; } });
+  s += `<line x1="${x(now)}" x2="${x(now)}" y1="${T}" y2="${H - B}" stroke="var(--ink)"/>`;
+  names.forEach((_, k) => { s += `<polyline fill="none" stroke="var(${LCOLOR[k]})" stroke-width="2" stroke-linejoin="round" points="${L.weeks.map((w, i) => x(i).toFixed(1) + "," + y(w.weights[k]).toFixed(1)).join(" ")}"/>`; });
+  const ends = names.map((name, k) => ({ name, k, y: y(L.weeks[n - 1].weights[k]) })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 17);
+  if (R > 20) for (const e of ends) s += `<rect x="${W - R + 6}" y="${e.y - 2}" width="10" height="4" rx="2" fill="var(${LCOLOR[e.k]})"/><text x="${W - R + 21}" y="${e.y + 4}" style="fill:var(--ink);font-weight:600">${e.name}</text>`;
+  $("lweights").innerHTML = s + `</svg><div class="tip"></div>` + (R > 20 ? "" : `<div class="cap" style="margin-top:8px">${names.map((name, k) => `<span style="margin-right:14px;white-space:nowrap"><i class="key" style="background:var(${LCOLOR[k]})"></i>${name}</span>`).join(" ")}</div>`);
+  const box = $("lweights"), tip = box.querySelector(".tip"), spot = e => { const r = box.getBoundingClientRect(); return Math.max(0, Math.min(n - 1, Math.round(((e.clientX - r.left) * W / r.width - 36) / (W - 36 - R) * (n - 1)))); };
+  box.onpointermove = e => {
+    const i = spot(e), r = box.getBoundingClientRect();
+    tip.innerHTML = `<div>${day(L.weeks[i].day)}</div>` + names.map((name, k) => `<div><i class="key" style="background:var(${LCOLOR[k]})"></i>${name} <b>${(L.weeks[i].weights[k] * 100).toFixed(1)}%</b></div>`).join("");
+    tip.style.display = "block"; tip.style.left = Math.min(r.width - tip.offsetWidth - 4, Math.max(4, x(i) * r.width / W + 12)) + "px"; tip.style.top = "12px";
+  };
+  box.onpointerleave = () => { tip.style.display = "none"; };
+  box.onclick = e => { $("lweek").value = spot(e); learning(); bar(); };
+}
+function strip(wrong, ours, plain) {
+  const W = Math.max(300, $("lwrong").clientWidth), H = 170, lo = .108, hi = .154, x = v => 14 + (W - 28) * (v - lo) / (hi - lo), mid = 84;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Median return of the learner and of 23 versions with the weights given to the wrong factors">`;
+  for (const v of W < 600 ? [.11, .13, .15] : [.11, .12, .13, .14, .15]) s += `<line x1="${x(v)}" x2="${x(v)}" y1="50" y2="${H - 34}" stroke="var(--hair)"/><text x="${x(v)}" y="${H - 16}" text-anchor="middle">${pct(v, 0)}</text>`;
+  s += `<line x1="${x(plain.return_per_year)}" x2="${x(plain.return_per_year)}" y1="40" y2="${H - 34}" stroke="var(--faint)" stroke-dasharray="4 4"/><text x="${x(plain.return_per_year)}" y="34" text-anchor="end">Paanch ${pct(plain.return_per_year)}</text>`;
+  const placed = [];
+  for (const r of [...wrong].sort((a, b) => a.return_per_year - b.return_per_year)) {      // stack dots that would overlap
+    let row = 0; while (placed.some(p => p.row === row && Math.abs(p.x - x(r.return_per_year)) < 12)) row++;
+    placed.push({ x: x(r.return_per_year), row }); s += `<circle cx="${x(r.return_per_year)}" cy="${mid + 40 - row * 12}" r="5" fill="var(--faint)"><title>${r.version}: ${pct(r.return_per_year)}</title></circle>`;
+  }
+  s += `<circle cx="${x(ours.return_per_year)}" cy="60" r="7" fill="var(--us)" stroke="#fff" stroke-width="2"/><text x="${x(ours.return_per_year) + (W < 600 ? 8 : 6)}" y="${W < 600 ? 16 : 34}" text-anchor="${W < 600 ? "end" : "start"}" style="fill:var(--ink);font-weight:600">Learning ${pct(ours.return_per_year)}</text>`;
+  $("lwrong").innerHTML = s + `</svg><div class="cap" style="margin-top:4px">Median return a year. Each grey dot is one wrong way to hand out the weights.</div>`;
+}
+
 function trades() {
   const q = $("find").value.trim().toUpperCase().replace(/[<&]/g, ""), all = D.periods[period].trades, t = all.filter(r => r[0].includes(q)), won = t.filter(r => r[3] > 0).length;
   $("tradecount").innerHTML = `<b>${t.length}</b> trades in ${PERIOD[period]}, <b>${won}</b> made money`;
