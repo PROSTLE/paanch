@@ -97,3 +97,15 @@ def test_conviction_does_not_reward_size(cfg):
     path = grow(0.001, 0.01)
     last = factors.conviction(toy({"SMALL": path, "BIG": path}, {"SMALL": np.full(len(DAYS), 1e7), "BIG": np.full(len(DAYS), 1e10)}), cfg).iloc[-1]
     assert last["SMALL"] == last["BIG"]
+
+
+def test_the_rejected_factors_point_the_right_way(cfg):
+    """We dropped them after a fair try, so they have to be correct too."""
+    dipped = grow(0.001, 0.002)
+    dipped[-10:] *= 0.95
+    m = toy({"QUIET": grow(0.001, 0.002), "DIPPED": dipped, "WILD": grow(0.001, 0.04)})
+    assert factors.calm(m, cfg).iloc[-1]["QUIET"] > factors.calm(m, cfg).iloc[-1]["WILD"]
+    assert factors.pullback(m, cfg).iloc[-1]["DIPPED"] > factors.pullback(m, cfg).iloc[-1]["QUIET"]
+    m.rupees = m.rupees.copy()
+    m.rupees.iloc[-21:, 0] *= 3
+    assert factors.busier(m, cfg).iloc[-1]["QUIET"] == 100
