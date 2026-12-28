@@ -6,7 +6,24 @@ Every week Paanch looks at the 200 most traded stocks on the National Stock Exch
 
 It is a backtest on past prices. No real money and no live orders. The rules are fixed and written in plain Python. Next to them sits [a brain that starts empty and learns from what happened](brain/README.md). It gives its own answers and is graded against the rules, but it does not trade in the official results.
 
-**Read more:** [one page](ONE_PAGE.md) · [full report](REPORT.md) · [what we decided, and when](PLAN.md) · [AI log](docs/ai-log.md)
+**Read more:** [proposal, one page](docs/Paanch-proposal.pdf) · [full report](REPORT.md) · [what we decided, and when](PLAN.md) · [AI log](docs/ai-log.md) · [words we use](docs/glossary.md)
+
+<img src="docs/img/dashboard-decisions.png" alt="Dashboard, Decisions page: Adani Enterprises in January 2023 scores 90 and is a BUY. Market health is 48" width="100%">
+
+<sub>Adani Enterprises on 6 January 2023. Score 90, so BUY. Weeks later it crashed. We show the misses too.</sub>
+
+## What the brief asks, and where it is
+
+| The brief | Here |
+| --- | --- |
+| Five factors, and why | [Factors](#the-five-factors), with [formulas and tests](docs/factors.md) |
+| Buy, sell or stay out, with a reason | [`paanch/decision.py`](paanch/decision.py), or `python run.py explain TITAN 2022-06-24` |
+| Risk and limits | [Limits](#limits) and [market health](#market-health) |
+| Two years of daily data or more | 200 stocks a week from November 2016 to November 2026, and [2005 to 2014](before2015/README.md) as a stress test |
+| Profit by period, win rate, largest fall, targets | [REPORT.md](REPORT.md) |
+| Setup | [Run it](#run-it). `python run.py demo` needs no download |
+| Design, limits, what we left out | [One page](ONE_PAGE.md) |
+| What AI did and got wrong | [AI log](docs/ai-log.md) |
 
 ## In one minute
 
@@ -23,6 +40,55 @@ Results for 2023 to 2026, after all costs. We held these years back while design
 - **What did not.** The return is about the same as holding all 200 stocks. The lead in Sharpe ratio is within the range of luck. In these years a simpler version with two factors did better.
 - **In the 2008 crash.** A stress test of the same frozen rules on old prices: from January 2008 to March 2009 the average stock lost 65%. Paanch lost 25%, and between 23% and 30% over all runs. [How far to trust that](#a-stress-test-the-2008-crash).
 - **Score.** We fixed three tests before opening these years. The first run passed two of them. We kept that score after every later correction.
+
+## See it
+
+Open [`site/index.html`](site/index.html) in a browser. It is one file and works offline. Go to any week since 2016, see the answer for all 200 stocks, and change the rules to ask "what if?".
+
+<table>
+<tr>
+<td width="50%"><img src="docs/img/dashboard-results.png" alt="Results page: 19.2% a year against 18.1% for all stocks and 10.3% for the NIFTY fund"><br><b>Results.</b> Against holding all 200 stocks and the NIFTY fund.</td>
+<td width="50%"><img src="docs/img/dashboard-health.png" alt="March 2020: market health is 5 out of 100, 32 good stocks are refused"><br><b>March 2020.</b> Market health is 5 of 100. 32 good stocks are refused.</td>
+</tr>
+<tr>
+<td><img src="docs/img/dashboard-factors.png" alt="Factors page: how much each factor changed the Sharpe ratio in both periods"><br><b>Factors.</b> Did each one help? Volume conviction did not in 2023 to 2026.</td>
+<td><img src="docs/img/dashboard-luck.png" alt="Luck test: the Sharpe ratio beats 98% of 1,000 runs with random scores"><br><b>Luck test.</b> The same engine with random scores, 1,000 times.</td>
+</tr>
+<tr>
+<td><img src="docs/img/dashboard-events.png" alt="Events page: the stress test on 2005 to 2014 with the 2008 crash"><br><b>Events.</b> The 2008 crash, every big fall and every new stock.</td>
+<td><img src="docs/img/dashboard-trades.png" alt="Trades page: both Adani trades hit their stop"><br><b>Trades.</b> Every trade with its reason. Adani hit its stop twice.</td>
+</tr>
+</table>
+
+And a brain that starts empty and fills up with what really happened:
+
+<img src="docs/img/brain-learns.gif" alt="The brain's memory growing from November 2016 to January 2023. A flat surface turns into a landscape with a hill" width="100%">
+
+The look follows UpCrest, an earlier project of mine. The code was written for this one. The page has its own copy of the decision rule, and a test compares it with the engine for every stock in every week.
+
+## Run it
+
+Needs Python 3.11 or newer.
+
+```bash
+pip install -r requirements.txt
+python run.py demo          # the whole system on a made-up market, no download
+python -m pytest            # tests, also without a download
+```
+
+With real prices (about 5 minutes to download, 160 MB):
+
+```bash
+python fetch_data.py        # daily NSE prices from Yahoo Finance
+python run.py explain TITAN 2022-06-24
+python run.py dev           # 2016 to 2022, the years we designed on
+python run.py check         # delete the future, see that the past stays the same
+python run.py report        # rebuild the report, the pictures and the dashboard
+python -m brain.think ADANIENT 2023-01-06    # hear the brain think
+python -m brain.study dev   # test the brain on 2016 to 2022
+```
+
+Want to try your own idea? [Change it and see](docs/change-it.md).
 
 ## How a week works
 
@@ -141,6 +207,9 @@ In January 2008 the stops cut the money at work from 66% to 38%. The 20% limit s
 
 The dashboard is not about a few chosen events. A rule finds them: each time during our two tests that the average stock fell 10% or more, the 12 worst days of each test, and all 116 stocks that first appeared in our prices after June 2015 and grew big enough to trade: IPOs, companies split off from a parent, and a few that came over from the BSE. We go by the first price in our data, not by the official listing date. News headlines are only the labels, with a source for each in [`data/events.csv`](data/events.csv).
 
+<details>
+<summary><b>All 12 big falls, 2005 to 2026</b></summary>
+
 | Peak to bottom | What was in the news | Average stock | Paanch | NIFTY 50 |
 | --- | --- | --- | --- | --- |
 | March 2005 | No clear headline found | −11% | −4% |  |
@@ -156,7 +225,7 @@ The dashboard is not about a few chosen events. A rule finds them: each time dur
 | Sep 2024 to Feb 2025 | Foreign selling, weak earnings | −22% | −19% | −15% |
 | Aug to Oct 2026 | Foreign selling, costly oil | −12% | −8% | −8% |
 
-<img src="docs/img/dashboard-events.png" alt="Events page of the dashboard: the 2008 test and the list of big falls" width="100%">
+</details>
 
 Paanch never buys at an IPO. A new stock needs about a year of prices first. It bought 53 of the 116 later on, in 221 orders. 51% made money, against 47% for all other stocks, a difference that can be chance.
 
@@ -168,7 +237,7 @@ A little. The [brain](brain/README.md) starts with no memories. We chose what it
 
 The surface shows what its memories say about two of the scores. That high momentum is better than low momentum, it found out by itself. The dashboard shows it thinking, step by step, for any stock in any week:
 
-<img src="docs/img/brain-page.png" alt="Brain page: a three-dimensional view of its memories next to its reasoning about Adani Enterprises in January 2023" width="100%">
+<img src="docs/img/dashboard-brain.png" alt="Brain page: a three-dimensional view of its memories next to its reasoning about Adani Enterprises in January 2023" width="100%">
 
 | Medians over 11 slippage settings | 2016 to 2022 | 2023 to 2026, run once |
 | --- | --- | --- |
@@ -215,43 +284,6 @@ flowchart TD
 <img src="docs/img/runs.svg" alt="Four runs on 2023 to 2026, with what was corrected before each and the result" width="100%">
 
 No factor, weight, threshold or limit changed in between. All four results are in the [report](REPORT.md). The brain used these years once more, a fifth time, after it was frozen and committed. `python run.py final` refuses to run on uncommitted code and writes down each of its runs in [`results/final_runs.json`](results/final_runs.json). The brain's run is in [`brain/results/final.json`](brain/results/final.json).
-
-## Dashboard
-
-Open `site/index.html` in a browser. It is one file and works offline. Go to any week since 2016, see the answer for all 200 stocks, and change the rules to ask "what if?".
-
-<img src="docs/img/dashboard-decisions.png" alt="Decisions page: Adani Enterprises in January 2023" width="100%">
-
-<table><tr>
-<td width="70%"><img src="docs/img/dashboard-results.png" alt="Results page"></td>
-<td width="30%"><img src="docs/img/dashboard-phone.png" alt="Decisions page on a phone, March 2020"></td>
-</tr></table>
-
-The look follows UpCrest, an earlier project of mine. The code was written for this one. The page has its own copy of the decision rule, and a test compares it with the engine for every stock in every week.
-
-## Run it
-
-Needs Python 3.11 or newer.
-
-```bash
-pip install -r requirements.txt
-python run.py demo          # the whole system on a made-up market, no download
-python -m pytest            # tests, also without a download
-```
-
-With real prices (about 5 minutes to download, 160 MB):
-
-```bash
-python fetch_data.py        # daily NSE prices from Yahoo Finance
-python run.py explain TITAN 2022-06-24
-python run.py dev           # 2016 to 2022, the years we designed on
-python run.py check         # delete the future, see that the past stays the same
-python run.py report        # rebuild the report, the pictures and the dashboard
-python -m brain.think ADANIENT 2023-01-06    # hear the brain think
-python -m brain.study dev   # test the brain on 2016 to 2022
-```
-
-Want to try your own idea? [Change it and see](docs/change-it.md).
 
 ## Where things are
 
