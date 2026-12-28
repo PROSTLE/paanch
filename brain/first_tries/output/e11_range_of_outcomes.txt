@@ -1,0 +1,12 @@
+sector known 1.0
+all memories, no learning                    covers 77.1% below 11.2% above 11.7% width 0.232 winkler 0.4278  by year {2017: 0.82, 2018: 0.78, 2019: 0.83, 2020: 0.69, 2021: 0.75, 2022: 0.75}
+all memories scaled by vol, no learning      covers 78.9% below 11.0% above 10.1% width 0.259 winkler 0.4147  by year {2017: 0.81, 2018: 0.78, 2019: 0.81, 2020: 0.76, 2021: 0.78, 2022: 0.78}
+similar, no learning                         covers 72.6% below 13.1% above 14.3% width 0.228 winkler 0.4429  by year {2017: 0.76, 2018: 0.7, 2019: 0.78, 2020: 0.65, 2021: 0.75, 2022: 0.72}
+similar scaled, no learning                  covers 74.3% below 12.7% above 12.9% width 0.248 winkler 0.4382  by year {2017: 0.77, 2018: 0.72, 2019: 0.79, 2020: 0.72, 2021: 0.77, 2022: 0.71}
+similar, learning 0.02                       covers 79.0% below 10.6% above 10.4% width 0.292 winkler 0.4540  by year {2017: 0.77, 2018: 0.77, 2019: 0.82, 2020: 0.75, 2021: 0.86, 2022: 0.79}
+similar, learning 0.05                       covers 78.6% below 11.2% above 10.2% width 0.298 winkler 0.4617  by year {2017: 0.78, 2018: 0.79, 2019: 0.79, 2020: 0.75, 2021: 0.81, 2022: 0.8}
+similar, learning 0.1                        covers 76.6% below 12.8% above 10.6% width 0.294 winkler 0.4697  by year {2017: 0.79, 2018: 0.77, 2019: 0.77, 2020: 0.72, 2021: 0.79, 2022: 0.77}
+similar scaled, learning .05                 covers 78.6% below 11.3% above 10.2% width 0.307 winkler 0.4650  by year {2017: 0.79, 2018: 0.79, 2019: 0.78, 2020: 0.77, 2021: 0.8, 2022: 0.78}
+all scaled, learning .05                     covers 79.5% below 10.6% above 9.8% width 0.310 winkler 0.4557  by year {2017: 0.81, 2018: 0.8, 2019: 0.79, 2020: 0.77, 2021: 0.8, 2022: 0.8}
+similar on jumpiness+market, learning .05    covers 78.4% below 11.3% above 10.3% width 0.303 winkler 0.4662  by year {2017: 0.77, 2018: 0.79, 2019: 0.79, 2020: 0.74, 2021: 0.81, 2022: 0.8}
+same, scaled                                 covers 78.5% below 11.3% above 10.2% width 0.310 winkler 0.4693  by year {2017: 0.77, 2018: 0.79, 2019: 0.79, 2020: 0.78, 2021: 0.8, 2022: 0.78}

@@ -1,0 +1,11 @@
+sector known 1.0
+Paanch                             median 14.4% 1.126 -24.8% wins [0 0 0]
+warn share 0.26716038465789765 gap 0.0054 halves 0.0171 -0.0052 weeks with vote 24 of 298
+always obey                        median 14.2% 1.117 -21.6% wins [4 5 7]
+only when trusted                  median 14.0% 1.095 -24.8% wins [2 2 0]
+scrambled memories 1 always        median 13.4% 1.075 -22.0% wins [ 3  6 11]
+scrambled memories 1 trusted       median 13.8% 1.084 -23.9% wins [ 3  3 11]
+scrambled memories 2 always        median 13.5% 1.075 -23.4% wins [ 3  3 10]
+scrambled memories 2 trusted       median 14.7% 1.158 -22.0% wins [10 10 11]
+scrambled memories 3 always        median 12.8% 1.016 -24.7% wins [3 3 5]
+scrambled memories 3 trusted       median 13.1% 1.040 -24.8% wins [0 0 0]

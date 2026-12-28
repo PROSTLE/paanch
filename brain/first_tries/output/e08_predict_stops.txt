@@ -1,0 +1,7 @@
+sector known 1.0
+stop hit rate 0.257 by year {2016: 0.08, 2017: 0.17, 2018: 0.34, 2019: 0.3, 2020: 0.24, 2021: 0.18, 2022: 0.32}
+stock only                         AUC 0.494 (1st 0.483, 2nd 0.508) within-week corr +0.052 | riskiest fifth: hit 0.25 payoff +0.0579; rest hit 0.26 payoff +nan
+market only                        AUC 0.522 (1st 0.490, 2nd 0.568) within-week corr +nan | riskiest fifth: hit 0.19 payoff +0.0673; rest hit 0.28 payoff +nan
+stock+market                       AUC 0.508 (1st 0.461, 2nd 0.570) within-week corr +0.022 | riskiest fifth: hit 0.24 payoff +nan; rest hit 0.27 payoff +0.0495
+vol,runup,near high                AUC 0.471 (1st 0.458, 2nd 0.486) within-week corr -0.003 | riskiest fifth: hit 0.23 payoff +0.0648; rest hit 0.27 payoff +nan
+vol,health3                        AUC 0.484 (1st 0.442, 2nd 0.539) within-week corr +0.012 | riskiest fifth: hit 0.17 payoff +0.0774; rest hit 0.29 payoff +nan
