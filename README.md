@@ -118,6 +118,18 @@ flowchart LR
 
 These are limits when buying, not promises. Between reviews a stock grew to 9.05% of the money. A cheaper open took the planned risk to 1.05%. After the breaker sold everything in April 2025, 20.2% down, buying started again in July and the fall reached 21.9% in August.
 
+## Results
+
+<img src="docs/img/growth.svg" alt="Growth of Rs 10 lakh from 2023 to 2026 for Paanch, all 200 stocks equally and the NIFTY 50 fund" width="100%">
+
+| 2016 to 2022, the years we designed on | Return a year | Sharpe ratio | Worst fall |
+| --- | --- | --- | --- |
+| Paanch, design years | 14.5% | 1.13 | 25.1% |
+| All 200 equally, design years | 11.1% | 0.63 | 50.8% |
+| NIFTY 50, design years | 14.0% | 0.90 | 36.3% |
+
+Design years always look good, because the rules were chosen on them. The held-back years are the ones that count.
+
 ## Run it
 
 Needs Python 3.11 or newer.
