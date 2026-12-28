@@ -223,3 +223,23 @@ def example(scores, cfg, trades, ticker="ADANIENT", day="2023-01-06", **_):
     c.text(28, 266, f"Bought at the next open, {lot.bought.day} {lot.bought:%B}. Hindenburg Research published its report on the group on 24 January.", size=13)
     c.text(28, 286, f"The stop sold it on {lot.sold.day} {lot.sold:%B} at a loss of {percent(-lot['return'], 1)}. Because the lot was small, that cost {percent(lost, 1)} of its sleeve.", size=13)
     return c.svg()
+
+
+@figure("factors")
+def factors(results, cfg, **_):
+    """Sharpe with all five, minus Sharpe without this one."""
+    names = {"momentum": "Momentum", "near_high": "Near high", "smoothness": "Smoothness", "conviction": "Volume conviction", "market_health": "Market health"}
+    c = Canvas(394, "Did each factor help?", "Change in Sharpe ratio when the factor joins the other four. Under about 0.1 is within the noise.")
+    x = scale(-0.2, 0.42, 190, 832)
+    c.box(x(-0.1), 78, x(0.1) - x(-0.1), 280, FILL, 0)
+    c.line(x(0), 78, x(0), 358, GREY)
+    for i, (f, name) in enumerate(names.items()):
+        y = 88 + i * 54
+        c.text(28, y + 22, name, size=14, weight=600)
+        for j, (period, color) in enumerate((("dev", GREY), ("locked", GREEN))):
+            r = results[period]["remove_one_factor"]
+            v = r["all five"]["sharpe"] - r[f"without {f}"]["sharpe"]
+            c.box(min(x(0), x(v)), y + j * 18, abs(x(v) - x(0)), 15, color, 4)
+            c.text(x(v) + (7 if v >= 0 else -7), y + j * 18 + 12, f"{v:+.2f}".replace("-", "\u2212"), color=SOFT, anchor="start" if v >= 0 else "end")
+    c.legend(384, [(YEARS["dev"], GREY), (YEARS["locked"], GREEN)])
+    return c.svg()
