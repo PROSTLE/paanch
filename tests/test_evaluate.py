@@ -38,3 +38,9 @@ def test_years_multiply_back_to_the_total():
 def test_doubling_in_two_years_is_41_percent_a_year():
     c = pd.Series([100.0, 150.0, 200.0], pd.to_datetime(["2020-01-01", "2021-01-01", "2022-01-01"]))
     assert evaluate.summary(c)["return_per_year"] == pytest.approx(2 ** 0.5 - 1, abs=0.001)
+
+
+def test_a_curve_has_no_edge_over_itself():
+    c = curve(0.01 * np.random.default_rng(3).standard_normal(400))
+    d = evaluate.sharpe_difference_interval(c, c, rounds=200)
+    assert d["low"] == d["high"] == 0
