@@ -168,6 +168,22 @@ flowchart LR
 
 `python run.py check` does this at six dates. All six match share for share, with a difference of Rs 0: [`results/future_check.csv`](results/future_check.csv). An earlier version failed it by Rs 5,266, because later stock splits had changed how many whole shares it thought it could buy.
 
+## The data, and what was wrong with it
+
+```mermaid
+flowchart TD
+    A["Daily prices from Yahoo Finance<br>2,084 stocks"] --> B["Drop fake holiday sessions"]
+    B --> C["Work out the price<br>really quoted each day"]
+    C --> D["Correct dividends, bonuses,<br>splits and demergers"]
+    D --> E["Pick the 200 most traded,<br>using only the past"]
+    E --> F["Alarm for any jump above 25%<br>that is not explained"]
+```
+
+- [`data/corporate_actions.csv`](data/corporate_actions.csv) lists every event we corrected by hand, with a source or the evidence for each.
+- [`data/splits.csv`](data/splits.csv) holds every split and bonus up to the day of download. Yahoo divides old prices by later splits, so without it we could not know how many whole shares our money really bought.
+- Real NSE prices move in steps of Rs 0.05. That let us find ten splits that Yahoo had left out: with the wrong ratio, prices fall between the steps.
+- Prices are not in this repository, because Yahoo's terms restrict sharing them. `fetch_data.py` downloads them. Yahoo sometimes revises old prices, so a fresh download can change results slightly.
+
 ## Run it
 
 Needs Python 3.11 or newer.
