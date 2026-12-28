@@ -390,3 +390,20 @@ def signs(cfg, **_):
         c.node(692, y, 140, 58, lines, color, "#fff")
         c.arrow([(540, 187), (560, 187), (560, y + 29), (692, y + 29)] if y != 158 else [(540, 187), (692, 187)], label)
     return c.svg()
+
+
+@figure("size")
+def size(cfg, **_):
+    """The five limits behind every order."""
+    c = Canvas(400, "How big is an order?", "Five limits. The smallest one wins.")
+    limits = ((f"{cfg.risk_per_stock:.0%} of the sleeve", "lost if the stop is hit"), (f"{cfg.max_weight:.0%} of the sleeve", "in one lot"),
+              (f"{cfg.max_weight:.0%} of all our money", "in one stock, all sleeves together"), (f"{cfg.max_volume_share:.0%} of its daily trading", "so the market can absorb it"),
+              ("The money left", "in this sleeve"))
+    for i, lines in enumerate(limits):
+        y = 80 + i * 61
+        c.node(28, y, 330, 50, list(lines))
+        c.arrow([(358, y + 25), (420, y + 25), (420, 227), (480, 227)] if i != 2 else [(358, 227), (480, 227)])
+    c.node(480, 196, 130, 62, ["Smallest", "wins"], INK, "#fff", 15)
+    c.arrow([(610, 227), (672, 227)])
+    c.node(672, 196, 160, 62, ["Whole shares", "at that day's real price"], GREEN, "#fff", 15)
+    return c.svg()
