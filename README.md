@@ -232,27 +232,30 @@ python run.py report        # rebuild the report, the pictures and the dashboard
 
 Want to try your own idea? [Change it and see](docs/change-it.md).
 
+## Where things are
+
+```mermaid
+flowchart LR
+    data["data.py<br>clean prices"] --> factors["factors.py<br>five factors"]
+    factors --> decision["decision.py<br>one answer, one reason"]
+    decision --> engine["engine.py<br>day by day"]
+    costs["costs.py<br>NSE charges"] --> engine
+    config["config.py<br>every number"] --> engine
+    engine --> evaluate["evaluate.py<br>Sharpe, falls"]
+    baselines["baselines.py<br>rivals, luck test"] --> evaluate
+    engine --> experiments["experiments.py<br>try to break it"]
+    evaluate --> report["report.py, figures.py<br>report, pictures, dashboard"]
+    experiments --> report
+```
+
+Reading it for the first time? Start with `decision.py`, then `factors.py`, then `engine.py`. [Words we use](docs/glossary.md).
+
 ## What the simulation cannot do
 
 - It has daily prices only. Whether an order filled at the open is judged from the whole day: a stock stuck at its upper limit all day cannot be bought.
 - Old quoted prices are rebuilt from Yahoo's split list. For 38 stocks they are approximate.
 - In the trade files, `buy_price` is the price quoted that day. `sell_price` is what one share bought then had become worth, with later splits, dividends and spin-offs counted in. It is not the price on the screen that day. After a spin-off we assume the new companies' shares were put back into the old one. Vedanta holders really got shares in four new companies.
 - Companies that failed are missing from the data.
-
-## Where things are
-
-```
-run.py                 commands
-paanch/config.py       every number
-paanch/data.py         loading, cleaning, choosing the 200 stocks
-paanch/factors.py      the five factors, plus three we tested and rejected
-paanch/decision.py     one stock in, one decision and reason out
-paanch/engine.py       day-by-day simulation
-paanch/costs.py        NSE delivery charges
-paanch/baselines.py    rivals and the luck test
-paanch/evaluate.py     Sharpe, drawdown and ranges
-paanch/experiments.py  removing factors, higher costs, hidden failures
-```
 
 Not investment advice. No real money was used.
 
