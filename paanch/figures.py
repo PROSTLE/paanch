@@ -128,3 +128,24 @@ def growth(curves, **_):
         c.box(708, height - 3, 10, 5, color, 2)
         c.text(724, height + 4, name, weight=600)
     return c.svg()
+
+
+@figure("falls")
+def falls(curves, **_):
+    """How far below its last peak each portfolio was, over both periods."""
+    c = Canvas(560, "How deep were the falls?", "Distance below the last peak. Closer to the top line is better.")
+    for row, name in enumerate(("dev", "locked")):
+        t = curves[name]
+        t = (t / t.cummax() - 1).resample("W-FRI").min()
+        top, bottom = 104 + row * 232, 264 + row * 232
+        c.text(28, top - 14, YEARS[name][0].upper() + YEARS[name][1:], size=13, weight=600)
+        low = -0.55 if name == "dev" else -0.30
+        x, y = scale(0, len(t) - 1, 70, 832), scale(low, 0, bottom, top)
+        for v in ((0, -0.2, -0.4) if name == "dev" else (0, -0.1, -0.2)):
+            c.line(70, y(v), 832, y(v))
+            c.text(28, y(v) + 4, percent(v), color=SOFT)
+        year_marks(c, t.index, x, bottom + 18)
+        for key, _, color in reversed(RIVALS):
+            c.path([(x(i), y(v)) for i, v in enumerate(t[key])], color, 2.2 if key == "paanch" else 1.5)
+    c.legend(544, [(n, color) for _, n, color in RIVALS])
+    return c.svg()
