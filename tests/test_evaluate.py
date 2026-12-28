@@ -27,3 +27,9 @@ def test_drawdown_is_measured_from_the_last_peak():
 def test_months_multiply_back_to_the_total():
     c = curve(0.001 * np.random.default_rng(1).standard_normal(300))
     assert (1 + evaluate.monthly_returns(c)).prod() == pytest.approx(c.iloc[-1] / c.iloc[0])
+
+
+def test_years_multiply_back_to_the_total():
+    c = curve(0.001 * np.random.default_rng(1).standard_normal(700))
+    years = evaluate.by_year(c)
+    assert list(years.index) == [2020, 2021, 2022] and (1 + years).prod() == pytest.approx(c.iloc[-1] / c.iloc[0])
