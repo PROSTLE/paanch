@@ -4,6 +4,7 @@
   python run.py dev                       development years, run as often as you like
   python run.py final                     locked years, meant to be run once; every run is recorded
   python run.py explain TITAN 2022-06-24  why the system said BUY, SELL or STAY OUT
+  python run.py check                     delete the future at six dates and see that the past does not change
   python run.py report                    write REPORT.md and the dashboard from saved results
 """
 import argparse
@@ -16,7 +17,7 @@ from datetime import datetime, timezone
 
 import pandas as pd
 
-from paanch import baselines, data, engine, evaluate, experiments, factors
+from paanch import baselines, data, engine, evaluate, experiments, factors, future_check
 from paanch.config import Config
 from paanch.decision import decide
 
@@ -160,6 +161,19 @@ def explain(cfg, ticker, date):
           f"(breadth {health['breadth']:.0f}, steadiness {health['steadiness']:.0f}, independence {health['independence']:.0f})")
 
 
+def check(cfg):
+    """The strongest test we have for look-ahead, on the real prices. Takes about two minutes."""
+    cuts = ([(cfg.dev_start, d) for d in ("2018-12-31", "2020-03-31", "2021-12-31")]
+            + [(cfg.locked_start, d) for d in ("2023-12-31", "2024-12-31", "2025-12-31")])
+    actions, splits = (pd.read_csv(p, parse_dates=["date"]) for p in (data.ACTIONS, data.SPLITS))
+    table = future_check.compare(pd.read_parquet(PRICES), cfg, actions, splits, cuts)
+    table.to_csv(RESULTS / "future_check.csv", index=False)
+    print(table.to_string(index=False))
+    if not table["same trades"].all() or table["largest difference in rupees"].any():
+        raise SystemExit("The past changed when the future was deleted. Something is peeking.")
+    print("The past did not change.")
+
+
 def demo(cfg):
     from paanch.simulate import fake_actions, fake_market, fake_splits
     print("Made-up market: this shows the system works, not that it makes money.")
@@ -175,7 +189,7 @@ def demo(cfg):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["demo", "dev", "final", "explain", "report"])
+    ap.add_argument("command", choices=["demo", "dev", "final", "explain", "check", "report"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--again", action="store_true")
     ap.add_argument("--note", default="", help="why the locked years are being run again")
@@ -196,6 +210,8 @@ def main():
         if len(a.args) != 2:
             ap.error("explain needs a ticker and a date, for example: explain TITAN 2022-06-24")
         explain(cfg, a.args[0].upper(), a.args[1])
+    elif a.command == "check":
+        check(cfg)
     else:
         from paanch.report import write_all
         write_all(HERE, cfg)
