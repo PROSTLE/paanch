@@ -6,6 +6,21 @@ It is a backtest on past prices. No real money, no live orders, no AI making dec
 
 **Read more:** [one page](ONE_PAGE.md) · [full report](REPORT.md) · [what we decided, and when](PLAN.md) · [AI log](docs/ai-log.md)
 
+## In one minute
+
+Results for 2023 to 2026, after all costs. We held these years back while designing.
+
+| | Return a year | Sharpe ratio | Worst fall |
+| --- | --- | --- | --- |
+| Paanch | 19.2% | 1.32 | 21.9% |
+| Paanch, medians over 11 slippage settings | 17.8% | 1.25 | 23.7% |
+| All 200 stocks equally | 18.1% | 1.07 | 22.7% |
+| NIFTY 50 fund | 10.3% | 0.92 | 15.2% |
+
+- **What went well.** A better Sharpe ratio than holding all 200 stocks, and better than 98% of 1,000 runs with random scores.
+- **What did not.** The return is about the same as holding all 200 stocks. The lead in Sharpe ratio is within the range of luck. In these years a simpler version with two factors did better.
+- **Score.** We fixed three tests before opening these years. The first run passed two of them. We kept that score after every later correction.
+
 ## Run it
 
 Needs Python 3.11 or newer.
