@@ -262,3 +262,11 @@ Everything else stays, crashes included. After this, every daily move above 30% 
 | NIFTY 50 index | | | | −50.8% |
 
 Afterwards we tried to break it. 100 runs with random scores: none did as well on return or Sharpe. Without the 157 stocks that needed a repair: 16.2% a year, Sharpe 1.26, worst fall 36%, against 14.0%, 0.65 and 74% for all stocks. So part of the high return hangs on stocks with repaired prices, and we do not use 22.3% as our headline. The headline stays the first result on 2023 to 2026, two tests of three. Nothing was changed. [Details](before2015/README.md).
+
+**A second run, planned at 1:50 PM, before it was run.** Codex reviewed the 2008 test and found two real faults. We reproduced both.
+- **The repairs looked ahead.** With prices up to 11 April 2005, MFSL on 8 April counts as a broken price and cannot be traded. With prices up to 29 April it is a split, scores 88.9 and is a BUY. A later price changed an earlier decision. That is look-ahead, and we had written that no trading decision does this. We were wrong.
+- **The repairs erased real crashes.** HUBTOWN in March 2009, GTL in June 2011 and 63MOONS (then Financial Technologies) in August 2013. Newspapers of the day confirm all three.
+
+The new rule judges every day with the prices up to that evening: a price that moves more than half in a day is left out, an overnight fall that matches a simple split ratio is a split, any other overnight move of more than half counts as no move. Crashes that a newspaper confirms are listed in `before2015/confirmed_crashes.csv` and stay. `python -m before2015.study cut` deletes the future at five dates and compares.
+
+The first result stays in `before2015/results/`, untouched. The second goes to `before2015/results/again/`. Whatever it shows, better or worse, the documents quote the second from now on and name the first next to it. The trading rules and the brain are the same frozen ones. From now on we call these years a stress test on old prices, not a clean unseen test: we have seen them once, dead companies are missing, and prices needed repairs.

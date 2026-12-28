@@ -1,7 +1,9 @@
 """2005 to 2014, with the 2008 crash: years this project had never looked at. See PLAN.md, "The 2008 test".
 
   python -m before2015.study fetch     download prices from 2003 and every split since (needs the internet, about 10 minutes)
-  python -m before2015.study run       meant to be run once
+  python -m before2015.study run       the first run, meant to be run once
+  python -m before2015.study again     the second run: repairs that never look at later prices, five real crashes kept
+  python -m before2015.study cut       delete the future and see whether the past changes, for both ways of repairing
   python -m before2015.study events    list the big falls and the worst days for the page
   python -m before2015.study check     afterwards: is it luck, and is it the repaired prices?
 
@@ -17,12 +19,14 @@ import pandas as pd
 
 from brain.brain import Situation, live
 from brain.study import SLIPPAGE, measure, trade
-from paanch import baselines, data, evaluate, events, factors
+from paanch import baselines, data, engine, evaluate, events, factors, future_check
 from paanch.config import Config
 
 HOME = pathlib.Path(__file__).parents[1]
 OUT = HOME / "before2015" / "results"
 PRICES, SPLITS = HOME / "data" / "older.parquet", OUT / "splits.csv"
+AGAIN = OUT / "again"
+CONFIRMED = HOME / "before2015" / "confirmed_crashes.csv"
 START, END = "2005-01-01", "2014-12-31"
 SIMPLE = np.array([1 / 2, 1 / 3, 2 / 3, 1 / 4, 1 / 5, 2 / 5, 1 / 10, 1 / 20])      # what a split or bonus can do to a price
 LARGEST = 0.5                                  # an overnight move above this is not a real one ...
@@ -30,9 +34,10 @@ REAL = {("2008-10-27", "UNITECH")}             # ... except here: down 51% on 24
 
 
 def without_thin_days(long):
-    """Four Saturdays with special trading, for which Yahoo has 27 stocks or fewer, and two days in 2004 before the test."""
+    """Four Saturdays with special trading, for which Yahoo has 27 stocks or fewer, and two days in 2004 before the test.
+    Compared with the 20 days before, so that no later day has a say."""
     count = long.groupby("date").size()
-    thin = count.index[count < 0.5 * count.rolling(21, center=True, min_periods=5).median()]
+    thin = count.index[count < 0.5 * count.rolling(20, min_periods=5).median().shift(1)]
     return long[~long.date.isin(thin)]
 
 
@@ -49,7 +54,8 @@ def broken_prices(long):
 
 
 def repairs(long, cfg):
-    """What we put right in the old prices. Fixed before any result was seen (PLAN.md, "The 2008 test").
+    """The first version, used by the first run. It looks at later prices and it erased three real crashes. Kept as it was.
+    Fixed before any result was seen (PLAN.md, "The 2008 test").
 
     1. Broken rows are removed.
     2. An overnight fall of more than 25% within 4% of a simple ratio, still there a week later: a split.
@@ -78,10 +84,46 @@ def repairs(long, cfg):
     return pd.concat([broken, pd.DataFrame(found, columns=["date", "ticker", "kind", "ratio"])]).sort_values(["date", "ticker"], ignore_index=True)
 
 
-def load():
+def evening_repairs(long, real=None):
+    """The second version of repairs(). Each day is judged with the prices up to that evening and nothing later.
+
+    1. A price that moves more than half within one day, or from one close to the next: the row is left out.
+    2. An overnight fall of more than 25% within 4% of a simple ratio: a split.
+    3. Any other overnight move of more than 50%: a demerger or a fault, so nobody gains or loses from it.
+    Days in confirmed_crashes.csv are real, with a source for each, and are never touched.
+    """
+    real = set(zip(*[pd.read_csv(CONFIRMED)[c] for c in ("date", "ticker")])) if real is None else real
+    # Holidays that Yahoo filled with copies. data.build drops them by the same rule.
+    copy = (long.high == long.low) & (long.open == long.close) & (long.volume == 0)
+    long = long[~(copy.groupby(long.date).transform("mean") > 0.9)]
+    found = []
+    for name, t in long[~long.ticker.isin(data.INDEX_NAMES)].groupby("ticker"):
+        last = np.nan
+        for day, open_, close in zip(t.date, (t.open * t.adj_close / t.close).to_numpy(), t.adj_close.to_numpy()):      # without dividends
+            if last != last or (str(day.date()), name) in real:
+                last = close
+                continue
+            step, inside = open_ / last, close / open_
+            if abs(inside - 1) > LARGEST:
+                found.append((day, name, "bad price", np.nan))
+                continue
+            ratio = SIMPLE[np.argmin(np.abs(SIMPLE / step - 1))]
+            if step < 0.75 and abs(step / ratio - 1) < 0.04:
+                found.append((day, name, "split", round(1 / ratio, 4)))
+            elif abs(step - 1) > LARGEST:
+                found.append((day, name, "demerger or fault", np.nan))
+            elif abs(close / last - 1) > LARGEST:
+                found.append((day, name, "bad price", np.nan))
+                continue
+            last = close
+    return pd.DataFrame(found, columns=["date", "ticker", "kind", "ratio"]).sort_values(["date", "ticker"], ignore_index=True)
+
+
+def load(repair=None, until=END):
+    """The market as the test sees it. repair: evening_repairs (the default) or repairs, the first version."""
     cfg = replace(Config(), dev_start=START, dev_end=END)
-    long = without_thin_days(pd.read_parquet(PRICES, filters=[("date", "<=", pd.Timestamp(END))]))
-    actions = repairs(long, cfg)
+    long = without_thin_days(pd.read_parquet(PRICES, filters=[("date", "<=", pd.Timestamp(until))]))
+    actions = repairs(long, cfg) if repair is repairs else evening_repairs(long)
     market = data.build(long, cfg, actions, pd.read_csv(SPLITS, parse_dates=["date"]))
     index = long[long.ticker == "^NSEI"].set_index("date").close.reindex(market.close.index).ffill()
     return cfg, market, factors.compute_all(market, cfg), actions, index
@@ -104,11 +146,12 @@ def fetch_splits():
     f.fetch_splits(names, start="2003-01-01").to_csv(SPLITS, index=False)
 
 
-def run():
-    if (OUT / "result.json").exists():
-        raise SystemExit("These years were already used. The result stands.")
-    cfg, market, scores, actions, index = load()
-    actions.to_csv(OUT / "corrected.csv", index=False)
+def run(folder=OUT, repair=repairs):
+    if (folder / "result.json").exists():
+        raise SystemExit("This was already run. The result stands.")
+    folder.mkdir(exist_ok=True)
+    cfg, market, scores, actions, index = load(repair)
+    actions[actions.ticker.isin(market.close.columns)].to_csv(folder / "corrected.csv", index=False)
     seen = Situation(market, scores, cfg)
     alone, team, _, record = live(seen)
     out = {"period": [START, END], "stocks": int(market.close.shape[1]), "corrected": actions.kind.value_counts().to_dict(),
@@ -132,20 +175,39 @@ def run():
     out["crash"] = {k: {"change": float(crash[k].iloc[-1] / crash[k].iloc[0] - 1), "worst": float(evaluate.drawdown(crash[k]).min())} for k in crash}
     out["crash"]["paanch"]["invested"] = float(invested["paanch"].loc["2008-01-01":"2009-03-31"].mean())
     out["grade"] = {"brain": float(np.mean([r[1] for r in record])), "paanch": float(np.mean([r[2] for r in record]))}
-    (OUT / "result.json").write_text(json.dumps(out, indent=1))
-    curves.assign(health=scores["health"]["health"].reindex(curves.index), invested=invested["paanch"]).round(4).to_csv(OUT / "equity.csv", index_label="date")
-    trades.sort_values("bought").to_csv(OUT / "trades.csv", index=False, float_format="%.4f")
+    (folder / "result.json").write_text(json.dumps(out, indent=1))
+    curves.assign(health=scores["health"]["health"].reindex(curves.index), invested=invested["paanch"]).round(4).to_csv(folder / "equity.csv", index_label="date")
+    trades.sort_values("bought").to_csv(folder / "trades.csv", index=False, float_format="%.4f")
     show(out)
+
+
+def cut():
+    """Delete everything after a date, prepare the prices again, and compare every score and every trade up to that date."""
+    rows = []
+    for way in (repairs, evening_repairs):
+        cfg, market, scores, _, _ = load(way)
+        for until in ("2005-04-11", "2008-01-22", "2009-03-27", "2011-06-21", "2013-08-02"):
+            _, m, s, _, _ = load(way, until)
+            names, days = m.close.columns.union(market.close.columns), m.close.index
+            a, b = (sum(t[f].reindex(index=days, columns=names) for f in cfg.factors) / len(cfg.factors) for t in (scores, s))
+            wrong = ((a - b).abs() > 1e-6) | (a.isna() != b.isna())
+            full, short = (engine.run(x, y, cfg, START, until) for x, y in ((market, scores), (m, s)))
+            t, u = (r.trades[future_check.SAME].sort_values(future_check.SAME[:3]).reset_index(drop=True) for r in (full, short))
+            rows.append({"repairs": way.__name__, "future deleted after": until, "scores compared": int((a.notna() | b.notna()).loc[START:].sum().sum()),
+                         "different scores": int(wrong.loc[START:].sum().sum()), "trades": len(t), "same trades": t.equals(u),
+                         "largest difference in rupees": round(float((full.equity - short.equity).abs().max()), 2)})
+            print(rows[-1], flush=True)
+    pd.DataFrame(rows).to_csv(OUT / "future_check.csv", index=False)
 
 
 def list_events():
     """Every fall of 10% or more and the worst days, for the page. The same rule as for the later years."""
     cfg, market, scores, _, _ = load()
-    curves = pd.read_csv(OUT / "equity.csv", index_col="date", parse_dates=True).rename(columns={"nifty": "nifty_fund"})
+    curves = pd.read_csv(AGAIN / "equity.csv", index_col="date", parse_dates=True).rename(columns={"nifty": "nifty_fund"})
     names = pd.read_csv(HOME / "data" / "events.csv", parse_dates=["first", "last"])
     average, health = events.average_stock(market, START, END), scores["health"]["health"]
     out = {"falls": events.table_of_falls(average, health, [curves], names), "days": events.worst_days(average, health, [curves], names)}
-    (OUT / "events.json").write_text(json.dumps(out, indent=1))
+    (AGAIN / "events.json").write_text(json.dumps(out, indent=1))
     for r in out["falls"]:
         print(r["top"], r["bottom"], r["over"], *(f"{r[k]:.1%}" if r[k] == r[k] and r[k] is not None else "-" for k in ("average", "paanch", "nifty_fund")), round(r["health"]), r["what"])
     for r in out["days"]:
@@ -155,8 +217,8 @@ def list_events():
 def check():
     """Added after the result was known, to try to break it. Nothing in the result changes."""
     cfg, market, scores, actions, _ = load()
-    curves = pd.read_csv(OUT / "equity.csv", index_col="date", parse_dates=True)
-    ours = json.loads((OUT / "result.json").read_text())["settings"]["paanch"]["0.10%"]
+    curves = pd.read_csv(AGAIN / "equity.csv", index_col="date", parse_dates=True)
+    ours = json.loads((AGAIN / "result.json").read_text())["settings"]["paanch"]["0.10%"]
     lead = evaluate.sharpe_difference_interval(curves.paanch, curves.equal_weight)
     luck = baselines.random_scores_test(market, scores, cfg, START, END, rounds=100)
     random = {"rounds": len(luck), "middle": luck.median().to_dict(), "best": {k: float(luck[k].max()) for k in ("return_per_year", "sharpe", "max_drawdown")},
@@ -172,7 +234,7 @@ def check():
         e = evaluate.summary(baselines.equal_weight(clean, replace(cfg, slippage=s), START, END))
         runs["equal_weight"][f"{s:.2%}"] = {m: float(e[m]) for m in ("return_per_year", "sharpe", "max_drawdown")}
     out = {"sharpe_lead": lead, "random": random, "ours": ours, "thrown_out": int(market.close.columns.isin(actions.ticker).sum()), "clean": runs}
-    (OUT / "checks.json").write_text(json.dumps(out, indent=1, default=float))
+    (AGAIN / "checks.json").write_text(json.dumps(out, indent=1, default=float))
     print("lead in Sharpe over equal weight, 90% range:", lead)
     print("the same system with random scores:", random)
     for who, r in runs.items():
@@ -191,7 +253,7 @@ def show(out):
 
 
 if __name__ == "__main__":
-    commands = {"fetch": fetch, "splits": fetch_splits, "run": run, "check": check, "events": list_events}
+    commands = {"fetch": fetch, "splits": fetch_splits, "run": run, "again": lambda: run(AGAIN, evening_repairs), "cut": cut, "check": check, "events": list_events}
     if len(sys.argv) != 2 or sys.argv[1] not in commands:
         raise SystemExit(__doc__)
     commands[sys.argv[1]]()

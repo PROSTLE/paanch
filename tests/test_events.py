@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 
-from before2015.study import repairs
+from before2015.study import evening_repairs, repairs
 from paanch import events
 from paanch.config import Config
 
@@ -47,7 +47,7 @@ def test_every_named_event_has_a_source_and_every_worst_day_a_name():
     assert len(shown["days"]) == events.DAYS and all(d["what"] for d in shown["days"] + shown["falls"])
 
 
-def test_a_forgotten_split_is_put_right_and_a_crash_is_not():
+def faulty():
     days, rng = pd.bdate_range("2004-01-01", periods=700), np.random.default_rng(0)
     frames = []
     for name in ("SPLIT", "CRASH", "FAULT", "SPIKE", "PLAIN"):
@@ -63,6 +63,27 @@ def test_a_forgotten_split_is_put_right_and_a_crash_is_not():
             close[600], open_[600] = close[600] * 5, open_[600] * 5      # one mad row
         frames.append(pd.DataFrame({"date": days, "ticker": name, "open": open_, "high": np.maximum(open_, close) * 1.001,
                                     "low": np.minimum(open_, close) * 0.999, "close": close, "adj_close": close, "volume": 1e6}))
-    found = repairs(pd.concat(frames, ignore_index=True), Config())
+    return pd.concat(frames, ignore_index=True)
+
+
+def test_a_forgotten_split_is_put_right_and_a_crash_is_not():
+    found = repairs(faulty(), Config())
     assert dict(zip(found.ticker, found.kind)) == {"SPLIT": "split", "FAULT": "demerger or fault", "SPIKE": "bad price"}
     assert len(found) == 3 and found.ratio.dropna().tolist() == [5.0]
+
+
+def test_no_later_price_changes_what_was_repaired():
+    long = faulty()
+    days = sorted(long.date.unique())
+    everything = evening_repairs(long, real=set())
+    kinds = {(r.ticker, days.index(r.date)): r.kind for r in everything.itertuples()}
+    assert kinds == {("SPLIT", 500): "split", ("FAULT", 500): "demerger or fault", ("SPIKE", 600): "demerger or fault", ("SPIKE", 601): "split"}
+    for d in (499, 500, 501, 600, 601, 650):
+        known = evening_repairs(long[long.date <= days[d]], real=set())
+        assert known.fillna(0).to_numpy().tolist() == everything[everything.date <= days[d]].fillna(0).to_numpy().tolist()
+
+
+def test_a_crash_in_the_newspapers_is_never_repaired():
+    long = faulty()
+    day = str(pd.Timestamp(sorted(long.date.unique())[500]).date())
+    assert "SPLIT" not in evening_repairs(long, real={(day, "SPLIT")}).ticker.tolist()
