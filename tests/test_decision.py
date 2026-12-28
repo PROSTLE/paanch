@@ -33,3 +33,9 @@ def test_missing_data_never_buys():
 def test_reason_names_the_strongest_and_weakest_factor():
     reason = decide(row(95, 80, 80, 60), 60, False, cfg).reason
     assert "strong 12-month trend (95)" in reason and "money flowing in (60)" in reason
+
+
+def test_the_exact_limits():
+    assert decide(row(75, 75, 75, 75), 60, False, cfg).action == BUY
+    assert decide(row(74, 75, 75, 75), 60, False, cfg).action == STAY_OUT
+    assert decide(row(50, 50, 50, 50), 60, True, cfg).action == HOLD
