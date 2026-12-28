@@ -14,3 +14,13 @@ yearly volatility of its daily returns
 - **Why skip a month.** Very recent moves often partly reverse.
 - **Why divide by volatility.** Of two stocks that rose 30%, we prefer the one that did it with less shaking.
 - **What our tests say.** The strongest factor in both periods.
+
+## 2. Near high: is it close to its 52-week high?
+
+```
+today's close / highest price of the last 252 sessions
+```
+
+- **Why it might work.** Buyers hesitate near an old high, so good news gets into the price slowly. George and Hwang, *The 52-Week High and Momentum Investing*, Journal of Finance, 2004.
+- **Weakness.** It overlaps with momentum: the average correlation between the two scores is 0.43 in 2023 to 2026.
+- **What our tests say.** Close to nothing in 2016 to 2022, a little help in 2023 to 2026.
