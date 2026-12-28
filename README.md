@@ -45,6 +45,18 @@ This one lost money. We show it because a system that only shows its winners is 
 
 The scores were right about the past and knew nothing about the report. The small order and the stop did their job: the loss stayed inside the 1% we had planned for.
 
+## The five factors
+
+| Factor | Question | Why it might work |
+| --- | --- | --- |
+| Momentum | Has it been rising for a year, given its risk? | Winners have tended to keep winning for months |
+| Near high | Is it close to its 52-week high? | Buyers hesitate near old highs, so good news is priced in slowly |
+| Smoothness | Has it climbed in many small steps? | Small gains get less attention than one big jump |
+| Volume conviction | Is money flowing in on up days? | A rise with heavy trading is harder to fake |
+| Market health (our own) | Is the whole market behaving normally? | Decides when to stay out |
+
+The first four rank each stock from 0 to 100 against the other 199, and the plain average is its score. [Formulas, research and what our tests say about each one](docs/factors.md).
+
 ## Run it
 
 Needs Python 3.11 or newer.
@@ -71,18 +83,6 @@ Prices are not in this repository because Yahoo's terms restrict sharing them. Y
 `data/splits.csv` holds every split and bonus up to the day of download. Yahoo divides old prices by later splits, so without this list we could not know how many whole shares our money really bought on a past day.
 
 `data/corporate_actions.csv` lists every demerger, bonus and price error we correct, with a source for each. The program warns you about any large overnight jump that is not on the list.
-
-## The five factors
-
-| Factor | Question | Why it might work |
-| --- | --- | --- |
-| Momentum | Has it been rising for a year, given its risk? | Winners in India have tended to keep winning for months |
-| Near high | Is it close to its 52-week high? | Buyers hesitate near old highs, so good news is priced in slowly |
-| Smoothness | Has it climbed in many small steps? | Small gains get less attention than one big jump |
-| Volume conviction | Is money flowing in on up days? | A rise with heavy trading is harder to fake |
-| Market health (our own) | Is the whole market behaving normally? | Decides when to stay out |
-
-The first four are ranked from 0 to 100 against the other 199 stocks and averaged with equal weights. Market health is built from breadth, steadiness and independence, an idea borrowed from engine monitoring.
 
 ## The rules
 
