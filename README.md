@@ -1,10 +1,10 @@
-# Paanch
+<p align="center"><img src="docs/img/banner.svg" alt="Paanch: buy, sell, or stay out" width="100%"></p>
 
-A system that looks at 200 large NSE stocks and says BUY, SELL or STAY OUT, with a reason for every answer. "Paanch" is Hindi for five: it uses five factors.
+Every week Paanch looks at the 200 most traded stocks on the National Stock Exchange of India and says **BUY**, **SELL** or **STAY OUT**, with a reason for every answer. "Paanch" is Hindi for five: it uses five factors.
 
-- **Results:** [REPORT.md](REPORT.md)
-- **Dashboard:** open `site/index.html` in a browser. It is one file and works offline. The look follows UpCrest, an earlier project of mine. The code was written for this one.
-- **What we decided, and when:** [PLAN.md](PLAN.md), written before the first backtest and only added to since.
+It is a backtest on past prices. No real money, no live orders, no AI making decisions. The rules are fixed and written in plain Python.
+
+**Read more:** [one page](ONE_PAGE.md) · [full report](REPORT.md) · [what we decided, and when](PLAN.md) · [AI log](docs/ai-log.md)
 
 ## Run it
 
@@ -86,3 +86,4 @@ paanch/experiments.py  removing factors, higher costs, hidden failures
 ```
 
 Not investment advice. No real money was used.
+
