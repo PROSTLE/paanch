@@ -109,3 +109,8 @@ def test_the_rejected_factors_point_the_right_way(cfg):
     m.rupees = m.rupees.copy()
     m.rupees.iloc[-21:, 0] *= 3
     assert factors.busier(m, cfg).iloc[-1]["QUIET"] == 100
+
+
+def test_market_health_stays_in_range(scores):
+    h = scores["health"].dropna()
+    assert len(h) > 500 and h.min().min() >= 0 and h.max().max() <= 100
