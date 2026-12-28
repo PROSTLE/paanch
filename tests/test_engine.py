@@ -159,3 +159,10 @@ def test_we_never_take_more_than_one_percent_of_the_trading(result, market, cfg)
         most = cfg.max_volume_share * market.traded_value.at[before, t.ticker]
         # sized from the evening's close, so allow for the open being a little different
         assert t.shares * market.close.at[before, t.ticker] * market.to_quoted.at[before, t.ticker] <= most * 1.15
+
+
+def test_no_sleeve_holds_more_than_its_limit(result, cfg):
+    t = result.trades
+    for day in result.equity.index[::20]:
+        held = t[(t.bought <= day) & (t.sold > day)]
+        assert held.empty or held.groupby("sleeve").size().max() <= cfg.max_positions
