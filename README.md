@@ -217,25 +217,20 @@ Needs Python 3.11 or newer.
 ```bash
 pip install -r requirements.txt
 python run.py demo          # the whole system on a made-up market, no download
+python -m pytest            # tests, also without a download
 ```
 
 With real prices (about 5 minutes to download, 160 MB):
 
 ```bash
 python fetch_data.py        # daily NSE prices from Yahoo Finance
-python run.py dev           # 2016 to 2022, the years we designed on
 python run.py explain TITAN 2022-06-24
-python run.py report        # rebuild REPORT.md and the dashboard
-python -m pytest            # tests
+python run.py dev           # 2016 to 2022, the years we designed on
+python run.py check         # delete the future, see that the past stays the same
+python run.py report        # rebuild the report, the pictures and the dashboard
 ```
 
-`python run.py final` uses the locked years, 2023 to 2026. It refuses to run on uncommitted code and records every run in `results/final_runs.json`. We have used it four times: once with the frozen rules, then after fixing errors in the price data, in how share counts were worked out, and in how unfilled orders tie up money. No factor, weight, threshold or limit changed in between. All four results are in the report. The first is kept in `results/original/` and decides whether we passed our own tests.
-
-Prices are not in this repository because Yahoo's terms restrict sharing them. Yahoo sometimes revises old prices, so a fresh download can change results slightly. One session, 18 March 2025, is rebuilt from hourly prices that Yahoo keeps for only two years.
-
-`data/splits.csv` holds every split and bonus up to the day of download. Yahoo divides old prices by later splits, so without this list we could not know how many whole shares our money really bought on a past day.
-
-`data/corporate_actions.csv` lists every demerger, bonus and price error we correct, with a source for each. The program warns you about any large overnight jump that is not on the list.
+Want to try your own idea? [Change it and see](docs/change-it.md).
 
 ## What the simulation cannot do
 
