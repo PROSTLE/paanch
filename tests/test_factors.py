@@ -45,3 +45,10 @@ def test_momentum_prefers_the_stock_that_rose(cfg):
     m = toy({"UP": grow(0.001, 0.01), "DOWN": grow(-0.001, 0.01)})
     last = factors.momentum(m, cfg).iloc[-1]
     assert last["UP"] > last["DOWN"]
+
+
+def test_momentum_prefers_the_calmer_of_two_equal_rises(cfg):
+    calm, wild = grow(0.001, 0.005), grow(0.001, 0.03)
+    wild = wild * (calm[-1] / wild[-1]) ** (np.arange(len(DAYS)) / (len(DAYS) - 1))      # both end at the same price
+    last = factors.momentum(toy({"CALM": calm, "WILD": wild}), cfg).iloc[-1]
+    assert last["CALM"] > last["WILD"]
