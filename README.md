@@ -1,5 +1,7 @@
 <p align="center"><img src="docs/img/banner.svg" alt="Paanch: buy, sell, or stay out" width="100%"></p>
 
+[![tests](https://github.com/PROSTLE/paanch/actions/workflows/tests.yml/badge.svg)](https://github.com/PROSTLE/paanch/actions/workflows/tests.yml)
+
 Every week Paanch looks at the 200 most traded stocks on the National Stock Exchange of India and says **BUY**, **SELL** or **STAY OUT**, with a reason for every answer. "Paanch" is Hindi for five: it uses five factors.
 
 It is a backtest on past prices. No real money, no live orders, no AI making decisions. The rules are fixed and written in plain Python.
