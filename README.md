@@ -37,6 +37,14 @@ flowchart LR
 
 Decisions use the evening's closing prices. Trades happen at the next morning's open, never at a price we already knew. [One day in the engine, step by step](docs/engine.md).
 
+## One real decision
+
+This one lost money. We show it because a system that only shows its winners is hiding something.
+
+<img src="docs/img/example.svg" alt="Adani Enterprises on 6 January 2023: scores 98, 80, 100 and 80, average 90, BUY" width="100%">
+
+The scores were right about the past and knew nothing about the report. The small order and the stop did their job: the loss stayed inside the 1% we had planned for.
+
 ## Run it
 
 Needs Python 3.11 or newer.
