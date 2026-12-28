@@ -64,6 +64,27 @@ class Canvas:
         self.parts.append(f'<polyline fill="none" stroke="{color}" stroke-width="{width}" stroke-linejoin="round" points="'
                           + " ".join(f"{x:.1f},{y:.1f}" for x, y in points) + '"/>')
 
+    def node(self, x, y, w, h, lines, color=FILL, ink=INK, size=13):
+        """A box with centred lines. The first line is bold."""
+        self.box(x, y, w, h, color, 12)
+        top = y + h / 2 - (len(lines) - 1) * 9 + 4.5
+        for i, words in enumerate(lines):
+            self.text(x + w / 2, top + i * 18, words, size=size if i == 0 else 12, color=ink if i == 0 or ink != INK else SOFT,
+                      anchor="middle", weight=600 if i == 0 else 400)
+
+    def arrow(self, points, label="", color=GREY):
+        """A line through the points with a head at the end, and a small label on its first part."""
+        self.path(points, color, 1.8)
+        (x1, y1), (x2, y2) = points[-2:]
+        dx, dy = (x2 > x1) - (x2 < x1), (y2 > y1) - (y2 < y1)
+        a, b = (x2 - 8 * dx - 5 * dy, y2 - 8 * dy - 5 * dx), (x2 - 8 * dx + 5 * dy, y2 - 8 * dy + 5 * dx)
+        self.parts.append(f'<path d="M{x2:.1f},{y2:.1f} L{a[0]:.1f},{a[1]:.1f} L{b[0]:.1f},{b[1]:.1f} Z" fill="{color}"/>')
+        if label:
+            (x1, y1), (x2, y2) = points[-2:]
+            x, y, w = (x1 + x2) / 2 - 4 * dx, (y1 + y2) / 2 - 4 * dy, 14 + 7 * len(label)
+            self.box(x - w / 2, y - 10, w, 20, "#fff", 10)
+            self.text(x, y + 4, label, color=SOFT, anchor="middle", weight=600)
+
     def legend(self, y, items, x=28):
         for name, color in items:
             self.box(x, y - 8, 14, 5, color, 2)
