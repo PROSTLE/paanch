@@ -179,10 +179,15 @@ function picture() {
   if (has("high")) c.addLineSeries({ color: "#d97706", lineWidth: 1.5, lineStyle: 2, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false })
     .setData(b.map((x, i) => ({ time: x[0], value: Math.max(...b.slice(Math.max(0, i - 251), i + 1).map(y => y[2])) })).slice(251));
   if (score.length) {
-    const days = new Set(b.map(x => x[0])), s = c.addLineSeries({ color: "#7c3aed", lineWidth: 2, priceScaleId: "score", lastValueVisible: false, priceLineVisible: false, autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 100 } }) });
+    // one line for each unbroken run: in some weeks the stock is not among the 200 and has no score
+    const days = new Set(b.map(x => x[0])), runs = [[]];
+    for (const p of score.filter(p => days.has(p.time))) { const last = runs.at(-1).at(-1); if (last && Date.parse(p.time) - Date.parse(last.time) > 21 * 864e5 && p.time !== T?.day) runs.push([]); runs.at(-1).push(p); }
+    runs.forEach((run, i) => {
+      const line = c.addLineSeries({ color: "#7c3aed", lineWidth: 2, priceScaleId: "score", lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: i === runs.length - 1, autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 100 } }) });
+      line.setData(run);
+      if (!i) line.createPriceLine({ price: D.rules.buy, color: "#a78bfa", lineStyle: 2, lineWidth: 1, axisLabelVisible: false, title: "buy at 75" });
+    });
     c.priceScale("score").applyOptions({ scaleMargins: { top: .76, bottom: .02 } });
-    s.setData(score.filter(p => days.has(p.time)));
-    s.createPriceLine({ price: D.rules.buy, color: "#a78bfa", lineStyle: 2, lineWidth: 1, axisLabelVisible: false, title: "buy at 75" });
   }
   if (has("trades")) {
     // the money is in four parts, so one idea is often bought in several weeks. Show one arrow for each group.

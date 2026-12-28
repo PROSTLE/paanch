@@ -4,13 +4,15 @@
 
 Every week Paanch looks at the 200 most traded stocks on the National Stock Exchange of India and says **BUY**, **SELL** or **STAY OUT**, with a reason for every answer. "Paanch" is Hindi for five: it uses five factors.
 
-It is a backtest on past prices. No real money and no live orders. The rules are fixed and written in plain Python. Next to them sits [a brain that starts empty and learns from what happened](brain/README.md). It gives its own answers and is graded against the rules, but it does not trade in the official results.
+**[Open the live dashboard](https://paanch-live.vercel.app)**: this week's answers, an interactive graph for every stock, latest prices and news.
+
+It is tested on past prices, with no real money and no orders. The rules are fixed and written in plain Python. Next to them sits [a brain that starts empty and learns from what happened](brain/README.md). It gives its own answers and is graded against the rules, but it does not trade in the official results.
 
 **Read more:** [proposal, one page](docs/Paanch-proposal.pdf) · [full report](REPORT.md) · [what we decided, and when](PLAN.md) · [AI log](docs/ai-log.md) · [words we use](docs/glossary.md)
 
-<img src="docs/img/dashboard-decisions.png" alt="Dashboard, Decisions page: Adani Enterprises in January 2023 scores 90 and is a BUY. Market health is 48" width="100%">
+<img src="docs/img/dashboard-today.png" alt="Dashboard, Today page: 31 stocks to buy this week with latest prices, the indices, and what the BUYs did since the test ended" width="100%">
 
-<sub>Adani Enterprises on 6 January 2023. Score 90, so BUY. Weeks later it crashed. We show the misses too.</sub>
+<img src="docs/img/dashboard-stock.png" alt="Dashboard, Stock page: Laurus Labs with its price graph, the weeks Paanch bought and sold, and its score" width="100%">
 
 ## What the brief asks, and where it is
 
@@ -36,6 +38,7 @@ Results for 2023 to 2026, after all costs. We held these years back while design
 | All 200 stocks equally | 18.1% | 1.07 | 22.7% |
 | NIFTY 50 fund | 10.3% | 0.92 | 15.2% |
 
+- **Since the test ended.** Our data stopped at 27 November 2026. We fetched December only after every rule was fixed. The 25 stocks marked BUY that day rose 3.1% on average by 24 December. All 200 stocks fell 1.5% and the NIFTY 50 fell 2.0%. This is before costs, 13 of the 25 rose, and it is only four weeks: a good sign, not proof.
 - **What went well.** A better Sharpe ratio than holding all 200 stocks, and better than 98% of 1,000 runs with random scores.
 - **What did not.** The return is about the same as holding all 200 stocks. The lead in Sharpe ratio is within the range of luck. In these years a simpler version with two factors did better.
 - **In the 2008 crash.** A stress test of the same frozen rules on old prices: from January 2008 to March 2009 the average stock lost 65%. Paanch lost 25%, and between 23% and 30% over all runs. [How far to trust that](#a-stress-test-the-2008-crash).
@@ -62,7 +65,7 @@ Prices and news are for reading. The answers come only from the five factors and
 </tr>
 <tr>
 <td><img src="docs/img/dashboard-events.png" alt="Events page: the stress test on 2005 to 2014 with the 2008 crash"><br><b>Events.</b> The 2008 crash, every big fall and every new stock.</td>
-<td><img src="docs/img/dashboard-trades.png" alt="Trades page: both Adani trades hit their stop"><br><b>Trades.</b> Every trade with its reason. Adani hit its stop twice.</td>
+<td><img src="docs/img/dashboard-trades.png" alt="Trades page: 483 trades, average win 36.6%, average loss 13.0%"><br><b>Trades.</b> Every trade with its reason. The average win is 36.6% and the average loss 13.0%.</td>
 </tr>
 </table>
 
@@ -90,6 +93,8 @@ python run.py explain TITAN 2022-06-24
 python run.py dev           # 2016 to 2022, the years we designed on
 python run.py check         # delete the future, see that the past stays the same
 python run.py report        # rebuild the report, the pictures and the dashboard
+python run.py today         # newest prices, same rules: this week's answers
+python run.py live          # the dashboard with latest prices, graphs and news
 python -m brain.think ADANIENT 2023-01-06    # hear the brain think
 python -m brain.study dev   # test the brain on 2016 to 2022
 ```

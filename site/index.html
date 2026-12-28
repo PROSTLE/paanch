@@ -1019,7 +1019,8 @@ function strip(wrong, ours, plain) {
 
 function trades() {
   const q = $("find").value.trim().toUpperCase().replace(/[<&]/g, ""), all = D.periods[period].trades, t = all.filter(r => r[0].includes(q)), won = t.filter(r => r[3] > 0).length;
-  $("tradecount").innerHTML = `<b>${t.length}</b> trades in ${PERIOD[period]}, <b>${won}</b> made money`;
+  const mean = x => x.length ? x.reduce((n, r) => n + r[3], 0) / x.length : null, up = mean(t.filter(r => r[3] > 0)), down = mean(t.filter(r => r[3] <= 0));
+  $("tradecount").innerHTML = `<b>${t.length}</b> trades in ${PERIOD[period]}, <b>${won}</b> made money.` + (up === null ? "" : ` Average win <span class="badge good">+${pct(up)}</span>`) + (down === null ? "" : ` Average loss <span class="badge bad">${pct(down)}</span>`);
   $("trades").innerHTML = `<tr class="hd"><th>Stock</th><th>Why bought</th><th>Why sold</th><th class="n">Result</th></tr>` + (t.length ? t.map(r =>
     `<tr><td><b>${r[0]}</b></td><td><div class="cap">Bought ${day(r[1])}</div>${r[4]}</td><td><div class="cap">Sold ${day(r[2])}</div>${r[5]}</td><td class="n"><span class="badge ${r[3] > 0 ? "good" : "bad"}">${r[3] > 0 ? "+" : ""}${pct(r[3])}</span></td></tr>`).join("") : `<tr><td colspan="4" class="cap">No trades in ${q} in these years. Try another stock or the other years.</td></tr>`);
 }
@@ -1204,10 +1205,15 @@ function picture() {
   if (has("high")) c.addLineSeries({ color: "#d97706", lineWidth: 1.5, lineStyle: 2, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false })
     .setData(b.map((x, i) => ({ time: x[0], value: Math.max(...b.slice(Math.max(0, i - 251), i + 1).map(y => y[2])) })).slice(251));
   if (score.length) {
-    const days = new Set(b.map(x => x[0])), s = c.addLineSeries({ color: "#7c3aed", lineWidth: 2, priceScaleId: "score", lastValueVisible: false, priceLineVisible: false, autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 100 } }) });
+    // one line for each unbroken run: in some weeks the stock is not among the 200 and has no score
+    const days = new Set(b.map(x => x[0])), runs = [[]];
+    for (const p of score.filter(p => days.has(p.time))) { const last = runs.at(-1).at(-1); if (last && Date.parse(p.time) - Date.parse(last.time) > 21 * 864e5 && p.time !== T?.day) runs.push([]); runs.at(-1).push(p); }
+    runs.forEach((run, i) => {
+      const line = c.addLineSeries({ color: "#7c3aed", lineWidth: 2, priceScaleId: "score", lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: i === runs.length - 1, autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 100 } }) });
+      line.setData(run);
+      if (!i) line.createPriceLine({ price: D.rules.buy, color: "#a78bfa", lineStyle: 2, lineWidth: 1, axisLabelVisible: false, title: "buy at 75" });
+    });
     c.priceScale("score").applyOptions({ scaleMargins: { top: .76, bottom: .02 } });
-    s.setData(score.filter(p => days.has(p.time)));
-    s.createPriceLine({ price: D.rules.buy, color: "#a78bfa", lineStyle: 2, lineWidth: 1, axisLabelVisible: false, title: "buy at 75" });
   }
   if (has("trades")) {
     // the money is in four parts, so one idea is often bought in several weeks. Show one arrow for each group.

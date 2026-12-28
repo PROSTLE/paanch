@@ -927,7 +927,8 @@ function strip(wrong, ours, plain) {
 
 function trades() {
   const q = $("find").value.trim().toUpperCase().replace(/[<&]/g, ""), all = D.periods[period].trades, t = all.filter(r => r[0].includes(q)), won = t.filter(r => r[3] > 0).length;
-  $("tradecount").innerHTML = `<b>${t.length}</b> trades in ${PERIOD[period]}, <b>${won}</b> made money`;
+  const mean = x => x.length ? x.reduce((n, r) => n + r[3], 0) / x.length : null, up = mean(t.filter(r => r[3] > 0)), down = mean(t.filter(r => r[3] <= 0));
+  $("tradecount").innerHTML = `<b>${t.length}</b> trades in ${PERIOD[period]}, <b>${won}</b> made money.` + (up === null ? "" : ` Average win <span class="badge good">+${pct(up)}</span>`) + (down === null ? "" : ` Average loss <span class="badge bad">${pct(down)}</span>`);
   $("trades").innerHTML = `<tr class="hd"><th>Stock</th><th>Why bought</th><th>Why sold</th><th class="n">Result</th></tr>` + (t.length ? t.map(r =>
     `<tr><td><b>${r[0]}</b></td><td><div class="cap">Bought ${day(r[1])}</div>${r[4]}</td><td><div class="cap">Sold ${day(r[2])}</div>${r[5]}</td><td class="n"><span class="badge ${r[3] > 0 ? "good" : "bad"}">${r[3] > 0 ? "+" : ""}${pct(r[3])}</span></td></tr>`).join("") : `<tr><td colspan="4" class="cap">No trades in ${q} in these years. Try another stock or the other years.</td></tr>`);
 }
