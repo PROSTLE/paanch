@@ -374,3 +374,19 @@ def rule(cfg, **_):
     c.node(550, 360, 110, 54, ["SELL"], RED, "#fff", 15)
     c.node(675, 360, 110, 54, ["HOLD"], BLUE, "#fff", 15)
     return c.svg()
+
+
+@figure("signs")
+def signs(cfg, **_):
+    """What market health is made of, and what it does."""
+    c = Canvas(330, "What market health is made of", "Three signs, averaged with equal weight.")
+    for i, lines in enumerate((["Breadth", "How many stocks are above their 200-day average?"], ["Steadiness", "How quiet is the market, against its own past?"],
+                               ["Independence", "Do stocks move on their own news, or together?"])):
+        c.node(28, 84 + i * 74, 320, 58, lines)
+        c.arrow([(348, 113 + i * 74), (384, 113 + i * 74), (384, 187), (420, 187)] if i != 1 else [(348, 187), (420, 187)])
+    c.node(420, 156, 120, 62, ["Health", "0 to 100"], INK, "#fff", 15)
+    for y, label, lines, color in ((84, "50 or more", ["Invest fully"], GREEN), (158, f"below {cfg.health_half:.0f}", ["Each sleeve is", "cut to half"], AMBER),
+                                   (232, f"below {cfg.health_stop:.0f}", ["Nothing new", "is bought either"], RED)):
+        c.node(692, y, 140, 58, lines, color, "#fff")
+        c.arrow([(540, 187), (560, 187), (560, y + 29), (692, y + 29)] if y != 158 else [(540, 187), (692, 187)], label)
+    return c.svg()
