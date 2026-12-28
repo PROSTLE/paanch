@@ -1,6 +1,6 @@
 // The pages Today, Stock and News: latest prices, charts and headlines from api/live.py.
 // They only show things. The answers come from today.js, written by `python run.py today` with the frozen rules.
-const API = (location.protocol === "file:" ? "https://paanch.vercel.app" : "") + "/api/live?";
+const API = (location.protocol === "file:" ? "https://paanch-live.vercel.app" : "") + "/api/live?";
 const T = window.TODAY ?? null, NAMES = window.NAMES ?? {}, INDEX = ["NIFTY 50", "SENSEX", "BANK NIFTY"];
 const live = { quotes: {}, side: "BUY", stock: null, span: "1Y", kind: "candles", on: new Set(["volume", "average", "trades"]), chart: null, bars: null, news: null, filter: "", source: "" };
 const LIMITS = [D.rules.buy, D.rules.sell];

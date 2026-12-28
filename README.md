@@ -43,7 +43,7 @@ Results for 2023 to 2026, after all costs. We held these years back while design
 
 ## See it
 
-**Live dashboard: [paanch.vercel.app](https://paanch.vercel.app)**, or `python run.py live` on your own computer.
+**Live dashboard: [paanch-live.vercel.app](https://paanch-live.vercel.app)**, or `python run.py live` on your own computer.
 
 - **Today:** what to buy, stay out of or sell this week, with latest prices, market health and market news.
 - **Stock:** search any NSE stock. Interactive price graph with volume, 200-day average, 52-week high, its Paanch score over the years and every trade Paanch made in it. Beside it, the reason for the answer and news about the company.
