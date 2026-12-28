@@ -262,12 +262,14 @@ Reading it for the first time? Start with `decision.py`, then `factors.py`, then
 | `test_costs.py`, `test_evaluate.py`, `test_baselines.py` | Charges, measures and rivals, against hand calculations |
 | `test_dashboard.py`, `test_documents.py` | The page and these documents say what the engine says |
 
-## What the simulation cannot do
+## What this cannot tell you
 
-- It has daily prices only. Whether an order filled at the open is judged from the whole day: a stock stuck at its upper limit all day cannot be bought.
-- Old quoted prices are rebuilt from Yahoo's split list. For 38 stocks they are approximate.
-- In the trade files, `buy_price` is the price quoted that day. `sell_price` is what one share bought then had become worth, with later splits, dividends and spin-offs counted in. It is not the price on the screen that day. After a spin-off we assume the new companies' shares were put back into the old one. Vedanta holders really got shares in four new companies.
-- Companies that failed are missing from the data.
+- **Companies that failed are missing** from the data. That probably flatters every result here, including the rivals. If one of our holdings a year had been wiped out, the return would drop from 19.2% to about 15%.
+- **Daily prices only.** Whether an order filled at the open is judged from the whole day.
+- **Slippage is a guess**, 0.10% each way. Tiny changes in it moved the yearly return between 15.0% and 19.2%.
+- **Some old prices are approximate.** For 38 stocks Yahoo gives no exact ratio for a spin-off or rights issue.
+- **Spin-offs are simplified.** We assume the new companies' shares were put back into the old one. In the trade files `sell_price` is what one share bought then had become worth, not the price on the screen that day.
+- **Fees are on the high side.** We charge the depository fee for each sleeve's sale. A broker charges it once per stock per day.
 
 Not investment advice. No real money was used.
 
