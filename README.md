@@ -278,4 +278,3 @@ AI wrote most of the code and got several things wrong. [The log](docs/ai-log.md
 ---
 
 Not investment advice. No real money was used.
-
