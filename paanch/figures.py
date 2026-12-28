@@ -351,3 +351,26 @@ def week(cfg, **_):
         c.arrow([(626, 215), (658, 215), (658, y + 31), (690, y + 31)] if y != 184 else [(626, 215), (690, 215)])
     c.text(28, 372, "In between, every day: if a stock falls 5 average daily ranges below its buying price, the stop sells it.", size=13)
     return c.svg()
+
+
+@figure("rule")
+def rule(cfg, **_):
+    """The whole of decision.py."""
+    c = Canvas(452, "How it decides", "The whole rule. The score is the average of the four factor scores.")
+    c.node(350, 82, 160, 48, ["Do we own it?"], INK, "#fff")
+    c.node(130, 172, 190, 48, [f"Score {cfg.buy_score:.0f} or more?"])
+    c.node(560, 172, 190, 48, [f"Score below {cfg.sell_score:.0f}?"])
+    c.node(210, 266, 210, 48, [f"Market health {cfg.health_stop:.0f} or more?"])
+    c.arrow([(350, 106), (225, 106), (225, 172)], "no")
+    c.arrow([(510, 106), (655, 106), (655, 172)], "yes")
+    c.arrow([(170, 220), (170, 360)], "no")
+    c.arrow([(290, 220), (290, 266)], "yes")
+    c.arrow([(255, 314), (255, 360)], "no")
+    c.arrow([(385, 314), (385, 360)], "yes")
+    c.arrow([(605, 220), (605, 360)], "yes")
+    c.arrow([(710, 220), (710, 360)], "no")
+    c.node(110, 360, 190, 54, ["STAY OUT"], SOFT, "#fff", 15)
+    c.node(335, 360, 110, 54, ["BUY"], GREEN, "#fff", 15)
+    c.node(550, 360, 110, 54, ["SELL"], RED, "#fff", 15)
+    c.node(675, 360, 110, 54, ["HOLD"], BLUE, "#fff", 15)
+    return c.svg()
