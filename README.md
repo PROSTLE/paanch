@@ -130,6 +130,8 @@ These are limits when buying, not promises. Between reviews a stock grew to 9.05
 
 Design years always look good, because the rules were chosen on them. The held-back years are the ones that count.
 
+<img src="docs/img/years.svg" alt="Profit by year for Paanch and its rivals" width="100%">
+
 ## Run it
 
 Needs Python 3.11 or newer.
