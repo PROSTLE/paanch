@@ -330,3 +330,24 @@ def sleeves(cfg, **_):
                 c.text(203 + w * 79, y + 19, "review", color="#fff", anchor="middle", weight=600)
     c.text(28, 286, "Shared by all four: the cash, the 8% limit for one stock, and the 20% circuit breaker.", size=13)
     return c.svg()
+
+
+@figure("week")
+def week(cfg, **_):
+    """From the week's last close to Monday's open."""
+    c = Canvas(400, "How a week works", "Decide on evening prices. Trade at the next open, never at a price we already knew.")
+    c.node(28, 184, 120, 62, ["Last close", "of the week"])
+    c.node(184, 184, 130, 62, ["Pick 200 stocks", "the most traded"])
+    c.node(350, 112, 150, 62, ["Score each stock", "4 factors, 0 to 100"])
+    c.node(350, 256, 150, 62, ["Market health", "the 5th factor, 0 to 100"])
+    c.node(536, 184, 90, 62, ["Decide"], INK, "#fff")
+    c.arrow([(148, 215), (184, 215)])
+    c.arrow([(314, 215), (332, 215), (332, 143), (350, 143)])
+    c.arrow([(314, 215), (332, 215), (332, 287), (350, 287)])
+    c.arrow([(500, 143), (581, 143), (581, 184)])
+    c.arrow([(500, 287), (581, 287), (581, 246)])
+    for y, name, text, color in ((92, "BUY", "at the next open", GREEN), (184, "SELL", "at the next open", RED), (276, "STAY OUT", "do nothing", SOFT)):
+        c.node(690, y, 142, 62, [name, text], color, "#fff", 15)
+        c.arrow([(626, 215), (658, 215), (658, y + 31), (690, y + 31)] if y != 184 else [(626, 215), (690, 215)])
+    c.text(28, 372, "In between, every day: if a stock falls 5 average daily ranges below its buying price, the stop sells it.", size=13)
+    return c.svg()
