@@ -134,3 +134,11 @@ def test_percentile_of_own_past_cannot_see_the_future(cfg):
     x = pd.Series(np.random.default_rng(4).standard_normal(400))
     whole = factors.percentile_of_own_past(x, cfg)
     assert whole.iloc[:300].equals(factors.percentile_of_own_past(x.iloc[:300], cfg))
+
+
+def test_the_daily_range_counts_overnight_gaps(cfg):
+    """Close 100, then a day that trades between 110 and 111. The range is 11, not 1."""
+    m = toy({"A": np.r_[np.full(len(DAYS) - 1, 100.0), 110.5]})
+    m.high, m.low = m.close.copy(), m.close.copy()
+    m.high.iloc[-1], m.low.iloc[-1] = 111, 110
+    assert factors.average_true_range(m, cfg).iloc[-1]["A"] == pytest.approx(11 / cfg.atr_days)
