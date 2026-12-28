@@ -171,3 +171,25 @@ def years(results, **_):
         c.text(34 + i * step + 25, 330, year, color=SOFT, anchor="middle")
     c.legend(352, [(n, color) for _, n, color in RIVALS])
     return c.svg()
+
+
+@figure("health")
+def health(market, scores, cfg, **_):
+    """Our own factor through ten years, with the two lines that change what the system does."""
+    c = Canvas(350, "Market health since 2016", "Our own factor. Average of breadth, steadiness and independence, once a week.")
+    h = scores["health"]["health"].loc[cfg.dev_start:cfg.locked_end].iloc[::5]
+    x, y = scale(0, len(h) - 1, 60, 668), scale(0, 100, 306, 84)
+    c.box(60, y(cfg.health_stop), 608, y(0) - y(cfg.health_stop), RED, 0, .10)
+    c.box(60, y(cfg.health_half), 608, y(cfg.health_stop) - y(cfg.health_half), AMBER, 0, .10)
+    for v in (0, 25, 50, 75, 100):
+        c.line(60, y(v), 668, y(v))
+        c.text(50, y(v) + 4, v, color=SOFT, anchor="end")
+    c.path([(x(i), y(v)) for i, v in enumerate(h)], INK, 1.6)
+    c.text(680, y(75) + 4, "free to invest fully", color=SOFT)
+    c.text(680, y(37.5) + 4, "each sleeve cut to half", color=AMBER, weight=600)
+    c.text(680, y(12.5) + 4, "nothing new is bought", color=RED, weight=600)
+    year_marks(c, h.index, x, 328)
+    worst = int(h.reset_index(drop=True).idxmin())
+    c.dot(x(worst), y(h.iloc[worst]), RED)
+    c.text(x(worst) + 10, y(h.iloc[worst]) - 6, f"{h.index[worst]:%b %Y}: {h.iloc[worst]:.0f}", weight=600)
+    return c.svg()
