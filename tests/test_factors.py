@@ -128,3 +128,9 @@ def test_health_collapses_when_everything_falls_together(cfg):
     m = toy(dict(enumerate((100 * np.cumprod(1 + r, axis=0)).T)))
     h = factors.market_health(m, cfg)
     assert h["health"].iloc[-1] < 15 < 40 < h["health"].iloc[-40]
+
+
+def test_percentile_of_own_past_cannot_see_the_future(cfg):
+    x = pd.Series(np.random.default_rng(4).standard_normal(400))
+    whole = factors.percentile_of_own_past(x, cfg)
+    assert whole.iloc[:300].equals(factors.percentile_of_own_past(x.iloc[:300], cfg))
