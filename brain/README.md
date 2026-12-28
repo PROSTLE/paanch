@@ -14,7 +14,7 @@ Every week it does three things, in [`brain.py`](brain.py):
 2. **Expect.** For a stock today it finds the 2% of its memories with the most similar scores, and expects the same again, on average.
 3. **Grade itself.** It compares its old expectations with what happened. 1 is a perfect order, 0 is guessing. Its share of the vote is its grade over the last year, divided by its own grade plus that of Paanch's rules. No vote for the first half year, and none while its grade is below zero.
 
-It says BUY to as many stocks as Paanch does that week. Stops, costs, order sizes and market health are the same. So the only thing tested is which stocks it picks.
+For its first seven weeks, until four weeks have finished, it has no opinion and copies Paanch's order. After that it says BUY to as many stocks as Paanch does that week. Stops, costs, order sizes and market health are the same. So the only thing tested is which stocks it picks.
 
 Hear it think:
 
