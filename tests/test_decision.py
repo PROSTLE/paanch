@@ -1,3 +1,4 @@
+from paanch import decision
 from paanch.config import Config
 from paanch.decision import BUY, HOLD, SELL, STAY_OUT, decide
 
@@ -45,3 +46,7 @@ def test_a_sick_market_blocks_buying_but_does_not_force_a_sale():
     assert decide(row(90, 90, 90, 90), 24.9, False, cfg).action == STAY_OUT
     assert decide(row(90, 90, 90, 90), 25, False, cfg).action == BUY
     assert decide(row(60, 60, 60, 60), 5, True, cfg).action == HOLD
+
+
+def test_numbers_just_under_a_limit_show_a_decimal():
+    assert decision.show(49.75, 50) == "49.8" and decision.show(48.2, 50) == "48" and decision.show(50.2, 50) == "50"
