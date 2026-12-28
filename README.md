@@ -21,6 +21,22 @@ Results for 2023 to 2026, after all costs. We held these years back while design
 - **What did not.** The return is about the same as holding all 200 stocks. The lead in Sharpe ratio is within the range of luck. In these years a simpler version with two factors did better.
 - **Score.** We fixed three tests before opening these years. The first run passed two of them. We kept that score after every later correction.
 
+## How a week works
+
+```mermaid
+flowchart LR
+    A["Last close<br>of the week"] --> B["Pick the 200<br>most traded stocks"]
+    B --> C["Score each stock<br>on 4 factors, 0 to 100"]
+    B --> D["Check the health of<br>the whole market"]
+    C --> E{"Decide"}
+    D --> E
+    E -->|BUY| F["Size the order, buy at<br>the next open, then watch<br>its stop every day"]
+    E -->|SELL| G["Sell at the next open"]
+    E -->|STAY OUT| H["Do nothing"]
+```
+
+Decisions use the evening's closing prices. Trades happen at the next morning's open, never at a price we already knew. [One day in the engine, step by step](docs/engine.md).
+
 ## Run it
 
 Needs Python 3.11 or newer.
