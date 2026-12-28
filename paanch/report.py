@@ -6,7 +6,7 @@ from statistics import median
 import numpy as np
 import pandas as pd
 
-from . import data, factors
+from . import data, factors, figures
 
 NAMES = {"paanch": "Paanch", "nifty_fund": "NIFTY 50 fund, buy and hold", "equal_weight": "All 200 stocks, equal weight",
          "equal_weight_same_cash": "Equal weight, with our cash level"}
@@ -15,12 +15,15 @@ NAMES = {"paanch": "Paanch", "nifty_fund": "NIFTY 50 fund, buy and hold", "equal
 def write_all(home, cfg):
     results = {n: json.loads((home / "results" / f"{n}.json").read_text())
                for n in ("dev", "locked") if (home / "results" / f"{n}.json").exists()}
+    market = data.load(home / "data" / "prices.parquet", cfg)
+    scores = factors.compute_all(market, cfg)
     (home / "REPORT.md").write_text(markdown(results, home, cfg), encoding="utf-8")
     page = (home / "site" / "template.html").read_text(encoding="utf-8")
     page = page.replace("/*DECIDE*/", (home / "site" / "decide.js").read_text(encoding="utf-8"))
-    page = page.replace("/*DATA*/null", json.dumps(page_data(results, home, cfg), default=float).replace("</", "<\\/"))
+    page = page.replace("/*DATA*/null", json.dumps(page_data(results, home, cfg, market, scores), default=float).replace("</", "<\\/"))
     (home / "site" / "index.html").write_text(page, encoding="utf-8")
     print("Wrote REPORT.md and site/index.html")
+    figures.draw_all(home, cfg, market, scores)
 
 
 # ---- REPORT.md --------------------------------------------------------------
@@ -218,9 +221,7 @@ def weekly_scores(market, scores, cfg, weeks):
             "who": base64.b64encode(who.tobytes()).decode(), "scores": base64.b64encode(values.tobytes()).decode()}
 
 
-def page_data(results, home, cfg):
-    market = data.load(home / "data" / "prices.parquet", cfg)
-    scores = factors.compute_all(market, cfg)
+def page_data(results, home, cfg, market, scores):
     end = cfg.locked_end if "locked" in results else cfg.dev_end
     days = market.close.loc[cfg.dev_start:end].index
     week = days.to_period("W")
