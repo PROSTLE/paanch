@@ -61,3 +61,10 @@ def test_momentum_ignores_the_last_month(cfg):
     late = grow(0.0, 0.005) * np.where(recent, 1.4, 1)
     last = factors.momentum(toy({"EARLY": early, "LATE": late}), cfg).iloc[-1]
     assert last["EARLY"] > last["LATE"]
+
+
+def test_a_stock_at_its_high_scores_best(cfg):
+    fell = grow(0.001)
+    fell[-30:] *= 0.8
+    last = factors.near_high(toy({"HIGH": grow(0.001), "FELL": fell}), cfg).iloc[-1]
+    assert last["HIGH"] == 100 and last["FELL"] == 50
